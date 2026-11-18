@@ -862,6 +862,31 @@ videos/NNN-slug/
   `makePixelOverlay(story, { crisp: true, … })` (083, opt-in): every pixel text is scaled up in a canvas (nearest neighbour) and
   shown 1:1, and pops by width/height instead of a scale transform — **turn it on in every new pixel reel**, and check long
   callouts on frames pulled from final.mp4 (`--to 19` renders 0–19 s the full-render way; note it also re-muxes a short final.mp4).
+- **Vex UGC dupe, SMOOTH render + a page POV with her real hands (087, "Let's play: are you cooked?", `videos/087-vex-are-you-cooked`):**
+  the user (Nov 17) wanted a viral creator ad cloned beat for beat "in our animation style" with "the regular, properly rendered goth
+  mommy", NOT the pixel one: no `addPixelPass`, no pixelcaps; `buildDorm` + `makeVroid` as they render (cel + ink). Copy 087 for the
+  next dupe: script.json `"mode": "pov"` (the engine draws no text) + a DOM text layer in shots.js = the reference's creator captions
+  (white rounded boxes, black text, chunks listed per beat with their word counts and asserted against story.beats) + red stickers;
+  the app = a full-frame 1080 × 1920 canvas in `#ui` ("screen recording": icon tap → splash → camera → scan screen with four corners
+  → Keep page → the desk writing the page → a follow-up typed in the docked composer → subject pages swiping → Replay), zoomed like an
+  editor's punch-in (the chrome zooms with the content). **The page POV:** the lens sits where her eyes are (head bone scaled to
+  0.001; `dressGoth`'s wrist cuffs hidden: at 40 cm they read as dark blobs), looking straight down with `camera.up = +z`; her right
+  hand holds the pen with 066's hold kit, but the pen's lean is FIXED (D0: back toward her right shoulder) and the hand's
+  yaw/pitch/roll are SEARCHED once at build (barrel on the base of the index finger, wrist bend, nothing under the page, the hand
+  below-right of the tip): the first cut derived the pen from the hand and it lay sideways over the question. Hold the pen further up
+  (grip 0.066 vs 0.036) while POINTING so the hand stays below the line being read; the user: "make sure the problem itself is
+  pretty visible and the hands are not covering it". A vertical frame over a 20 cm page is 36 cm tall: put a second sheet (a lined
+  notebook) above the workbook or the far desk reads as a black band, and keep the lens centre high enough that her chest stays out
+  of the bottom edge. Handwriting on a `makeSheet({rich})` page with a ≥ 34 px `qFont` needs `at: [120, 160]` (the default 74 px drop
+  wrote the answer over the printed question: the user saw it "bleeding into the question"); check every pen ring against the row
+  above and below. **Chest shape** (user, on the first stills: "a little bit saggy… better shape / perky"): after EVERY pose, tip the
+  two Bust spring roots up (`Euler(-0.26, 0, 0)`), raise them 14 mm and scale them [1.2, 1.13, 1.18] (087 `perk()`; `update()` resets
+  them). **`tools/render.mjs --cam <anything>` hides every mesh above y 2.65** (the engine's ceiling rule) = her whole upstairs room:
+  debug views there are a constant in shots.js (087 `DBG`, swapped in by a scratch script and restored). Reference analysis without
+  downloading the video: TikTok's page data has `video.subtitleInfos` (creator captions with times) and the `<video>` can be seeked
+  and drawn to a canvas contact sheet in the browser pane. The Fish voice "Mommy" `60bd8f0f5bbc462a8fa1686dd81af336` (user's pick,
+  Nov 17; not the older Mommy 5233…): speed 1.15 + tempo 1.12 = 2.6 words/s. `check_voice.py` needs a Python ≤ 3.12 venv
+  (`~/.cache/edstudio/sdxl/bin/python -m venv <scratch>/fw`; no faster-whisper wheel for 3.15).
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

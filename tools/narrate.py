@@ -643,6 +643,8 @@ def narrate(slug, provider, key):
             n0 = len(x)
             x = voice_fx(x, b.get('fx', cw.get('fx')), b.get('gain_db', cw.get('gain_db', 0.0)))
             ring = len(x) - n0
+        elif b.get('gain_db'):   # 087, opt-in: level one beat without a cast (a short line the voice delivered 7 dB quieter than the rest)
+            x = (x * 10 ** (b['gain_db'] / 20)).astype(x.dtype)
         clips.append((b, x, words, os.path.relpath(path, vd), ring))
     # assemble: lead + clip + gap + clip … + tail
     t = cfg.get('lead', 0.15)

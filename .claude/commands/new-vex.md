@@ -25,6 +25,9 @@ voice/music presets in `tools/presets.json`, and 17 shipped Vex reels (054, 064â
    sourced numbers on pixel cards, Scribe on screen by ~55 %); others: 3 AM POV (064), rating list (065), GRWM with props (066),
    this week's meme/trend (067), feed vs reality (071), crossover with Derek/other casts (073, 081, 083), what-if sim (074).
    Pick a Scribe feature from docs/lanes/scribe.md's "not shown yet" list; check every claim against the Scribe README.
+   **UGC dupe** (087, user Nov 17): clone a viral creator ad beat for beat for Scribe, in the SMOOTH render (no pixel pass,
+   creator-style captions + stickers, the app as a full-frame screen recording, a page POV with her real hands): copy
+   `videos/087-vex-are-you-cooked` and read its CLAUDE.md paragraph first.
 4. **Persona**: the lighter Vex by default â€” confident, teasing, deadpan, a "Cute." here and there; no mommy/baby lines, no
    sighs, no sexual lines (swimwear only). Profane only if the reel is an f-word explainer (083: `swap` + `wordColor` so the
    captions read F*CKING in red).
