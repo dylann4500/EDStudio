@@ -60,7 +60,7 @@ export async function build(studio, story) {
     writeB: B.write.t0, solves: W('write', 'solves'), written: W('write', 'written'), handwriting: W('write', 'handwriting'),
     moreB: B.more.t0, type: W('more', 'type'), show: W('more', 'show'), steps1: W('more', 'steps'), and2: W('more', 'and'), extra: W('more', 'extra'),
     subB: B.subjects.t0, math: W('subjects', 'math'), chem: W('subjects', 'chemistry'), phys: W('subjects', 'physics'), bio: W('subjects', 'bio'), econ: W('subjects', 'econ'), youName: W('subjects', 'you'),
-    tutorB: B.tutor.t0, tutor: W('tutor', 'tutor'), hw2: W('tutor', 'handwriting'),
+    tutorB: B.tutor.t0, cheater: W('tutor', 'cheater'), hw2: W('tutor', 'handwriting'),
     solveB: B.solve.t0, trick: W('solve', 'trick'), same: W('solve', 'same'), base: W('solve', 'base'), just: W('solve', 'just'), exponents: W('solve', 'exponents'),
     three: W('solve', 'three'), seven: W('solve', 'seven'), five: W('solve', 'five'), four: W('solve', 'four'), one: W('solve', 'one'), twenty: W('solve', 'twenty'),
     so: W('solve', 'so'), twentieth: W('solve', 'twentieth'), thats: W('solve', 'thats'), c: W('solve', 'c'),
@@ -403,7 +403,7 @@ export async function build(studio, story) {
     write: [['and it solves it,', 4], ['every step shown,', 3], ['written out', 2], ['in my own handwriting.', 4]],
     more: [["If that's not enough,", 4], ['I type,', 2], ['“show more steps”', 3], ['and it rewrites it', 4], ['with extra steps.', 3]],
     subjects: [["And it's not just math.", 5], ['Chemistry,', 1], ['physics,', 1], ['bio,', 1], ['econ,', 1], ['you name it.', 3]],
-    tutor: [["It's basically", 2], ['a personal tutor', 3], ['that does the handwriting', 4], ['for you.', 2]],
+    tutor: [["It's basically", 2], ['a homework cheater', 3], ['that does the handwriting', 4], ['for you.', 2]],
     solve: [["Okay, here's the trick.", 4], ['Same base?', 2], ['Just add the exponents.', 4], ['Three plus seven', 3], ['plus five plus four', 4], ['plus one is twenty.', 4], ["So it's two to the twentieth.", 6], ["That's C.", 2]],
     end: [['And my answer', 3], ['matches Scribe.', 2]], bye: [['', 2]] };
   const CAPS = [];

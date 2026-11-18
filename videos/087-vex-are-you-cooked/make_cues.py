@@ -3,7 +3,7 @@
 python3 -I videos/087-vex-are-you-cooked/make_cues.py   then   python3 -I audio/synth.py 087-vex-are-you-cooked
 Every time comes from story.json (the narration's word times) with the SAME anchors as shots.js (T and the app clock A).
 
-Sound identity: a creator's desk video. The user's CUTE track from frame 1 (tools/presets.json 'cute'), ~8 dB under the voice, and
+Sound identity: a creator's desk video with NO music (user, Nov 17: "remove the music"; the first cut had the cute track): the voice and
 only the foley the picture shows: the pen tapping the page as she reads, a camera shutter, soft screen taps, typing, the pen
 scribbling (on the app's page and on her own), a small chime when her answer matches. No synth score."""
 import json, os
@@ -60,7 +60,7 @@ e(T['nott'] - 0.02, "pop", -23, 0.0, pitch=1.2); e(T['cooked3'] + 0.3, "gold_chi
 
 amb = [{"sound": "room_tone", "t0": 0.0, "t1": D, "fade_in": 0.2, "fade_out": 0.5, "gain_db": -38, "seed": 871}]
 cues = {
-    "title": "087 - let's play: are you cooked? (Vex UGC dupe at her desk, the user's cute track from frame 1 + Fish 'Mommy' 60bd8f0f)",
+    "title": "087 - let's play: are you cooked? (Vex UGC dupe at her desk, no music: voice + foley + Fish 'Mommy' 60bd8f0f)",
     "duration": D, "target_lufs": -14.0, "limiter_ceiling_dbtp": -1.5, "end_fade": [D - 0.3, D],
     "stem_gain_db": {"music": -11.0, "sfx": 2.5, "amb": 5.0, "voice": 0.0},
     "stem_dynamics": {"music": {"limit_dbfs": -6.0, "lim_win": 0.015}, "sfx": {"comp_thr_dbfs": -14.0, "ratio": 2.5, "win": 0.004, "limit_dbfs": -5.0},
@@ -68,8 +68,10 @@ cues = {
     "sfx_lowpass_hz": 5200,
     "voice": {"file": "voice.wav", "gain_db": 0.0, "duck_db": -8.0, "amb_duck_db": -5.0, "presence_db": 2.0, "hp": 75},
     "shots": [B[b]['t0'] for b in story['order']] + [D],
-    # user, Nov 10: music from FRAME 1 on Scribe reels; every Vex reel plays the user's own CUTE track (tools/presets.json 'cute'; pick 0 = ZOOM UP)
-    "music": {"preset": "cute", "pick": 0, "file_in": 0.0, "file_fade_in": 0.1, "file_gain_db": -10.5},
+    # user, Nov 17, on the first cut (which had the cute track ZOOM UP ~8 dB under the voice): "remove the music". No bed at all: an empty score
+    # (voice + foley + room tone only, like the creator ad it dupes; a sound can be added in the app at upload).
+    "music": {"gain_db": 0.0, "reverb_db": -14.0, "pad_db": 0.0, "pad_reverb_db": -6.0, "mallet_db": 0.0, "drums_db": 0.0, "instrument": "pluck", "end": D,
+              "chords": [[0.0, "C"]], "sections": [], "melody": [], "mallet_melody": [], "pad": [], "drums": [], "drum_patterns": []},
     "ambience": amb, "events": sorted(ev, key=lambda x: x["t"]),
 }
 json.dump(cues, open(os.path.join(HERE, 'cues.json'), 'w'), indent=1)

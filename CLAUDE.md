@@ -887,6 +887,9 @@ videos/NNN-slug/
   and drawn to a canvas contact sheet in the browser pane. The Fish voice "Mommy" `60bd8f0f5bbc462a8fa1686dd81af336` (user's pick,
   Nov 17; not the older Mommy 5233…): speed 1.15 + tempo 1.12 = 2.6 words/s. `check_voice.py` needs a Python ≤ 3.12 venv
   (`~/.cache/edstudio/sdxl/bin/python -m venv <scratch>/fw`; no faster-whisper wheel for 3.15).
+  **After the first cut the user said "remove the music"** (a creator-ad dupe plays as voice + foley only: an EMPTY score in make_cues.py,
+  no cute track; `final.mp4` = the no-music cut) **and rejected "a personal tutor": "Fuck no, it's a homework cheater. So just say
+  that outright"** — in Scribe dupes say what it is ("a homework cheater that does the handwriting for you"), no tutor euphemism.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

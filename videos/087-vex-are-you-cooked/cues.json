@@ -1,11 +1,11 @@
 {
- "title": "087 - let's play: are you cooked? (Vex UGC dupe at her desk, the user's cute track from frame 1 + Fish 'Mommy' 60bd8f0f)",
- "duration": 52.06,
+ "title": "087 - let's play: are you cooked? (Vex UGC dupe at her desk, no music: voice + foley + Fish 'Mommy' 60bd8f0f)",
+ "duration": 52.28,
  "target_lufs": -14.0,
  "limiter_ceiling_dbtp": -1.5,
  "end_fade": [
-  51.760000000000005,
-  52.06
+  51.980000000000004,
+  52.28
  ],
  "stem_gain_db": {
   "music": -11.0,
@@ -49,23 +49,38 @@
   23.358,
   28.25,
   33.224,
-  36.763,
-  46.911,
-  49.812,
-  52.06
+  36.979,
+  47.127,
+  50.028,
+  52.28
  ],
  "music": {
-  "preset": "cute",
-  "pick": 0,
-  "file_in": 0.0,
-  "file_fade_in": 0.1,
-  "file_gain_db": -10.5
+  "gain_db": 0.0,
+  "reverb_db": -14.0,
+  "pad_db": 0.0,
+  "pad_reverb_db": -6.0,
+  "mallet_db": 0.0,
+  "drums_db": 0.0,
+  "instrument": "pluck",
+  "end": 52.28,
+  "chords": [
+   [
+    0.0,
+    "C"
+   ]
+  ],
+  "sections": [],
+  "melody": [],
+  "mallet_melody": [],
+  "pad": [],
+  "drums": [],
+  "drum_patterns": []
  },
  "ambience": [
   {
    "sound": "room_tone",
    "t0": 0.0,
-   "t1": 52.06,
+   "t1": 52.28,
    "fade_in": 0.2,
    "fade_out": 0.5,
    "gain_db": -38,
@@ -511,11 +526,11 @@
    "gain_db": -24,
    "pan": 0.0,
    "args": {
-    "dur": 0.3189999999999955
+    "dur": 0.5
    }
   },
   {
-   "t": 36.763,
+   "t": 36.979,
    "sound": "pop",
    "gain_db": -30,
    "pan": 0.0,
@@ -524,7 +539,7 @@
    }
   },
   {
-   "t": 37.063,
+   "t": 37.279,
    "sound": "knock",
    "gain_db": -30,
    "pan": 0.15,
@@ -533,7 +548,7 @@
    }
   },
   {
-   "t": 38.041,
+   "t": 38.258,
    "sound": "knock",
    "gain_db": -30,
    "pan": 0.15,
@@ -542,7 +557,7 @@
    }
   },
   {
-   "t": 38.44,
+   "t": 38.657,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -551,7 +566,7 @@
    }
   },
   {
-   "t": 38.94,
+   "t": 39.157,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -560,7 +575,7 @@
    }
   },
   {
-   "t": 39.44,
+   "t": 39.657,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -569,7 +584,7 @@
    }
   },
   {
-   "t": 39.94,
+   "t": 40.157,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -578,7 +593,7 @@
    }
   },
   {
-   "t": 40.44,
+   "t": 40.657,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -587,7 +602,7 @@
    }
   },
   {
-   "t": 40.919,
+   "t": 41.136,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -596,7 +611,7 @@
    }
   },
   {
-   "t": 41.419,
+   "t": 41.636,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -605,7 +620,7 @@
    }
   },
   {
-   "t": 41.919,
+   "t": 42.136,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -614,7 +629,7 @@
    }
   },
   {
-   "t": 42.419,
+   "t": 42.636,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -623,7 +638,7 @@
    }
   },
   {
-   "t": 42.919,
+   "t": 43.136,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -632,7 +647,7 @@
    }
   },
   {
-   "t": 43.419,
+   "t": 43.636,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -641,7 +656,7 @@
    }
   },
   {
-   "t": 43.919,
+   "t": 44.136,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -650,7 +665,7 @@
    }
   },
   {
-   "t": 44.838,
+   "t": 45.054,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -659,7 +674,7 @@
    }
   },
   {
-   "t": 45.338,
+   "t": 45.554,
    "sound": "pen_scribble",
    "gain_db": -21,
    "pan": 0.12,
@@ -668,7 +683,7 @@
    }
   },
   {
-   "t": 46.128,
+   "t": 46.344,
    "sound": "pen_scribble",
    "gain_db": -20,
    "pan": 0.1,
@@ -677,7 +692,7 @@
    }
   },
   {
-   "t": 47.537,
+   "t": 47.753,
    "sound": "pop",
    "gain_db": -30,
    "pan": 0.0,
@@ -686,7 +701,7 @@
    }
   },
   {
-   "t": 47.627,
+   "t": 47.843,
    "sound": "gold_chime",
    "gain_db": -24,
    "pan": 0.0,
@@ -702,7 +717,7 @@
    }
   },
   {
-   "t": 49.672,
+   "t": 49.888,
    "sound": "pop",
    "gain_db": -30,
    "pan": 0.0,
@@ -711,7 +726,7 @@
    }
   },
   {
-   "t": 49.792,
+   "t": 50.008,
    "sound": "pop",
    "gain_db": -23,
    "pan": 0.0,
@@ -720,7 +735,7 @@
    }
   },
   {
-   "t": 50.448,
+   "t": 50.665,
    "sound": "gold_chime",
    "gain_db": -26,
    "pan": 0.1,
