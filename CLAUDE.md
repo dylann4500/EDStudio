@@ -967,6 +967,24 @@ videos/NNN-slug/
   spacing: at +0.10 they float in FRONT of her fringe (wrong layering), at +0.074 they are inside her face; hide `dressGoth`'s hair
   shades, hip ties and bandeau charm for this look. `tools/render.mjs` once failed its mux with "Error writing trailer… Input/output
   error" while three stills ran beside it: `final.mp4` was unreadable ("moov atom not found"); re-run the render alone.
+- **Lecture hall + a phone-POV shot-for-shot clone (090, "No AI??", `videos/090-vex-no-ai`; Vex UGC dupe of a 45.6M-view study-app ad):**
+  the user: "when I say clone, I mean clone: copy the camera movements, camera angles, setting, everything". The whole reel is ONE seat:
+  the camera never moves, the phone's ZOOM does (fov 58 → 21 on the professor → 58 → a tilt down → 23 → 9 on a classmate's laptop, then
+  one cut to a second lens position at fov 8.6), with a small handheld sway scaled by the fov. All in shots.js (copy it): a tiered hall
+  (`TIER(r)`, `rowZ(r)`: 0.16 m per row), a blackboard whose chalk strokes are a canvas path revealed by length (`drawBoard(p)`; her writing
+  arm is aimed at the chalk point: measure the shoulder, then aim), projection screens with a made-up crest, a demo bench + a toy robot
+  arm, ~35 seated `makePerson` students in carriers at their tier with stock laptops, `makeLaptop(tex)` (screen plane = any canvas), a
+  browser-chrome + made-up course site ("ClassHub") + our own Scribe desk drawn on the classmate's 1440 × 900 screen. Lessons: (1) the
+  classmate must sit BESIDE the sightline, not on it: seated in front of her laptop her head and shoulder filled a third of the frame, so
+  she sits 30 cm left of it and her typing hands are their own props on the keyboard (sleeves running off-frame toward her) — the toy
+  rig's arms can't reach sideways; (2) put the thing the lens ends on (the handwritten page) on the side of the screen AWAY from her
+  shoulder; (3) a page inside a laptop UI needs ≥ 540 px of the 1440 canvas to be readable at fov 9; (4) DOM emoji (😭 🤦‍♀️) do render in
+  headless Chrome on this Mac, canvas emoji still don't; (5) the reference's soundtrack was a commercial song: ours has none — her
+  line comes from the front of the hall via narrate.py `cast` + `fx: "far"`; (6) Vex wears the TEACHER outfit here, not the bikini (user:
+  "put vex in the mommy teacher outfit instead of bikini"): `engine/vexwear.js` `dressTeacher(VEX, bodyUrl)` + `teacherLook(VEX, GOTH)`
+  (a blouse + skirt painted on the body atlas by UV region and skin weights, round glasses; written for 089 by another session).
+  **Finished mommy reels also go to Google Drive → "scribe stuff" → "3 - scribe mommy"** (mp4 + caption .txt; the connector takes
+  captions but rejects a 9.5 MB mp4: use the Chrome relay in the memory note `drive-scribe-stuff`).
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
