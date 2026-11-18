@@ -1000,6 +1000,22 @@ videos/NNN-slug/
   usual 9.4 MB budget is pointless: 7.1 MB (3,600 kb/s HEVC) is under the Drive connector's limit, so the same file goes to
   exports/TO-UPLOAD and to Drive with `create_file` + a file reference. Background typing must sit in the gaps between her words
   (`free(t, d)` in make_cues.py) or synth's onset check flags every burst as masked.
+- **A live video call on a phone prop + date your references (093, `videos/093-vex-tutor-roast`, Vex UGC dupe #6):** the user (Nov 18):
+  "these are all old UGC though, from like 2023, can you find ones from 2026 that also did really well". Nearly every row in
+  docs/reference/ugc-hits.md was 2022–2025: **a TikTok id's top 32 bits are its post time (`id >> 32` = unix seconds): date every
+  reference before offering it** (the doc now has a 2026-only table; breakdown libraries like ugcmaxx.com and viral.app name dated
+  videos; a creator's Popular tab works in the browser pane but TikTok stops serving profile grids after ~3 quick loads). The pick:
+  a language app's "my tutor is roasting me" (a fake-crying selfie under a small top text, her phone on the desk with the app's animated
+  tutor glaring → "HAHAHA" → correcting her, the selfie again). Ours: the gremlin cries over calc, **Vex is the tutor on the call**,
+  then Scribe slides up over the call and writes the page (the call pops back as a corner tile). Vex is a person on a call with our
+  own plain call UI, never presented as a feature of Scribe. How: **render the caller into a `WebGLRenderTarget` every frame** (540 ×
+  1152, HalfFloat, 4 samples; her dorm visible + the library hidden for that pass, her own selfie lens `cam2`, then swap the roots
+  back for the main camera) and show `RT.texture` on a plane on a phone lying on the table; a second transparent canvas plane 0.6 mm
+  above carries the UI; z-order by position (video under the UI during the call, above it as the tile). Film the phone straight down
+  from 0.285 → 0.2 m with `up` = the phone's top. Gremlin additions in its `makeGremlin`: `tears`, `snot` (a bubble that grows and
+  pops), `palm` (her hand to her temple: at the forehead's centre the mitt covered her whole face). Keep the video full-screen under
+  the rising app sheet and pop the tile in after: shrinking it early showed the black bezel. A laugh = VRoid `happy 0.85` + head back
+  + a 46 rad/s shoulder bob (her resting face still never uses `happy`).
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

@@ -1,0 +1,280 @@
+{
+ "title": "093 - why is calc so hard (Vex UGC dupe #6: a crying selfie, a video call with Vex, Scribe; no music: sobs, flies, the pen + Fish 'Mommy' clean takes)",
+ "duration": 20.45,
+ "target_lufs": -14.0,
+ "limiter_ceiling_dbtp": -1.5,
+ "end_fade": [
+  20.15,
+  20.45
+ ],
+ "stem_gain_db": {
+  "music": -11.0,
+  "sfx": 2.5,
+  "amb": 5.0,
+  "voice": 0.0
+ },
+ "stem_dynamics": {
+  "music": {
+   "limit_dbfs": -6.0,
+   "lim_win": 0.015
+  },
+  "sfx": {
+   "comp_thr_dbfs": -14.0,
+   "ratio": 2.5,
+   "win": 0.004,
+   "limit_dbfs": -5.0
+  },
+  "voice": {
+   "comp_thr_dbfs": -12.0,
+   "ratio": 1.8,
+   "win": 0.01,
+   "limit_dbfs": -2.0
+  }
+ },
+ "sfx_lowpass_hz": 5200,
+ "voice": {
+  "file": "voice.wav",
+  "gain_db": 0.0,
+  "duck_db": -8.0,
+  "amb_duck_db": -5.0,
+  "presence_db": 0.0,
+  "hp": 70
+ },
+ "shots": [
+  0.0,
+  3.771,
+  16.048000000000002,
+  20.45
+ ],
+ "music": {
+  "gain_db": 0.0,
+  "reverb_db": -14.0,
+  "pad_db": 0.0,
+  "pad_reverb_db": -6.0,
+  "mallet_db": 0.0,
+  "drums_db": 0.0,
+  "instrument": "pluck",
+  "end": 20.45,
+  "chords": [
+   [
+    0.0,
+    "C"
+   ]
+  ],
+  "sections": [],
+  "melody": [],
+  "mallet_melody": [],
+  "pad": [],
+  "drums": [],
+  "drum_patterns": []
+ },
+ "ambience": [
+  {
+   "sound": "room_tone",
+   "t0": 0.0,
+   "t1": 20.45,
+   "fade_in": 0.1,
+   "fade_out": 0.4,
+   "gain_db": -36,
+   "seed": 931
+  },
+  {
+   "sound": "buzz",
+   "t0": 0.0,
+   "t1": 3.771,
+   "fade_in": 0.1,
+   "fade_out": 0.1,
+   "gain_db": -30,
+   "pan": -0.2,
+   "seed": 932,
+   "args": {
+    "rate": 190.0
+   }
+  },
+  {
+   "sound": "buzz",
+   "t0": 16.048000000000002,
+   "t1": 20.45,
+   "fade_in": 0.1,
+   "fade_out": 0.4,
+   "gain_db": -30,
+   "pan": -0.2,
+   "seed": 933,
+   "args": {
+    "rate": 190.0
+   }
+  }
+ ],
+ "events": [
+  {
+   "t": 0.08,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.62,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 0.78,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.6799999999999999,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 1.48,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.74,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 2.18,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.62,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 2.88,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.6799999999999999,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 3.58,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.74,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 3.771,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 11.442,
+   "sound": "flash_swish",
+   "gain_db": -27,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.3,
+    "peak": 0.5
+   }
+  },
+  {
+   "t": 13.982,
+   "sound": "pen_scribble",
+   "gain_db": -25,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.45
+   }
+  },
+  {
+   "t": 14.482,
+   "sound": "pen_scribble",
+   "gain_db": -25,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.45
+   }
+  },
+  {
+   "t": 15.068,
+   "sound": "gold_chime",
+   "gain_db": -26,
+   "pan": 0.0,
+   "args": {
+    "notes": [
+     81,
+     86
+    ],
+    "spacing": 0.07,
+    "vel": 0.2,
+    "dur": 0.45
+   }
+  },
+  {
+   "t": 16.048,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 16.148,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.62,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 16.848,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.6799999999999999,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 17.548,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.74,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 18.248,
+   "sound": "whimper",
+   "gain_db": -27,
+   "pan": -0.1,
+   "args": {
+    "pitch": 0.62,
+    "dur": 0.42
+   }
+  },
+  {
+   "t": 19.168,
+   "sound": "pop",
+   "gain_db": -19,
+   "pan": 0.0,
+   "args": {
+    "pitch": 0.8
+   }
+  }
+ ]
+}

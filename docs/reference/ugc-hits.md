@@ -94,7 +94,7 @@ write-up (ugcmaxx.com's breakdown library, viral.app's Knowunity + Cluely pieces
 | 5.3M (w) | Mar 11 | @patrickstudiess (no link in the write-up) | Knowunity (ad) | n/a | "MOM, my phone is literally SAVING my grades!! 😏": a graded test, "and it's 100% free" |
 | 4.9M | Sep 20 | https://www.tiktok.com/@irene.learns.english/video/7687619554079493409 | Pingo AI | 31 s | An AI tutor chat goes off-script and she plays along (453K likes, 40K saves) |
 | 4.85M (w) | Oct 23 | https://www.tiktok.com/@faith.lunarflow/video/7699897953116343566 | Stardust | n/a | She acts out a complaint, a tracker screen pays it off |
-| 3.6M | Sep 6 | https://www.tiktok.com/@angellingojourney/video/7682439164587019538 | Airlearn | 16 s | "Why is Thai so hard to learn? 😭": my tutor is roasting me |
+| 3.6M | Sep 6 | https://www.tiktok.com/@angellingojourney/video/7682439164587019538 | Airlearn | 16 s | "Why is Thai so hard to learn? 😭": my tutor is roasting me → **duped as 093** |
 | 3.3M | Oct 16 | https://www.tiktok.com/@howtosaynihao/video/7697328901172874516 | Pingo AI | 20 s | Lesson banter with the AI tutor (617K likes, 47K saves) |
 | 2.5M | Jul 24 | https://www.tiktok.com/@prezloves/video/7665903323236601118 | Vent Now (ad) | 7 s | "Baddie to baddie, if your relationship is ACTUALLY healthy…": a peer hook to camera, the app as one tip |
 | 2.5M | Apr 2 | https://www.tiktok.com/@studywith.iana/video/7624271147504291092 | Natural Write | 5 s | "Thanks for the tip" |
