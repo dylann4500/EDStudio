@@ -15,13 +15,13 @@ norm = lambda w: ''.join(c for c in w.lower() if c.isalnum())
 def W(beat, word, n=1): return [w[1] for w in B[beat]['w'] if w[0] == norm(word)][n - 1]
 
 T = dict(number=W('q', 'number'), fourteen=W('q', 'fourteen'), pw=[W('q', w) for w in ('third', 'seventh', 'fifth', 'fourth', 'first')], calc=W('q', 'calculator'),
-         cant=W('q', 'cant'), idont=W('me', 'i'), because=W('me', 'because'), snapB=B['snap']['t0'], snap=W('snap', 'snap'), question=W('snap', 'question'),
+         cant=W('q', 'cant'), idont=W('me', 'because'), because=W('me', 'because'), snapB=B['snap']['t0'], snap=W('snap', 'snap'), question=W('snap', 'question'),
          writeB=B['write']['t0'], solves=W('write', 'solves'), handwriting=W('write', 'handwriting'), moreB=B['more']['t0'], type=W('more', 'type'),
          steps1=W('more', 'steps'), and2=W('more', 'and'), subB=B['subjects']['t0'], chem=W('subjects', 'chemistry'), phys=W('subjects', 'physics'),
          bio=W('subjects', 'bio'), econ=W('subjects', 'econ'), youName=W('subjects', 'you'), tutorB=B['tutor']['t0'], solveB=B['solve']['t0'],
          trick=W('solve', 'trick'), same=W('solve', 'same'), exponents=W('solve', 'exponents'), three=W('solve', 'three'), twenty=W('solve', 'twenty'),
-         so=W('solve', 'so'), twentieth=W('solve', 'twentieth'), thats=W('solve', 'thats'), c=W('solve', 'c'), matches=W('end', 'matches'), nott=W('bye', 'not'), cooked3=W('bye', 'cooked'))
-A = dict(tapIcon=T['because'] + 0.1, shutter=T['snap'] + 0.12, keepTap=T['question'] + 0.3, sendTap=T['writeB'] - 0.2, typeA=T['type'] + 0.12, typeB=T['steps1'] + 0.38,
+         so=W('solve', 'so'), twentieth=W('solve', 'twentieth'), thats=W('solve', 'thats'), c=W('solve', 'c'), matches=W('end', 'matches'), nott=W('bye', 'mommys'), cooked3=W('bye', 'cooked'))
+A = dict(tapIcon=T['because'] + 0.3, shutter=T['snap'] + 0.12, keepTap=T['question'] + 0.3, sendTap=T['writeB'] - 0.2, typeA=T['type'] + 0.12, typeB=T['steps1'] + 0.38,
          send2=T['steps1'] + 0.5, writeB0=T['and2'] + 0.35, replayTap=T['tutorB'] + 0.32)
 CUTS = [T['number'] - 0.12, T['cant'] - 0.14, T['idont'] - 0.1, T['snapB'], T['writeB'], T['moreB'], T['subB'], T['tutorB'], T['solveB'], T['matches'] - 0.14, T['nott'] - 0.14]
 

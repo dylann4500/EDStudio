@@ -1,5 +1,5 @@
 {
- "title": "Let's play: are you cooked? (Vex UGC dupe of a tutor's SAT-question ad, smooth render; Scribe: snap -> solve -> write, follow-up, subjects)",
+ "title": "Let's play: are you cooked? (Vex UGC dupe of a tutor's SAT-question ad, smooth render, no music, mommy persona; Scribe: scan -> solve -> write, follow-up, subjects, Replay)",
  "tone": "promo",
  "mode": "pov",
  "preset": "vex",
@@ -32,17 +32,17 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Let's play, are you cooked?",
+   "say": "Let's play a game, baby. Are you cooked?",
    "callouts": []
   },
   {
    "id": "q",
-   "say": "Number fourteen. Evaluate two to the third, times two to the seventh, times two to the fifth, times two to the fourth, times two to the first. No calculator. Can't get it in ten seconds? You're cooked.",
+   "say": "Number fourteen. Evaluate two to the third, times two to the seventh, times two to the fifth, times two to the fourth, times two to the first. No calculator. Can't get it in ten seconds? Aww, baby. You're cooked.",
    "callouts": []
   },
   {
    "id": "me",
-   "say": "Me? I don't have to worry, because I have Scribe.",
+   "say": "Mommy doesn't have to worry, because mommy has Scribe.",
    "callouts": []
   },
   {
@@ -67,12 +67,12 @@
   },
   {
    "id": "tutor",
-   "say": "It's basically a homework cheater that does the handwriting for you.",
+   "say": "It's basically a homework cheater that does the handwriting for you. Mommy won't tell.",
    "callouts": []
   },
   {
    "id": "solve",
-   "say": "Okay, here's the trick. Same base? Just add the exponents. Three plus seven plus five plus four plus one is twenty. So it's two to the twentieth. That's C.",
+   "say": "Okay, come here. Here's the trick. Same base? Just add the exponents. Three plus seven plus five plus four plus one is twenty. So it's two to the twentieth. That's C.",
    "callouts": []
   },
   {
@@ -83,17 +83,23 @@
   },
   {
    "id": "bye",
-   "say": "Not cooked.",
-   "callouts": [],
-   "gain_db": 5.0
+   "say": "Mommy's never cooked.",
+   "callouts": []
   }
  ],
  "fish": {
   "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
   "model": "s2.1-pro",
-  "speed": 1.15,
-  "temperature": 0.58,
-  "tempo": 1.12
+  "speed": 1.08,
+  "temperature": 0.62,
+  "tempo": 1.15
  },
- "pauseByWords": true
+ "pauseByWords": true,
+ "maxPause": 0.22,
+ "endPad": 0.25,
+ "breath": {
+  "db": -6.0,
+  "keep": 0.3,
+  "margin": 0.06
+ }
 }

@@ -54,8 +54,8 @@ export async function build(studio, story) {
   const T = {
     cooked1: W('hook', 'cooked'), number: W('q', 'number'), fourteen: W('q', 'fourteen'), evaluate: W('q', 'evaluate'),
     two: [1, 2, 3, 4, 5].map((n) => W('q', 'two', n)), pw: ['third', 'seventh', 'fifth', 'fourth', 'first'].map((w) => W('q', w)),
-    no: W('q', 'no'), calc: W('q', 'calculator'), cant: W('q', 'cant'), ten: W('q', 'ten'), youre: W('q', 'youre'), cooked2: W('q', 'cooked'),
-    me: B.me.t0, idont: W('me', 'i'), because: W('me', 'because'), scribe1: W('me', 'scribe'),
+    no: W('q', 'no'), calc: W('q', 'calculator'), cant: W('q', 'cant'), ten: W('q', 'ten'), aww: W('q', 'aww'), baby: W('q', 'baby'), youre: W('q', 'youre'), cooked2: W('q', 'cooked'),
+    me: B.me.t0, idont: W('me', 'because'), because: W('me', 'because'), scribe1: W('me', 'scribe'),
     snapB: B.snap.t0, snap: W('snap', 'snap'), question: W('snap', 'question'),
     writeB: B.write.t0, solves: W('write', 'solves'), written: W('write', 'written'), handwriting: W('write', 'handwriting'),
     moreB: B.more.t0, type: W('more', 'type'), show: W('more', 'show'), steps1: W('more', 'steps'), and2: W('more', 'and'), extra: W('more', 'extra'),
@@ -64,10 +64,10 @@ export async function build(studio, story) {
     solveB: B.solve.t0, trick: W('solve', 'trick'), same: W('solve', 'same'), base: W('solve', 'base'), just: W('solve', 'just'), exponents: W('solve', 'exponents'),
     three: W('solve', 'three'), seven: W('solve', 'seven'), five: W('solve', 'five'), four: W('solve', 'four'), one: W('solve', 'one'), twenty: W('solve', 'twenty'),
     so: W('solve', 'so'), twentieth: W('solve', 'twentieth'), thats: W('solve', 'thats'), c: W('solve', 'c'),
-    endB: B.end.t0, matches: W('end', 'matches'), scribe2: W('end', 'scribe'), not: W('bye', 'not'), cooked3: W('bye', 'cooked'),
+    endB: B.end.t0, matches: W('end', 'matches'), scribe2: W('end', 'scribe'), not: W('bye', 'mommys'), cooked3: W('bye', 'cooked'),
   };
   // the app's own clock (taps and transitions)
-  const A = { tapIcon: T.because + 0.1, shutter: T.snap + 0.12, keepTap: T.question + 0.3, sendTap: T.writeB - 0.2, typeA: T.type + 0.12, typeB: T.steps1 + 0.38,
+  const A = { tapIcon: T.because + 0.3, shutter: T.snap + 0.12, keepTap: T.question + 0.3, sendTap: T.writeB - 0.2, typeA: T.type + 0.12, typeB: T.steps1 + 0.38,
     send2: T.steps1 + 0.5, scrollA: T.and2 - 0.05, scrollB: T.and2 + 0.42, writeB0: T.and2 + 0.35, replayTap: T.tutorB + 0.32 };
   A.open = A.tapIcon + 0.12; A.scanIn = A.shutter + 0.3; A.composer = A.keepTap + 0.2;
 
@@ -397,22 +397,22 @@ export async function build(studio, story) {
   document.head.appendChild(st);
   const cap = document.createElement('div'); cap.className = 'cap'; ui.appendChild(cap);
   const CH = { hook: null,
-    q: [['Number fourteen.', 2], ['Evaluate', 1], ['two to the third,', 4], ['times two to the seventh,', 5], ['times two to the fifth,', 5], ['times two to the fourth,', 5], ['times two to the first.', 5], ['No calculator.', 2], ["Can't get it in ten seconds?", 6], ["You're cooked.", 2]],
-    me: [['Me?', 1], ["I don't have to worry,", 5], ['because I have Scribe.', 4]],
+    q: [['Number fourteen.', 2], ['Evaluate', 1], ['two to the third,', 4], ['times two to the seventh,', 5], ['times two to the fifth,', 5], ['times two to the fourth,', 5], ['times two to the first.', 5], ['No calculator.', 2], ["Can't get it in ten seconds?", 6], ['Aww, baby.', 2], ["You're cooked.", 2]],
+    me: [["Mommy doesn't have to worry,", 5], ['because mommy has Scribe.', 4]],
     snap: [['All I do is', 4], ['snap a picture', 3], ['of the question,', 3]],
     write: [['and it solves it,', 4], ['every step shown,', 3], ['written out', 2], ['in my own handwriting.', 4]],
     more: [["If that's not enough,", 4], ['I type,', 2], ['“show more steps”', 3], ['and it rewrites it', 4], ['with extra steps.', 3]],
     subjects: [["And it's not just math.", 5], ['Chemistry,', 1], ['physics,', 1], ['bio,', 1], ['econ,', 1], ['you name it.', 3]],
-    tutor: [["It's basically", 2], ['a homework cheater', 3], ['that does the handwriting', 4], ['for you.', 2]],
-    solve: [["Okay, here's the trick.", 4], ['Same base?', 2], ['Just add the exponents.', 4], ['Three plus seven', 3], ['plus five plus four', 4], ['plus one is twenty.', 4], ["So it's two to the twentieth.", 6], ["That's C.", 2]],
-    end: [['And my answer', 3], ['matches Scribe.', 2]], bye: [['', 2]] };
+    tutor: [["It's basically", 2], ['a homework cheater', 3], ['that does the handwriting', 4], ['for you.', 2], ["Mommy won't tell.", 3]],
+    solve: [['Okay, come here.', 3], ["Here's the trick.", 3], ['Same base?', 2], ['Just add the exponents.', 4], ['Three plus seven', 3], ['plus five plus four', 4], ['plus one is twenty.', 4], ["So it's two to the twentieth.", 6], ["That's C.", 2]],
+    end: [['And my answer', 3], ['matches Scribe.', 2]], bye: [['', 3]] };
   const CAPS = [];
   for (const id of story.order) { const ch = CH[id], ws = B[id].w; if (!ch) continue; let i = 0; for (const [text, n] of ch) { if (text) CAPS.push({ text, t0: ws[i][1], t1: ws[i + n - 1][2] }); i += n; } if (i !== ws.length) throw new Error(`captions: beat ${id} has ${ws.length} words, chunks cover ${i}`); }
   CAPS.forEach((c, i) => { const nx = CAPS[i + 1]; c.end = c.t1; c.t1 = nx && nx.t0 - c.t1 < 0.45 ? nx.t0 : c.t1 + 0.25; });
   const stickers = [
     { lines: ["Let's play:", 'are you cooked?'], t0: 0.06, t1: T.number - 0.12, y: 0.585 },
     { lines: ['my answer matches', 'Scribe ✓'], t0: T.matches - 0.05, t1: T.not - 0.12, y: 0.2 },
-    { lines: ['not cooked ✓'], t0: T.not - 0.02, t1: 1e9, y: 0.6 },
+    { lines: ['not cooked ✓'], t0: T.cooked3 - 0.12, t1: 1e9, y: 0.6 },
   ].map((s) => { const el = document.createElement('div'); el.className = 'stk'; el.innerHTML = s.lines.join('<br>'); el.style.top = `${s.y * 1920}px`; ui.appendChild(el); return { ...s, el }; });
   let capKey = '';
   function text(t, sh) {
@@ -433,7 +433,9 @@ export async function build(studio, story) {
   const SH = [
     { id: 'face1', t0: 0, vex: (t) => ({ lean: 0.08, tilt: 0.1 * ease(u01(t, T.cooked1 - 0.3, T.cooked1 + 0.2)), nod: -0.2, turn: 0.04, look: [0, 0.15], face: CONF(t, { surprised: t > T.cooked1 - 0.15 ? 0.2 : 0.05 }) }), tip: REST_TIP, cam: (t) => selfie(t, 0, T.number) },
     { id: 'paperQ', t0: T.number - 0.12, pov: true, grip: 0.066, vex: () => ({ lean: 0.06 }), tip: tipQ, cam: (t) => povCam(t, T.number, T.cant, 560, 705) },
-    { id: 'face2', t0: T.cant - 0.14, vex: (t) => ({ lean: 0.08, tilt: lerp(-0.09, 0.12, ease(u01(t, T.me - 0.2, T.me + 0.1))), nod: -0.2 + 0.1 * ease(u01(t, T.youre - 0.15, T.youre + 0.1)) * (1 - ease(u01(t, T.me - 0.2, T.me))), turn: lerp(-0.05, 0.08, ease(u01(t, T.me - 0.2, T.me + 0.1))), look: [0, 0.15], face: CONF(t, { relaxed: t > T.youre && t < T.me - 0.1 ? 0.2 : 0.08, angry: t < T.me - 0.1 ? 0.22 : 0.05, surprised: t >= T.me - 0.1 ? 0.3 : 0 }) }), tip: REST_TIP, cam: (t) => selfie(t, T.cant, T.idont, -0.07) },
+    { id: 'face2', t0: T.cant - 0.14, vex: (t) => { const m = ease(u01(t, T.me - 0.25, T.me + 0.1)), aw = ease(u01(t, T.aww - 0.15, T.aww + 0.15)) * (1 - m);
+      return { lean: 0.08, tilt: lerp(lerp(-0.09, -0.16, aw), 0.12, m), nod: -0.2 + 0.08 * aw, turn: lerp(-0.05, 0.07, m), look: [0, 0.15],
+        face: CONF(t, { relaxed: 0.1 + 0.18 * Math.max(aw, m), angry: 0.2 * (1 - aw) * (1 - m) + 0.06, blinkLeft: t > T.baby + 0.12 && t < T.baby + 0.62 ? 1 : 0 }) }; }, tip: REST_TIP, cam: (t) => selfie(t, T.cant, T.idont, -0.07) },
     { id: 'home', t0: T.idont - 0.1, app: 'home', capY: 0.72 },
     { id: 'scan', t0: T.snapB, app: 'scan', capY: 0.8 },
     { id: 'desk', t0: T.writeB, app: 'desk' },

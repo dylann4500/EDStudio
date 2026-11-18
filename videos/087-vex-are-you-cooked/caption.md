@@ -14,5 +14,7 @@ Let's play: are you cooked? 😈
   written on screen as if a pen were doing it; Pause + Finish now while it writes, then Shuffle · Replay · Export PDF),
   §Follow-ups (a prompt typed on the desk continues the assignment: "show more steps"), subjects (maths, physics, chemistry,
   biology, economics; pages from engine/build/subjects.js). The phone UI is our own mock-up; the home screen is generic (no real OS).
-- Voice: the Fish library voice "Mommy" 60bd8f0f5bbc462a8fa1686dd81af336 (generic, the user's pick Nov 17). Lighter Vex persona.
+- Voice: the Fish library voice "Mommy" 60bd8f0f5bbc462a8fa1686dd81af336 (generic, the user's pick Nov 17), slower and softer in cut 3.
+  Persona: mommy lines back in at the user's request ("baby", "Aww, baby", "Mommy won't tell", "Mommy's never cooked"); flirty, no more.
+- No music (user, Nov 17): voice + foley only. Scribe is called "a homework cheater" outright (user's wording).
 - No link, no plug. -->

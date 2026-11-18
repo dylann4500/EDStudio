@@ -890,6 +890,10 @@ videos/NNN-slug/
   **After the first cut the user said "remove the music"** (a creator-ad dupe plays as voice + foley only: an EMPTY score in make_cues.py,
   no cute track; `final.mp4` = the no-music cut) **and rejected "a personal tutor": "Fuck no, it's a homework cheater. So just say
   that outright"** — in Scribe dupes say what it is ("a homework cheater that does the handwriting for you"), no tutor euphemism.
+  **Then: "because there's no more music, just add more momminess in the voice"** → cut 3: the mommy lines back ("baby", "Aww, baby",
+  "Mommy doesn't have to worry", "Mommy won't tell", "Mommy's never cooked"; flirty, never kink) and a softer read: Fish speed 1.08,
+  temperature 0.62, the breaths left in (`breath` −6 dB / keep 0.3, `maxPause` 0.22, `endPad` 0.25), `fish.tempo` 1.15 → 2.3 words/s,
+  60.8 s (tempo 1.06 ran 66.7 s: the q beat dragged). With no music under her, the breathy read carries the reel.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
