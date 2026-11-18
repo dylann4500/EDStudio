@@ -140,7 +140,7 @@ Real handwriting: `videos/049-scribe-promo/hand.json` (the repo's demo glyphs) v
   used twice, retire it for a while), scanned-pages chip of 12 pages (074), Page style → yellow legal pad (071), two pages
   (079), FINISH NOW while the pen writes (081), the set's Aa HANDWRITING PICKER → the library hand "Quick print" rewrites the
   page (083), the SCAN screen (camera → four corners → Keep page) + Replay + subject pages swiping (087, a UGC dupe: a
-  full-frame screen recording). Not shown yet: the Text size / Thickness sliders, Edit on a prompt, renaming the thread.
+  full-frame screen recording), a FOLLOW-UP that rewrites the page's tone and adds a drawn, labelled cell (094). Not shown yet: the Text size / Thickness sliders, Edit on a prompt, renaming the thread.
 
 - **Voices + pace (user, Nov 10 — supersedes the Nov 9 voice lines above where they differ):**
   - **Narrated non-Vex reels:** the user's new favourite is the Chinese-accent English narrator **"chinese"**

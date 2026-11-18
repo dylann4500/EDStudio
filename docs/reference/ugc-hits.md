@@ -99,7 +99,7 @@ Stats read off each video's TikTok page data on Nov 18 2026; post date = the pag
 ids: gethandler.ai/outliers/collections/ai-study-apps and lightreel.ai/blogs (weekly reports, Nov 1–7 2026).
 | Views | Posted | Video | App | Length | Format |
 |---|---|---|---|---|---|
-| 2.9M | 2026-10-15 | https://www.tiktok.com/@astnstudies/video/7696974182285937950 | Solvely | 40 s | "Studying like I'm listening to juicy gossip": she stops the dry AI tutor, "explain it like the juiciest middle school gossip… and draw it out", it retells the cell as gossip on a whiteboard (373K likes, 72K saves) |
+| 2.9M | 2026-10-15 | https://www.tiktok.com/@astnstudies/video/7696974182285937950 | Solvely | 40 s | "Studying like I'm listening to juicy gossip": she stops the dry AI tutor, "explain it like the juiciest middle school gossip… and draw it out", it retells the cell as gossip on a whiteboard (373K likes, 72K saves) → **duped as 094** |
 | 2.3M (ad) | 2026-10-18 | https://www.tiktok.com/@studywithmamaarung/video/7697819244095884565 | Solvely | 37 s | Same gossip format |
 | 1.8M | 2026-09-21 | https://www.tiktok.com/@studyfetch.kendall/video/7687877955111947551 | StudyFetch | 32 s | Same gossip format (the heart as "the most exclusive club in town") |
 | 2.6M | 2026-10-28 | https://www.tiktok.com/@studytipswnicole/video/7701525489051127061 | Studley AI | 77 s | Talking head with a paper day-schedule ("you only have one, maybe two hours left to study"), then the tool |

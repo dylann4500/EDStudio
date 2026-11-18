@@ -1,0 +1,95 @@
+{
+ "title": "Studying like I'm listening to juicy gossip (Vex UGC dupe #6: one low desk-level shot of her reacting, then her screen filmed by hand; Scribe rewrites the answer as gossip and draws the cell; smooth render, no music, teacher outfit)",
+ "tone": "promo",
+ "mode": "pov",
+ "preset": "vex-mommy-clean",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice), clean preset"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 200
+ },
+ "lead": 0.04,
+ "tail": 0.8,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "dry",
+   "say": "The nucleus contains the cell's genetic information, and controls",
+   "callouts": []
+  },
+  {
+   "id": "wait",
+   "say": "Wait, wait.",
+   "callouts": []
+  },
+  {
+   "id": "ask",
+   "say": "Scribe. Write this like it's the juiciest middle school gossip ever, because my baby is just lost.",
+   "callouts": []
+  },
+  {
+   "id": "draw",
+   "say": "And draw it out. Baby needs to actually see it.",
+   "callouts": []
+  },
+  {
+   "id": "tea",
+   "say": "Okay. Here's the tea.",
+   "callouts": []
+  },
+  {
+   "id": "nucleus",
+   "say": "The nucleus? She thinks she runs the entire place. She has all the DNA, makes all the decisions, and tells everyone what to do.",
+   "callouts": []
+  },
+  {
+   "id": "word",
+   "say": "Mm. She would.",
+   "callouts": []
+  },
+  {
+   "id": "mito",
+   "say": "Meanwhile, mitochondria are doing all the actual work, keeping everyone alive.",
+   "callouts": []
+  },
+  {
+   "id": "ribo",
+   "say": "And these little guys, ribosomes? In the corner making proteins all day, because nobody else wants to.",
+   "callouts": []
+  },
+  {
+   "id": "golgi",
+   "say": "And then Golgi comes in, and packages everything up.",
+   "callouts": []
+  }
+ ],
+ "fish": {
+  "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
+  "model": "s2.1-pro",
+  "speed": 1.0,
+  "temperature": 0.7,
+  "tempo": 1.15,
+  "format": "wav"
+ },
+ "gap": 0.05,
+ "maxPause": 0.28,
+ "pauseFloor": -42,
+ "endPad": 0.25
+}

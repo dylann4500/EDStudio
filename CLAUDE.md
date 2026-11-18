@@ -943,6 +943,32 @@ videos/NNN-slug/
   `fish.tempo` 1.15 (one pass), `gap` 0.05, `maxPause` 0.28, `tail` 1.0 = 42.3 s, 2.3 words/s; pen foley 4 dB lower (paper −26 dB,
   Scribe's on-screen pen −32). For a fast-talking tutor reference start at tempo ~1.15, not the 1.06 that suited 087's slower read.
   A sound-only change needs no re-render: `python3 -I audio/synth.py NNN` then `node tools/mux.mjs NNN`.
+- **A one-shot desk-camera dupe: gestures as blended hand specs (094, "Studying like I'm listening to juicy gossip", `videos/094-vex-juicy-gossip`;
+  reference posted Oct 2026, user: "tend to 2026 viral ugc" + "copy the same camera angles"):** 80 % of the reel is ONE fixed lens: a
+  phone standing on her desk in front of her on her right, 10 cm over the desk top, fov 64, her eyes at 0.30 of the frame (the look
+  height solved once from a rest pose, NOT per frame: a fixed camera must not track her), her notebook at the bottom edge; then her
+  laptop filmed by hand from her eye point (the push-in follows Scribe's pen: fov 52 → 35 and the aim slides to the part being
+  written, so the handwriting reads; the reference's mild push-in left it tiny). Copy from its shots.js: (1) **`specAt` + `poseArms`**:
+  each hand has a key track `[t, name, blendSeconds]` of SPECS `{target (pinch or palm point), axis (wrist → knuckles), palmN, shape}`
+  blended by lerp/nlerp and solved with 066's `holdPose` every frame, so she moves between poses without snaps; a right-hand spec
+  may fix the pen (`pen: {tip, dir}`), else the pen lies along `web − pinch`, and the writing pose is one more spec (`write: true`,
+  087's searched hand). (2) **What the low lens sees**: it is BELOW her shoulders, so a hand held forward at shoulder height lands on
+  her face and fills the frame; keep gesture points inside `C(x, y, z)` (from her chest centre at shoulder height) |x| ≤ 0.17,
+  y ≤ 0.1, z ≤ 0.22, and check each one on a still. (3) **Her arms must never pass through her bust** (user on the first stills: "her arm going through her breast… make sure that
+  doesn't happen"): `BSPH` = two spheres fitted once to the skinned vertices weighted ≥ 0.5 to the Bust bones (r ≈ 6.2 cm, kept in
+  bone space), `armHit(sd)` = the deepest arm capsule inside one, and after the two `holdPose` calls `poseArms` swings the ELBOW out
+  of a hit (pole += n·push·14; the hand stays on target so a held pen stays held) or, for a free hand, moves the target out along
+  the sphere normal; `SCAN = true` poses every 0.1 s of the shot at build and logs each hit with its time and depth: **run the scan
+  (scratch `scan094.sh` pattern) and get it clean BEFORE every full render** (one render went out after a late tweak re-broke it).
+  The reference's listening pose (the pen held level in both hands at the chin) does not fit her: hands at her collar put both
+  forearms inside her bust, palms down put her hands over her mouth; she holds the pen up beside her jaw instead (`cheek`, in head
+  space via `faceAt`; head-space points need the head's rotation RELATIVE to rest, `headQ · headQ0⁻¹`). `perk()` is not idempotent:
+  every pose goes through `upd()` = update + perk once. (4) `timed()` +
+  `writeAt()` = any list of `[t0, t1, pen items]` written onto a canvas (her notebook AND Scribe's page on the laptop, with the nib),
+  and a labelled cell drawn with `penKit` (ellipse, label + leader, dot, zigzag, arcs). (5) Hide dressGoth's spiked cuffs from a low
+  front lens (dark rings floating at the wrists); her 'e'/'i' mouth shapes bare the teeth: 0.62× there and 0.2 + 0.46·sin overall.
+  Product logic: Scribe has no voice, so nothing on screen talks: she reads the dry answer aloud, stops, TYPES a follow-up (README
+  §Follow-ups; keys + Enter in the foley, her left arm off frame toward the laptop) and reads the new page as it is written.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
