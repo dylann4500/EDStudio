@@ -188,7 +188,7 @@ export async function build(studio, story) {
   T.w0 = Math.max(0.45, T.noB - 2.0); T.w1 = T.noB - 0.62; T.sat = T.w1 + 0.45;   // Vex walks in, turns, sits (before the cut to the gremlin)
   T.plant = T.tell + 0.42;                                                           // the faceplant
   const A = { shutter: T.snap + 0.12, keepTap: Math.min(T.picture + 0.42, T.writeB - 0.3), composer: T.writeB - 0.06, sendTap: T.writeB + 0.36 };
-  A.scanIn = A.shutter + 0.3; A.desk = A.sendTap + 0.22; A.w0 = A.desk + 0.12; A.w1 = Math.min(T.handwriting + 1.0, T.endB - 0.3);
+  A.scanIn = A.shutter + 0.3; A.desk = A.sendTap + 0.22; A.w0 = A.desk + 0.12; A.w1 = T.endB - 0.8;   // the page is done 0.8 s before the cut, the view pulls back to show all of it
 
   // ---------------------------------------------------------------- the library (086's stacks), every bank on, 2:47 AM
   const L = buildStacks(studio);
@@ -249,7 +249,7 @@ export async function build(studio, story) {
   const STINK = [[-0.3, 1.9, -0.06, 0], [0.0, 2.0, -0.1, 0.4], [0.3, 1.88, -0.06, 0.75]].map(([x, y, z, ph]) => { const tx = stinkT.clone(); tx.wrapT = THREE.RepeatWrapping; tx.needsUpdate = true; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.42), new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0.6, depthWrite: false })); m.position.set(GX + x, y, GZ + z); L.root.add(m); return { m, tx, ph, y }; });
   // the faceplant's paper burst + the broken pencil
   const SHEETS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.26), new THREE.MeshLambertMaterial({ color: 0xf6f2e6, side: THREE.DoubleSide, emissive: 0x555555 })); m.visible = false; L.root.add(m);
-    return { m, v: V((hash(i, 120) - 0.5) * 1.5, 2.3 + hash(i, 121) * 1.5, 0.3 + hash(i, 122) * 1.1), sp: V(hash(i, 123) * 9 - 4.5, hash(i, 124) * 9 - 4.5, hash(i, 125) * 9 - 4.5) }; });
+    return { m, v: V((hash(i, 120) - 0.22) * 1.6, 1.3 + hash(i, 121) * 1.2, 0.3 + hash(i, 122) * 1.1), sp: V(hash(i, 123) * 9 - 4.5, hash(i, 124) * 9 - 4.5, hash(i, 125) * 9 - 4.5) }; });
   const BITS = [0, 1].map((i) => { const m = mk(new THREE.CylinderGeometry(0.0075, 0.0075, 0.05, 6), lam(0xf2c230), L.root); m.visible = false; return { m, v: V(i ? 0.5 : -0.35, 1.9 + i * 0.4, 0.5 + i * 0.3) }; });
 
   // ---------------------------------------------------------------- Vex (087's look + perk), her stool, her side of the table
@@ -313,7 +313,7 @@ export async function build(studio, story) {
     }
     return handFrame(sd);
   }
-  const FLAT = [0.15, 0.1, 0.12, 0.14, 0.18], GRIP = [0.34, 0.1, 0.08, 0.1, 0.14], UNDER = [0.04, 0.16, 0.14, 0.16, 0.2];
+  const FLAT = [0.15, 0.1, 0.12, 0.14, 0.18], GRIP = [0.34, 0.1, 0.08, 0.1, 0.14], UNDER = [0.04, 0.07, 0.05, 0.06, 0.09];
   const nrm = (...vs) => vs.reduce((a, [k, v]) => a.addScaledVector(v, k), V()).normalize();
   /** the phone in a hand. m = {sd, C (phone centre, world), N (screen normal), Y (up the screen), off [x, y] (where the palm sits on its back), pole (her frame)} */
   function holdPhone(t, P, m) {
@@ -395,9 +395,9 @@ export async function build(studio, story) {
     }
     if (t < A.desk) { composer(g, t, true); return; }
     // the desk: the page is written stroke by stroke; the view eases in and follows the pen down the page
-    const u = u01(t, A.w0, A.w1), p = done.total * u, zk = ease(u01(t, A.w0 + 0.25, A.w0 + 1.0)) * (1 - ease(u01(t, A.w1 + 0.05, A.w1 + 0.5)));
+    const u = u01(t, A.w0, A.w1), p = done.total * u, zk = ease(u01(t, A.w0 + 0.25, A.w0 + 1.0)) * (1 - ease(u01(t, A.w1 + 0.02, A.w1 + 0.42)));
     const tipY = PG_Y + lerp(330, 1180, ease(u)) * KP;
-    deskView(g, p, { z: lerp(1, 1.5, zk), fx: lerp(540, 470, zk), fy: lerp(960, tipY, zk), sy: lerp(960, 900, zk) });
+    deskView(g, p, { z: lerp(1, 1.2, zk), fx: 540, fy: lerp(960, tipY, zk), sy: lerp(960, 900, zk) });   // 1.2 keeps every line whole across the page's width (1.5 cut the right-hand working)
   }
 
   // ---------------------------------------------------------------- text layer: head labels (the meme's), creator captions (white box), a red sticker
@@ -465,7 +465,7 @@ export async function build(studio, story) {
     { id: 'vexMS', t0: T.meB - 0.08, hideG: true, capY: 0.845, g: () => ({ scribble: 1 }),
       vex: (t) => { const pk = ease(u01(t, T.mommy1 - 0.25, T.mommy1 + 0.05)) * (1 - ease(u01(t, T.snapB - 0.45, T.snapB - 0.15))), dn = ease(u01(t, T.snapB - 0.4, T.snapB - 0.02));
         return { phone: (P) => mixM(M_.carry(P), M_.photo(P), dn), scr: 'idle', pose: { lean: 0.05, tilt: 0.1 * pk - 0.04, nod: -0.1 + 0.35 * dn, turn: 0.05, look: [0, 0.1 - 0.5 * dn], face: CONF(t, { relaxed: 0.08 + 0.06 * pk }) }, peace: pk }; },
-      cam: (t) => ({ pos: [VX + 0.1, 1.2, 0.72 - 0.06 * u01(t, T.meB, T.snapB)], at: [VX, SZ + 0.03], frac: 0.3, fov: 42 }) },
+      cam: (t) => ({ pos: [VX + 0.1, 1.2, 0.72 - 0.06 * u01(t, T.meB, T.snapB)], at: [VX, SZ + 0.03], frac: 0.345, fov: 42 }) },
     { id: 'pov', t0: T.snapB - 0.05, pov: true, capY: 0.885, labY: 0.115, hideG: true, g: () => ({ scribble: 1 }),
       vex: () => ({ phone: 'photo', scr: 'cam', pose: { lean: 0.06, nod: 0.3 } }),
       cam: (t) => { const k = u01(t, T.snapB, T.writeB); return { pos: [PHC.x + 0.004 * Math.sin(t * 0.9), PHC.y + 0.31 - 0.03 * k, PHC.z + 0.004 + 0.003 * Math.sin(t * 0.7 + 1)], look: [PHC.x, PHC.y, PHC.z + 0.004], fov: 48, up: V(0, 0, 1) }; } },

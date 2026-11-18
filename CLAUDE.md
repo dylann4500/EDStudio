@@ -907,6 +907,32 @@ videos/NNN-slug/
   The price is pace: this voice reads 1.75 words/s untouched (115 words = 65 s), so write ≤ 115 words, no "..." (each one cost
   ~1 s), and never read out more than you must. It also fixed the "weird inflections": those were the lowered temperature + the
   squeezed pauses, not the voice. More allure = let her breathe (keep the sighs, an "Mmm." before the last line), not more processing.
+- **Vex UGC dupe #2, a two-at-a-table "which one are you" meme + a hideous foil (088, `videos/088-vex-which-one-are-you`, copy it):** the
+  user (Nov 18) picked the Cal AI meme and asked for "goth mommy thriving" on the right and "some super chopped, fat, ugly woman, flies
+  around her, greasy hair… comically hideous" on the left = Scribe vs no Scribe. Reference beats (19.8 s, music only): a static wide of
+  a table with a text label over each head (one over the EMPTY seat), the second person walks in at 1.4 s, a top-down of the phone in
+  the hand under "Tracked with <app>", back to the wide where the other one stares. A music-led meme has no creator captions: its page
+  data's `subtitleInfos` is machine gibberish, so read the beats off the canvas contact sheet. Ours keeps 087's rules (no music, the
+  Mommy voice, "a homework cheater") and adds a spoken line per beat (37 words = 22.6 s on `vex-mommy-clean`, 1.66 words/s).
+  Kit in its shots.js: `makeGremlin()` (a blob on a hip pivot: stained hoodie canvas, three chins, uneven bloodshot eyes with heavy
+  lids + bags, a monobrow, buck teeth + drool, acne, a receding greasy cap + limp strings + a bun, hoop earrings, two-bone arms solved
+  onto table targets, a pencil that snaps; `set(t, {scribble, look, headYaw, jaw, bulge, twitch, plant})`, `plant` = the faceplant), 8
+  flies (bodies + flapping wing discs orbiting her head, scattering on the faceplant), stink-line planes that face the lens, a paper
+  burst; 086's `buildStacks` library with every bank on as a bright smooth-render set (hide its own table/props by position, warm the
+  hemi: `0xfff1e2`); head labels = DOM text placed by projecting a world point AFTER `setCamera` + `camera.updateMatrixWorld()`.
+  **Vex seated at a table:** root y = `TABLE_Y + 0.265 − standing shoulder y` (the top just under her chest), thighs aimed forward
+  (`aim: leftUpperLeg [0.1, −0.1, 1]`…), legs hidden by a table that runs past the bottom of the frame (it must: a 1.45 m deep table
+  left a band of floor under it). **A phone in her hand in three poses** (`holdPhone` + `placePhone`): give the hold the phone's
+  centre, screen normal and up; the palm target is the phone's BACK (`C − N·(t/2 + 3 mm)`), 087's `holdPose` solves the arm + twist,
+  then the phone is placed FROM the hand's bones (`palm + N·(t/2 + 3 mm)`: subtracting the palm point's own 12 mm offset again sank
+  the phone into the hand, so the hand rendered ON TOP of the screen). In the top-down POV the palm sits under the phone's lower-left
+  with the thumb straight (curl 0.04) and fingers almost flat (0.05–0.09): any more curl wraps the fingertips over the page on screen.
+  Lessons: (1) two people side by side fill a vertical frame only from ~2.9 m at fov 50 (±0.76 m): seat them 0.9 m apart and let the
+  wide one crop at the edge; anything on the near half of the table must sit within ±0.4 m of the centre line to be in frame. (2) A
+  foil in an olive hoodie with yellow-green skin read as an ogre; a pasty skin + a pink hoodie + eyeshadow lids + lipstick + hoops
+  read as a (hideous) woman at once. (3) Give the foil 2–3 close angles (face, hands on the paper, the stare): in the wide her
+  features are 40 px. (4) The app's page view at zoom 1.5 cut the right-hand working off the frame; 1.2 centred on the page keeps
+  every line whole. (5) Clean Fish takes arrive as FLAC in `voice/`; reuse a whisper venv with `ls -d /private/tmp/claude-501/*/*/scratchpad/fw2`.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

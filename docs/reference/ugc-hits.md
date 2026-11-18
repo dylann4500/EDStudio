@@ -13,7 +13,7 @@ We copy a video's FORMAT and beats; every line, drawing, screen and character is
 | 7.4M | https://www.tiktok.com/@elizabethteaches/video/7626226216026033438 | GPTZero | 15 s | A teacher reacts: "what in the ChatGPT is this??" |
 | 2.5M | https://www.tiktok.com/@studywith.iana/video/7624271147504291092 | Natural Write | 5 s | "Thanks for the tip" |
 | 1.6M | https://www.tiktok.com/@studywjess2/video/7615402610555669782 | Natural Write | 5 s | "There's no way they know.." |
-| 13.4M | https://www.tiktok.com/@efewissie/video/7475020957443165448 | Cal AI | 19 s | "which one are you" comparison meme, the app on screen |
+| 13.4M | https://www.tiktok.com/@efewissie/video/7475020957443165448 | Cal AI | 19 s | "which one are you" comparison meme, the app on screen → **duped as 088** |
 | 52.8M | https://www.tiktok.com/@gracesplace/video/7255833910393998638 | Remini | 12 s | The RESULT is the whole video (AI headshots); app name only in the hashtag |
 | 11.8M | https://www.tiktok.com/@katamogz/video/6873926746756959490 | Widgetsmith | 25 s | Shows off the result (a custom home screen) |
 | 58.4M | https://www.youtube.com/shorts/SqrL9Tz1lOo | TurboTax | 42 s | Comedy creator shows the document auto-scan while lounging |
