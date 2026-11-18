@@ -894,6 +894,19 @@ videos/NNN-slug/
   "Mommy doesn't have to worry", "Mommy won't tell", "Mommy's never cooked"; flirty, never kink) and a softer read: Fish speed 1.08,
   temperature 0.62, the breaths left in (`breath` −6 dB / keep 0.3, `maxPause` 0.22, `endPad` 0.25), `fish.tempo` 1.15 → 2.3 words/s,
   60.8 s (tempo 1.06 ran 66.7 s: the q beat dragged). With no music under her, the breathy read carries the reel.
+  **Fish voices sounded "a little metallic / echo-y instead of clean like … on the website" (user, Nov 18, about Fish in general).**
+  The API request was never the problem: `fish_tts` already sends `latency: normal`, 192 kb/s MP3 at 44.1 kHz, `s2.1-pro`, and the API's
+  own defaults are `chunk_length` 300 + `condition_on_previous_chunks` true. What differs from the website is OUR chain: (1) every take
+  was time-stretched (`fish.tempo` 1.12–1.2 = ffmpeg `atempo`, on top of Fish's own `prosody.speed` 1.08–1.2): a phase-vocoder stretch
+  rings on a breathy voice; (2) `maxPause` squeezes + the `breath` gate chop the room tone between words; (3) the mix compressed the
+  voice 3:1 with a +2 dB presence boost; (4) the copies the user actually hears were ffmpeg's built-in AAC at 64 kb/s (preview) and
+  96 kb/s (upload), which smears sibilants and breath. Cut 4's recipe = **the take as Fish makes it**: no `preset`, `"fish": {speed 1.0,
+  tempo 1.0, temperature 0.7, "format": "wav"}` (narrate.py, opt-in: raw PCM from Fish stored as FLAC), no breath gate, `maxPause 0.45`
+  with `pauseFloor −42` (cuts only true silence), `endPad 0.35`; mix: voice comp 1.8:1, no presence boost; `preview-copy.sh` /
+  `upload-copy.sh` now encode audio with Apple's `aac_at` at 96 / 160 kb/s. `tools/presets.json` → voice preset **`vex-mommy-clean`**.
+  The price is pace: this voice reads 1.75 words/s untouched (115 words = 65 s), so write ≤ 115 words, no "..." (each one cost
+  ~1 s), and never read out more than you must. It also fixed the "weird inflections": those were the lowered temperature + the
+  squeezed pauses, not the voice. More allure = let her breathe (keep the sighs, an "Mmm." before the last line), not more processing.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

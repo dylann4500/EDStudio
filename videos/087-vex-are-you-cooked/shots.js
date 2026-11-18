@@ -52,22 +52,22 @@ export async function build(studio, story) {
   const { scene } = studio;
   const B = story.beats, W = (b, w, n = 1) => { const hits = B[b].w.filter((x) => x[0] === w); if (hits.length < n) throw new Error(`no '${w}'#${n} in ${b}`); return hits[n - 1][1]; };
   const T = {
-    cooked1: W('hook', 'cooked'), number: W('q', 'number'), fourteen: W('q', 'fourteen'), evaluate: W('q', 'evaluate'),
+    cooked1: W('hook', 'cooked'), number: B.q.t0,
     two: [1, 2, 3, 4, 5].map((n) => W('q', 'two', n)), pw: ['third', 'seventh', 'fifth', 'fourth', 'first'].map((w) => W('q', w)),
-    no: W('q', 'no'), calc: W('q', 'calculator'), cant: W('q', 'cant'), ten: W('q', 'ten'), aww: W('q', 'aww'), baby: W('q', 'baby'), youre: W('q', 'youre'), cooked2: W('q', 'cooked'),
+    cant: W('q', 'cant'), ten: W('q', 'ten'), aww: W('q', 'aww'), baby: W('q', 'baby'), youre: W('q', 'youre'), cooked2: W('q', 'cooked'),
     me: B.me.t0, idont: W('me', 'because'), because: W('me', 'because'), scribe1: W('me', 'scribe'),
-    snapB: B.snap.t0, snap: W('snap', 'snap'), question: W('snap', 'question'),
-    writeB: B.write.t0, solves: W('write', 'solves'), written: W('write', 'written'), handwriting: W('write', 'handwriting'),
-    moreB: B.more.t0, type: W('more', 'type'), show: W('more', 'show'), steps1: W('more', 'steps'), and2: W('more', 'and'), extra: W('more', 'extra'),
-    subB: B.subjects.t0, math: W('subjects', 'math'), chem: W('subjects', 'chemistry'), phys: W('subjects', 'physics'), bio: W('subjects', 'bio'), econ: W('subjects', 'econ'), youName: W('subjects', 'you'),
+    snapB: B.snap.t0, snap: W('snap', 'snap'),
+    writeB: B.write.t0, solves: W('write', 'solves'), written: W('write', 'in'), handwriting: W('write', 'handwriting'),
+    moreB: B.more.t0, type: W('more', 'type'), show: W('more', 'show'), steps1: W('more', 'steps'), and2: W('more', 'steps') + 0.75,
+    subB: B.subjects.t0, math: W('subjects', 'math'), chem: W('subjects', 'chemistry'), phys: W('subjects', 'physics'), bio: W('subjects', 'bio'), econ: W('subjects', 'econ'), youName: 1e9,
     tutorB: B.tutor.t0, cheater: W('tutor', 'cheater'), hw2: W('tutor', 'handwriting'),
-    solveB: B.solve.t0, trick: W('solve', 'trick'), same: W('solve', 'same'), base: W('solve', 'base'), just: W('solve', 'just'), exponents: W('solve', 'exponents'),
+    solveB: B.solve.t0, trick: W('solve', 'come'), same: W('solve', 'same'), base: W('solve', 'base'), just: W('solve', 'just'), exponents: W('solve', 'exponents'),
     three: W('solve', 'three'), seven: W('solve', 'seven'), five: W('solve', 'five'), four: W('solve', 'four'), one: W('solve', 'one'), twenty: W('solve', 'twenty'),
-    so: W('solve', 'so'), twentieth: W('solve', 'twentieth'), thats: W('solve', 'thats'), c: W('solve', 'c'),
-    endB: B.end.t0, matches: W('end', 'matches'), scribe2: W('end', 'scribe'), not: W('bye', 'mommys'), cooked3: W('bye', 'cooked'),
+    so: W('solve', 'two'), twentieth: W('solve', 'twentieth'), thats: W('solve', 'thats'), c: W('solve', 'c'),
+    endB: B.end.t0, matches: W('end', 'matches'), scribe2: W('end', 'scribe'), not: W('bye', 'mmm'), cooked3: W('bye', 'cooked'),
   };
   // the app's own clock (taps and transitions)
-  const A = { tapIcon: T.because + 0.3, shutter: T.snap + 0.12, keepTap: T.question + 0.3, sendTap: T.writeB - 0.2, typeA: T.type + 0.12, typeB: T.steps1 + 0.38,
+  const A = { tapIcon: T.because + 0.3, shutter: T.snap - 0.25, keepTap: T.writeB - 0.66, sendTap: T.writeB - 0.2, typeA: T.type + 0.25, typeB: T.steps1 + 0.3,
     send2: T.steps1 + 0.5, scrollA: T.and2 - 0.05, scrollB: T.and2 + 0.42, writeB0: T.and2 + 0.35, replayTap: T.tutorB + 0.32 };
   A.open = A.tapIcon + 0.12; A.scanIn = A.shutter + 0.3; A.composer = A.keepTap + 0.2;
 
@@ -268,8 +268,8 @@ export async function build(studio, story) {
   const pathAt = (t, keys) => { let a = keys[0]; for (const k of keys) { if (t >= k[0]) a = k; } const i = keys.indexOf(a), b = keys[Math.min(keys.length - 1, i + 1)]; const u = b === a ? 0 : ease(u01(t, Math.max(a[0], b[0] - 0.28), b[0])); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3] ?? HOVER, b[3] ?? HOVER, u)]; };
   const tap = (t, t0) => { const a = t - t0; return a > -0.07 && a < 0.1 ? 1 - Math.abs((a - 0.015) / 0.085) : 0; };
   const REST_PX = [760, 980];
-  const POINT = [[0, 700, 960], [T.number, 110, 608], [T.evaluate, 250, 612], ...T.pw.map((tt, i) => [T.two[i] + 0.02, 0, 0, HOVER]).map((k, i) => [k[0], QX[i], 598]), [T.no, 400, 660], [T.calc + 0.3, 520, 664], [T.cant, 700, 920]];
-  function tipQ(t) { const [x, y, l] = pathAt(t, POINT); const tp = Math.max(tap(t, T.fourteen), ...T.pw.map((tt) => tap(t, tt + 0.05)), tap(t, T.calc + 0.1), tap(t, T.calc + 0.4)); return paperPt(x, y + 6 * Math.sin(t * 2.1), l * (1 - tp)); }
+  const POINT = [[0, 700, 960], [T.number - 0.3, QX[0] - 70, 640], ...T.pw.map((tt, i) => [T.two[i] + 0.02, QX[i], 598]), [T.pw[4] + 0.95, 560, 668], [T.cant, 700, 920]];
+  function tipQ(t) { const [x, y, l] = pathAt(t, POINT); const tp = Math.max(...T.pw.map((tt) => tap(t, tt + 0.05))); return paperPt(x, y + 6 * Math.sin(t * 2.1), l * (1 - tp)); }
   function tipS(t) {   // solve: point at the bases, then write the four groups
     const st = drawPaper(t);
     if (st.down) return paperPt(st.tip[0], st.tip[1], 0.0006 + 0.0012 * Math.abs(Math.sin(t * 31)));
@@ -364,7 +364,7 @@ export async function build(studio, story) {
     }
     if (sh.app === 'more') {   // the follow-up typed in the docked composer → the page comes back with extra steps
       const full = 'show more steps', n = Math.round(full.length * u01(t, A.typeA, A.typeB)), sent = t >= A.send2, sk = ease(u01(t, A.scrollA, A.scrollB));
-      const pB = sheetB.total * u01(t, A.writeB0, T.subB - 0.12);
+      const pB = sheetB.total * u01(t, A.writeB0, T.chem - 0.62);
       deskView(g, { sc: SCROLL_B * sk, pA: sheetA.total, pB, doneA: true, doneB: pB >= sheetB.total - 0.01, bub2: sent,
         dock: (g2) => dock(g2, sent ? '' : full.slice(0, n), t > A.send2 - 0.12 && !sent, !sent && t > A.typeA - 0.2 && Math.floor(t * 3) % 2 === 0) });
       finger(g, 964, 1756, u01(t, A.send2 - 0.12, A.send2 + 0.2)); return;
@@ -397,15 +397,15 @@ export async function build(studio, story) {
   document.head.appendChild(st);
   const cap = document.createElement('div'); cap.className = 'cap'; ui.appendChild(cap);
   const CH = { hook: null,
-    q: [['Number fourteen.', 2], ['Evaluate', 1], ['two to the third,', 4], ['times two to the seventh,', 5], ['times two to the fifth,', 5], ['times two to the fourth,', 5], ['times two to the first.', 5], ['No calculator.', 2], ["Can't get it in ten seconds?", 6], ['Aww, baby.', 2], ["You're cooked.", 2]],
+    q: [['two to the third,', 4], ['times two to the seventh,', 5], ['times two to the fifth,', 5], ['times two to the fourth,', 5], ['times two to the first.', 5], ["Can't get it in ten seconds?", 6], ['Aww, baby.', 2], ["You're cooked.", 2]],
     me: [["Mommy doesn't have to worry,", 5], ['because mommy has Scribe.', 4]],
-    snap: [['All I do is', 4], ['snap a picture', 3], ['of the question,', 3]],
-    write: [['and it solves it,', 4], ['every step shown,', 3], ['written out', 2], ['in my own handwriting.', 4]],
-    more: [["If that's not enough,", 4], ['I type,', 2], ['“show more steps”', 3], ['and it rewrites it', 4], ['with extra steps.', 3]],
-    subjects: [["And it's not just math.", 5], ['Chemistry,', 1], ['physics,', 1], ['bio,', 1], ['econ,', 1], ['you name it.', 3]],
-    tutor: [["It's basically", 2], ['a homework cheater', 3], ['that does the handwriting', 4], ['for you.', 2], ["Mommy won't tell.", 3]],
-    solve: [['Okay, come here.', 3], ["Here's the trick.", 3], ['Same base?', 2], ['Just add the exponents.', 4], ['Three plus seven', 3], ['plus five plus four', 4], ['plus one is twenty.', 4], ["So it's two to the twentieth.", 6], ["That's C.", 2]],
-    end: [['And my answer', 3], ['matches Scribe.', 2]], bye: [['', 3]] };
+    snap: [['I just snap a picture,', 5]],
+    write: [['and it solves it', 4], ['in my own handwriting.', 4]],
+    more: [['Not enough?', 2], ['I type,', 2], ['“show more steps”', 3]],
+    subjects: [["And it's not just math.", 5], ['Chemistry,', 1], ['physics,', 1], ['bio,', 1], ['econ.', 1]],
+    tutor: [["It's a homework cheater", 4], ['that does the handwriting', 4], ['for you.', 2], ["Mommy won't tell.", 3]],
+    solve: [['Okay, come here.', 3], ['Same base?', 2], ['Just add the exponents.', 4], ['Three plus seven', 3], ['plus five plus four', 4], ['plus one is twenty.', 4], ['Two to the twentieth.', 4], ["That's C.", 2]],
+    end: [['And my answer', 3], ['matches Scribe.', 2]], bye: [['', 4]] };
   const CAPS = [];
   for (const id of story.order) { const ch = CH[id], ws = B[id].w; if (!ch) continue; let i = 0; for (const [text, n] of ch) { if (text) CAPS.push({ text, t0: ws[i][1], t1: ws[i + n - 1][2] }); i += n; } if (i !== ws.length) throw new Error(`captions: beat ${id} has ${ws.length} words, chunks cover ${i}`); }
   CAPS.forEach((c, i) => { const nx = CAPS[i + 1]; c.end = c.t1; c.t1 = nx && nx.t0 - c.t1 < 0.45 ? nx.t0 : c.t1 + 0.25; });
@@ -440,7 +440,7 @@ export async function build(studio, story) {
     { id: 'scan', t0: T.snapB, app: 'scan', capY: 0.8 },
     { id: 'desk', t0: T.writeB, app: 'desk' },
     { id: 'more', t0: T.moreB, app: 'more', capY: 0.75 },
-    { id: 'subjects', t0: T.subB, app: 'subjects', capY: 0.93 },
+    { id: 'subjects', t0: T.chem - 0.45, app: 'subjects', capY: 0.93 },
     { id: 'tutor', t0: T.tutorB, app: 'tutor', capY: 0.78 },
     { id: 'paperS', t0: T.solveB, pov: true, grip: (t) => lerp(0.066, 0.036, ease(u01(t, T.same - 0.5, T.same - 0.12))), vex: () => ({ lean: 0.06 }), tip: tipS, cam: (t) => povCam(t, T.solveB, T.matches, 590, 700) },
     { id: 'match', t0: T.matches - 0.14, app: 'match', capY: 0.8 },

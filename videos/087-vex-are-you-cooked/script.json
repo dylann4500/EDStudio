@@ -2,7 +2,6 @@
  "title": "Let's play: are you cooked? (Vex UGC dupe of a tutor's SAT-question ad, smooth render, no music, mommy persona; Scribe: scan -> solve -> write, follow-up, subjects, Replay)",
  "tone": "promo",
  "mode": "pov",
- "preset": "vex",
  "voice": {
   "provider": "fish",
   "name": "Mommy 60bd8f0f (generic Fish library voice, the user's pick Nov 17)"
@@ -12,8 +11,7 @@
   "rate": 210
  },
  "lead": 0.04,
- "tail": 1.5,
- "pauseFloor": -45,
+ "tail": 1.3,
  "fps": 30,
  "motionBlur": 1,
  "joinLen": 4,
@@ -32,12 +30,12 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Let's play a game, baby. Are you cooked?",
+   "say": "Let's play a game, baby... are you cooked?",
    "callouts": []
   },
   {
    "id": "q",
-   "say": "Number fourteen. Evaluate two to the third, times two to the seventh, times two to the fifth, times two to the fourth, times two to the first. No calculator. Can't get it in ten seconds? Aww, baby. You're cooked.",
+   "say": "Two to the third, times two to the seventh, times two to the fifth, times two to the fourth, times two to the first. Can't get it in ten seconds? Aww, baby. You're cooked.",
    "callouts": []
   },
   {
@@ -47,59 +45,57 @@
   },
   {
    "id": "snap",
-   "say": "All I do is snap a picture of the question,",
+   "say": "I just snap a picture,",
    "callouts": []
   },
   {
    "id": "write",
-   "say": "and it solves it, every step shown, written out in my own handwriting.",
+   "say": "and it solves it in my own handwriting.",
    "callouts": []
   },
   {
    "id": "more",
-   "say": "If that's not enough, I type, show more steps, and it rewrites it with extra steps.",
+   "say": "Not enough? I type, show more steps.",
    "callouts": []
   },
   {
    "id": "subjects",
-   "say": "And it's not just math. Chemistry, physics, bio, econ, you name it.",
+   "say": "And it's not just math. Chemistry, physics, bio, econ.",
    "callouts": []
   },
   {
    "id": "tutor",
-   "say": "It's basically a homework cheater that does the handwriting for you. Mommy won't tell.",
+   "say": "It's a homework cheater that does the handwriting for you. Mommy won't tell.",
    "callouts": []
   },
   {
    "id": "solve",
-   "say": "Okay, come here. Here's the trick. Same base? Just add the exponents. Three plus seven plus five plus four plus one is twenty. So it's two to the twentieth. That's C.",
+   "say": "Okay, come here. Same base? Just add the exponents. Three plus seven plus five plus four plus one is twenty. Two to the twentieth. That's C.",
    "callouts": []
   },
   {
    "id": "end",
    "say": "And my answer matches Scribe.",
-   "gap": 0.85,
+   "gap": 0.7,
    "callouts": []
   },
   {
    "id": "bye",
-   "say": "Mommy's never cooked.",
+   "say": "Mmm. Mommy's never cooked.",
    "callouts": []
   }
  ],
  "fish": {
   "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
   "model": "s2.1-pro",
-  "speed": 1.08,
-  "temperature": 0.62,
-  "tempo": 1.15
+  "speed": 1.0,
+  "temperature": 0.7,
+  "tempo": 1.0,
+  "format": "wav"
  },
- "pauseByWords": true,
- "maxPause": 0.22,
- "endPad": 0.25,
- "breath": {
-  "db": -6.0,
-  "keep": 0.3,
-  "margin": 0.06
- }
+ "tempo": 1.0,
+ "gap": 0.12,
+ "endPad": 0.35,
+ "maxPause": 0.45,
+ "pauseFloor": -42
 }
