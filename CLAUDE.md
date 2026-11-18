@@ -939,6 +939,10 @@ videos/NNN-slug/
   reads. **A low selfie lens sits where a laptop's lid is**: the lid filled two thirds of her second selfie, so the laptop is only
   visible in the POV shots (`lap.visible = !!sh.pov`). The demo hand has no '?': leave it off handwritten questions. Vex wears the
   teacher outfit (`engine/vexwear.js`). The reference talks 3.3 words/s; our clean voice does 2.0, so the script is 98 words for 48 s.
+  **The user on that cut: "lil bit slow paced make it faster" and "tone down the writing sound a tiny bit"** → cut 2: the same takes at
+  `fish.tempo` 1.15 (one pass), `gap` 0.05, `maxPause` 0.28, `tail` 1.0 = 42.3 s, 2.3 words/s; pen foley 4 dB lower (paper −26 dB,
+  Scribe's on-screen pen −32). For a fast-talking tutor reference start at tempo ~1.15, not the 1.06 that suited 087's slower read.
+  A sound-only change needs no re-render: `python3 -I audio/synth.py NNN` then `node tools/mux.mjs NNN`.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

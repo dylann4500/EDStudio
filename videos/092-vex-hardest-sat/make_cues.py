@@ -25,16 +25,16 @@ def e(t, sound, gain, pan=0.0, **args):
     d = {"t": round(t, 3), "sound": sound, "gain_db": gain, "pan": pan}
     if args: d["args"] = args
     ev.append(d)
-def scribble(t0, t1, gain=-22, pan=0.1):
+def scribble(t0, t1, gain=-26, pan=0.1):   # user, Nov 18: "tone down the writing sound a tiny bit" (was -22)
     t = t0
     while t < t1 - 0.15: e(t, "pen_scribble", gain, pan, dur=min(0.5, t1 - t)); t += 0.5
 for c in CUTS: e(c, "pop", -30, 0.0, pitch=1.7)
 e(0.05, "pop", -23, 0.0, pitch=1.2)
 e(A['camTap'], "latch_click", -22, 0.1, kind="close", bright=1.3); e(A['shutter'], "shutter", -19, 0.1); e(A['keepTap'], "latch_click", -21, 0.1, kind="close", bright=1.3)
-scribble(T['solves'], T['handwriting'] + 0.7, -29, 0.0)
+scribble(T['solves'], T['handwriting'] + 0.7, -32, 0.0)
 for t in (T['heres'] + 0.35, T['baby'] + 0.15): e(t, "knock", -30, 0.15, pitch=1.9)
 for a, b in ((T['four1'] - 0.05, T['squared'] + 0.6), (T['so1'] + 0.1, T['x2'] + 0.7), (T['dividing'], T['exponents'] + 0.9), (T['two3'], T['y1'] + 0.5), (T['so2'] - 0.3, T['tenth'])): scribble(a, b)
-e(T['and2'] + 0.25, "pen_scribble", -22, 0.1, dur=0.6); e(T['tenth'] + 0.02, "pen_scribble", -21, 0.1, dur=0.4)
+e(T['and2'] + 0.25, "pen_scribble", -26, 0.1, dur=0.6); e(T['tenth'] + 0.02, "pen_scribble", -25, 0.1, dur=0.4)
 e(T['tenth'] + 0.4, "gold_chime", -25, 0.0, notes=[77, 81, 84], spacing=0.07, vel=0.24, dur=0.6)
 e(T['stuck'] - 0.07, "pop", -24, 0.0, pitch=1.2)
 
