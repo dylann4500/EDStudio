@@ -52,6 +52,36 @@ cut to a beat drop) and @beywik "can't be ugly and dumb at the same time" (6.2M)
 | 48.8M | https://www.youtube.com/shorts/gbc0asbK2aU | Crunchyroll | 39 s | Brothers skit |
 | 27.0M | https://www.youtube.com/shorts/7wbeb3dNh34 | Heartopia (game) | 59 s | "I went to prom in Heartopia" |
 
+## More converters (second pass, Nov 18; counts read live that day; "ad" = flagged as a paid ad)
+| Views | Video | App | Length | Hook / format |
+|---|---|---|---|---|
+| 45.6M | https://www.tiktok.com/@answersai.com/video/7418257439205772586 | AnswersAI (ad) | 13 s | "No AI?? / half the class is using it😭 / 100%🤦‍♀️" → **duped as 090** |
+| 30.9M | https://www.tiktok.com/@getconch.ai/video/7212290152171851054 | Conch AI | 23 s | "half our class got caught using ChatGPT 😭😭😭💀 / no more GPT 😞" |
+| 29.5M | https://www.tiktok.com/@quizard.ai/video/7443184838179294495 | Quizard (ad) | 12 s | "college literally isn't real anymore😭 / it's listening to the prof and taking notes" |
+| 26.6M | https://www.tiktok.com/@cramly.ai/video/7190194940314389802 | Cramly (ad) | 55 s | Last-minute essay timeline with clock stamps (a copy of Jenni AI's 4.1M original) |
+| 13.2M | https://www.tiktok.com/@turbolearnio/video/7397014083163278625 | Turbo AI | 17 s | "I walk into every class and hit record 🎤…" four text cards |
+| 14.9M | https://www.tiktok.com/@gizmo.ai/video/7271321603038924064 | Gizmo (ad) | 9 s | Outcome flex: "I study 1 hour like this and get an A" |
+| 11.0M | https://www.tiktok.com/@jotbotai/video/7300834392526687530 | JotBot (ad) | 48 s | "I made a website called [absurdly long essay-due-at-midnight domain]" |
+| 38.4M | https://www.tiktok.com/@fontartapp/video/7065698357204831534 | Fonts Art (ad) | 20 s | "Guys, I made my own handwriting font!" (a handwriting hook) |
+| 12.2M | https://www.tiktok.com/@fluently.kate/video/7504439481215257886 | Fluently | 29 s | A teacher in merch doing ❌/✅ corrections (a tutor persona) |
+| 112.9M | https://www.tiktok.com/@carterpcs/video/7569092537307172126 | Grubby AI (ad, mostly paid) | 29 s | "How To Avoid The New AI Detectors 😦😦" |
+| 29.1M | https://www.tiktok.com/@argonavigation/video/7188589858695384366 | Argo | 12 s | "help blow up my dads boating app" → #1 navigation app |
+| 16.4M | https://www.tiktok.com/@libranaee/video/7522567184665562398 | Starla | 13 s | Reaction to the app's surprising result |
+
+## Character-led (second pass, Nov 18; YouTube counts from the watch page)
+| Views | Video | Brand · character | Length | What the character does |
+|---|---|---|---|---|
+| 23.5M | https://www.youtube.com/shorts/pciYFiqeN7Q | Duolingo · Lily the goth girl | 6 s | "goth girls stick together" |
+| 20.2M | https://www.youtube.com/shorts/mG0ET1Kpqag | Duolingo · Lily | 15 s | Deadpan goth says slang, lands on "do my lesson" |
+| 16.2M | https://www.youtube.com/shorts/3ypLePZXEuo | Duolingo · "Living with Lily" | 45 s | "meet Lily. or don't. she doesn't really care." (a numbered roommate series) |
+| 34.4M | https://www.youtube.com/shorts/uo5PfiJznzs | Duolingo · Duo as teacher | 11 s | "Stop reading this caption and go do your lessons" |
+| 15.5M | https://www.tiktok.com/@your.bummy.math.tutor/video/7421618187931815198 | PhotoSolve (ad) · a deadpan tutor | 46 s | "This is the hardest question on this year's SAT", then the app |
+| 27.5M | https://www.tiktok.com/@duolingouk/video/7391874270231678238 | Duolingo UK · Duo | 8 s | "only watch this if you're [one named person]" |
+| 18.8M | https://www.tiktok.com/@operagxofficial/video/7351411215802879265 | Opera GX · "admin" persona | 7 s | The brand posts like a meme creator, no pitch |
+| 16.8M | https://www.tiktok.com/@ryanair/video/7655362413365038358 | Ryanair · face-filter plane | 5 s | Answers a customer complaint in five seconds |
+| 18.3M | https://www.tiktok.com/@pudgypenguins/video/7335391763651218734 | Pudgy Penguins · animated penguin | 8 s | An eight-second relatable loop with one character |
+| 4.3M | https://www.tiktok.com/@cluely/video/7569736211493850376 | Cluely · office cast | 65 s | "Ep 9: coworkers dating" (their biggest episode) |
+
 ## What the top ones share
 - The biggest were unpaid: ordinary customers or reviewers; the brand reacted afterwards.
 - The proof is visible with the sound off (ice in a burnt car, an eye bag flattening, an AI headshot).
