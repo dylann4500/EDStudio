@@ -927,6 +927,18 @@ videos/NNN-slug/
   (a blouse + skirt painted on the body atlas by UV region and skin weights, round glasses; written for 089 by another session).
   **Finished mommy reels also go to Google Drive → "scribe stuff" → "3 - scribe mommy"** (mp4 + caption .txt; the connector takes
   captions but rejects a 9.5 MB mp4: use the Chrome relay in the memory note `drive-scribe-stuff`).
+- **Tutor-ad dupe #2 with a laptop and a phone photo (092, "The hardest question on this year's SAT", `videos/092-vex-hardest-sat`):**
+  the same genre as 087, so its shots.js is ASSEMBLED from 087's blocks (the dorm, Vex + desk, the pen, the hold kit, the caption CSS)
+  plus three new things to copy: (1) a laptop on her desk turned to face her (`lap`, built like 090's `makeLaptop`, `rotation.y = π`)
+  with a made-up search card typeset on a 1440 × 900 canvas (`question()` draws a real stacked fraction); the POV lens at her eyes
+  needs fov ≈ 29 aimed at the card, at fov 36 the question was too small to read; (2) **her hand holding her phone up to the laptop**
+  = 066's `holdPose` with grip "palm": palm normal toward her eyes, hand axis up, fingers nearly flat `[0.42, 0.06, 0.06, 0.08, 0.1]`,
+  and the phone placed from the measured palm each frame at `palm + N·0.024 + A·0.066` (at `N·0.008` with curled fingers her fingers
+  wrapped over the screen); the phone's canvas runs Scribe home → camera on the laptop card → the scan screen; (3) the phone's
+  screen "close" = a full-frame canvas with a drawn bezel over a desk-coloured ground, the page scaled 1.3× so the handwriting
+  reads. **A low selfie lens sits where a laptop's lid is**: the lid filled two thirds of her second selfie, so the laptop is only
+  visible in the POV shots (`lap.visible = !!sh.pov`). The demo hand has no '?': leave it off handwritten questions. Vex wears the
+  teacher outfit (`engine/vexwear.js`). The reference talks 3.3 words/s; our clean voice does 2.0, so the script is 98 words for 48 s.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
