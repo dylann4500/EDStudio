@@ -907,6 +907,8 @@ videos/NNN-slug/
   The price is pace: this voice reads 1.75 words/s untouched (115 words = 65 s), so write ≤ 115 words, no "..." (each one cost
   ~1 s), and never read out more than you must. It also fixed the "weird inflections": those were the lowered temperature + the
   squeezed pauses, not the voice. More allure = let her breathe (keep the sighs, an "Mmm." before the last line), not more processing.
+  The user's verdict on cut 4: good, but "talks a little bit slow… speed it up a tiny bit" → cut 5 = the SAME takes with `fish.tempo` 1.06
+  (one light pass; tempo is not in the take's cache key, so nothing is re-voiced): 61.4 s, 1.88 words/s. Stay at or under ~1.06.
 - **Vex UGC dupe #2, a two-at-a-table "which one are you" meme + a hideous foil (088, `videos/088-vex-which-one-are-you`, copy it):** the
   user (Nov 18) picked the Cal AI meme and asked for "goth mommy thriving" on the right and "some super chopped, fat, ugly woman, flies
   around her, greasy hair… comically hideous" on the left = Scribe vs no Scribe. Reference beats (19.8 s, music only): a static wide of
