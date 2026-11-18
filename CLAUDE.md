@@ -985,6 +985,21 @@ videos/NNN-slug/
   (a blouse + skirt painted on the body atlas by UV region and skin weights, round glasses; written for 089 by another session).
   **Finished mommy reels also go to Google Drive → "scribe stuff" → "3 - scribe mommy"** (mp4 + caption .txt; the connector takes
   captions but rejects a 9.5 MB mp4: use the Chrome relay in the memory note `drive-scribe-stuff`).
+- **Lecture hall again, from the row behind: brainrot | Scribe on one laptop (091, `videos/091-vex-college-isnt-real`, a fork of 090):** the
+  user picked a note-taking app's 12.5 s hall ad ("college literally isn't real anymore😭", 29.5M) and asked for "brainrot… degenerate
+  stuff" on one side and Scribe doing the homework on the other, "as close as possible". Same seat as 090, three pinch-zooms
+  (`SHOTS = [[t0, look0, look1, fov0, fov1]…]`, a 0.2 s ease between them instead of hard cuts): **the opening must be WIDE (fov 64 → 47):
+  that is what puts the slouched student's head + headphones in the lower-left like the reference; at fov 31 he was just a white blob
+  at the frame's edge** (render one fov-72 debug frame from the seat before framing anything). Then fov 21 (laptop + his phone), fov 17
+  (the whole screen: both halves), fov 6.5 (the page alone, edge to edge: at fov 8 the Scribe panel's cut-off words lined the left
+  of the frame; scale the handheld sway down to 0.2 below fov 10 or the page drifts out). Kit added in its shots.js: `drawRot()` =
+  made-up brainrot on a canvas (an endless runner "RAIL DASH" over a slot machine "MEGA SPIN" with a falling balance), `drawPhone()`
+  = a vertical feed (a dancing cat, like/comment column), a propped phone prop, headphones + a hood on a `makePerson`, Vex
+  lecturing (pointing at the slide with her left arm, then at the board). The persistent text goes where the reference has it (y 0.69,
+  on his hoodie); the closing text sits ABOVE the page (y 0.125), not across the handwriting. A 15 s reel's upload copy at the
+  usual 9.4 MB budget is pointless: 7.1 MB (3,600 kb/s HEVC) is under the Drive connector's limit, so the same file goes to
+  exports/TO-UPLOAD and to Drive with `create_file` + a file reference. Background typing must sit in the gaps between her words
+  (`free(t, d)` in make_cues.py) or synth's onset check flags every burst as masked.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

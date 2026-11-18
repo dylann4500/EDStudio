@@ -1,0 +1,317 @@
+{
+ "tone": "build",
+ "mode": "pov",
+ "title": "College literally isn't real anymore (Vex UGC dupe #5 of a note-taking app's lecture-hall ad: filmed from the row behind a slouched student, brainrot on one half of his laptop, Scribe doing his biology problem set in his handwriting on the other; mommy professor at the front; smooth render, no music)",
+ "fps": 30,
+ "motionBlur": 1,
+ "duration": 15.13,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.04,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.06,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.03,
+  "lift": 0.0
+ },
+ "voice": {
+  "provider": "fish",
+  "file": "voice.wav"
+ },
+ "beats": {
+  "lec": {
+   "t0": 0.0,
+   "t1": 5.644,
+   "s0": 0.5,
+   "s1": 5.524,
+   "i": 0,
+   "w": [
+    [
+     "two",
+     0.5,
+     0.802
+    ],
+    [
+     "heterozygous",
+     0.802,
+     1.632
+    ],
+    [
+     "parents",
+     1.632,
+     2.311
+    ],
+    [
+     "three",
+     2.735,
+     2.961
+    ],
+    [
+     "to",
+     2.961,
+     3.112
+    ],
+    [
+     "one",
+     3.112,
+     3.414
+    ],
+    [
+     "ratio",
+     3.414,
+     4.244
+    ],
+    [
+     "easy",
+     4.694,
+     5.449
+    ]
+   ]
+  },
+  "eyes": {
+   "t0": 5.644,
+   "t1": 9.712,
+   "s0": 5.644,
+   "s1": 9.112,
+   "i": 1,
+   "w": [
+    [
+     "eyes",
+     5.719,
+     6.097
+    ],
+    [
+     "up",
+     6.097,
+     6.248
+    ],
+    [
+     "here",
+     6.248,
+     6.549
+    ],
+    [
+     "baby",
+     6.549,
+     7.153
+    ],
+    [
+     "mommys",
+     7.624,
+     8.228
+    ],
+    [
+     "talking",
+     8.228,
+     8.907
+    ]
+   ]
+  },
+  "due": {
+   "t0": 9.712,
+   "t1": 15.135,
+   "s0": 9.712,
+   "s1": 13.535,
+   "i": 2,
+   "w": [
+    [
+     "problem",
+     9.712,
+     10.241
+    ],
+    [
+     "sets",
+     10.241,
+     10.694
+    ],
+    [
+     "due",
+     10.694,
+     10.845
+    ],
+    [
+     "tonight",
+     10.845,
+     11.599
+    ],
+    [
+     "handwritten",
+     12.049,
+     12.728
+    ],
+    [
+     "only",
+     12.728,
+     13.483
+    ]
+   ]
+  }
+ },
+ "order": [
+  "lec",
+  "eyes",
+  "due"
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "t0": 0.5,
+   "t1": 0.802
+  },
+  {
+   "w": "Heterozygous",
+   "t0": 0.802,
+   "t1": 1.632
+  },
+  {
+   "w": "Parents",
+   "t0": 1.632,
+   "t1": 2.661
+  },
+  {
+   "w": "Three",
+   "t0": 2.735,
+   "t1": 2.961
+  },
+  {
+   "w": "To",
+   "t0": 2.961,
+   "t1": 3.112
+  },
+  {
+   "w": "One",
+   "t0": 3.112,
+   "t1": 3.414
+  },
+  {
+   "w": "Ratio",
+   "t0": 3.414,
+   "t1": 4.594
+  },
+  {
+   "w": "Easy",
+   "t0": 4.694,
+   "t1": 5.719
+  },
+  {
+   "w": "Eyes",
+   "t0": 5.719,
+   "t1": 6.097
+  },
+  {
+   "w": "Up",
+   "t0": 6.097,
+   "t1": 6.248
+  },
+  {
+   "w": "Here",
+   "t0": 6.248,
+   "t1": 6.549
+  },
+  {
+   "w": "Baby",
+   "t0": 6.549,
+   "t1": 7.503
+  },
+  {
+   "w": "Mommy's",
+   "t0": 7.624,
+   "t1": 8.228
+  },
+  {
+   "w": "Talking",
+   "t0": 8.228,
+   "t1": 9.257
+  },
+  {
+   "w": "Problem",
+   "t0": 9.712,
+   "t1": 10.241
+  },
+  {
+   "w": "Set's",
+   "t0": 10.241,
+   "t1": 10.694
+  },
+  {
+   "w": "Due",
+   "t0": 10.694,
+   "t1": 10.845
+  },
+  {
+   "w": "Tonight",
+   "t0": 10.845,
+   "t1": 11.949
+  },
+  {
+   "w": "Handwritten",
+   "t0": 12.049,
+   "t1": 12.728
+  },
+  {
+   "w": "Only",
+   "t0": 12.728,
+   "t1": 13.833
+  }
+ ],
+ "callouts": [],
+ "cast": {
+  "vex": {
+   "name": "Vex",
+   "color": "#ffffff"
+  }
+ },
+ "phrases": [
+  {
+   "who": "",
+   "text": "Two heterozygous parents.",
+   "t0": 0.5,
+   "t1": 2.611
+  },
+  {
+   "who": "",
+   "text": "Three to one ratio.",
+   "t0": 2.735,
+   "t1": 4.544
+  },
+  {
+   "who": "",
+   "text": "Easy.",
+   "t0": 4.694,
+   "t1": 5.719
+  },
+  {
+   "who": "",
+   "text": "Eyes up here",
+   "t0": 5.719,
+   "t1": 6.549
+  },
+  {
+   "who": "",
+   "text": "baby.",
+   "t0": 6.549,
+   "t1": 7.453
+  },
+  {
+   "who": "",
+   "text": "Mommy's talking.",
+   "t0": 7.624,
+   "t1": 9.207
+  },
+  {
+   "who": "",
+   "text": "Problem set's due tonight.",
+   "t0": 9.712,
+   "t1": 11.899
+  },
+  {
+   "who": "",
+   "text": "Handwritten only.",
+   "t0": 12.049,
+   "t1": 13.783
+  }
+ ]
+}

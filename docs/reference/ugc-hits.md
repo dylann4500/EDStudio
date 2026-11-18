@@ -57,7 +57,7 @@ cut to a beat drop) and @beywik "can't be ugly and dumb at the same time" (6.2M)
 |---|---|---|---|---|
 | 45.6M | https://www.tiktok.com/@answersai.com/video/7418257439205772586 | AnswersAI (ad) | 13 s | "No AI?? / half the class is using it😭 / 100%🤦‍♀️" → **duped as 090** |
 | 30.9M | https://www.tiktok.com/@getconch.ai/video/7212290152171851054 | Conch AI | 23 s | "half our class got caught using ChatGPT 😭😭😭💀 / no more GPT 😞" |
-| 29.5M | https://www.tiktok.com/@quizard.ai/video/7443184838179294495 | Quizard (ad) | 12 s | "college literally isn't real anymore😭 / it's listening to the prof and taking notes" |
+| 29.5M | https://www.tiktok.com/@quizard.ai/video/7443184838179294495 | Quizard (ad) | 12 s | "college literally isn't real anymore😭 / it's listening to the prof and taking notes" → **duped as 091** |
 | 26.6M | https://www.tiktok.com/@cramly.ai/video/7190194940314389802 | Cramly (ad) | 55 s | Last-minute essay timeline with clock stamps (a copy of Jenni AI's 4.1M original) |
 | 13.2M | https://www.tiktok.com/@turbolearnio/video/7397014083163278625 | Turbo AI | 17 s | "I walk into every class and hit record 🎤…" four text cards |
 | 14.9M | https://www.tiktok.com/@gizmo.ai/video/7271321603038924064 | Gizmo (ad) | 9 s | Outcome flex: "I study 1 hour like this and get an A" |
