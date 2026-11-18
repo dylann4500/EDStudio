@@ -1,5 +1,5 @@
 {
- "title": "Studying like I'm listening to juicy gossip (Vex UGC dupe #6: one low desk-level shot of her reacting, then her screen filmed by hand; Scribe rewrites the answer as gossip and draws the cell; smooth render, no music, teacher outfit)",
+ "title": "Doing homework like I'm listening to juicy gossip (Vex UGC dupe #6, cut 2: Scribe on screen from 6 s; low desk-camera shots of her + her laptop filmed by hand; Scribe rewrites the homework answer as gossip and draws the cell; smooth render, no music, teacher outfit)",
  "tone": "promo",
  "mode": "pov",
  "preset": "vex-mommy-clean",
@@ -41,12 +41,12 @@
   },
   {
    "id": "ask",
-   "say": "Scribe. Write this like it's the juiciest middle school gossip ever, because my baby is just lost.",
+   "say": "Scribe. Rewrite my baby's homework like it's the juiciest middle school gossip ever.",
    "callouts": []
   },
   {
    "id": "draw",
-   "say": "And draw it out. Baby needs to actually see it.",
+   "say": "And draw it out, so baby actually sees it.",
    "callouts": []
   },
   {
@@ -56,7 +56,7 @@
   },
   {
    "id": "nucleus",
-   "say": "The nucleus? She thinks she runs the entire place. She has all the DNA, makes all the decisions, and tells everyone what to do.",
+   "say": "The nucleus? She thinks she runs the entire place. She has all the DNA, and tells everyone what to do.",
    "callouts": []
   },
   {
@@ -71,12 +71,12 @@
   },
   {
    "id": "ribo",
-   "say": "And these little guys, ribosomes? In the corner making proteins all day, because nobody else wants to.",
+   "say": "And ribosomes? In the corner making proteins all day, because nobody else wants to.",
    "callouts": []
   },
   {
-   "id": "golgi",
-   "say": "And then Golgi comes in, and packages everything up.",
+   "id": "done",
+   "say": "Homework's done, baby. In your handwriting. Mommy won't tell.",
    "callouts": []
   }
  ],

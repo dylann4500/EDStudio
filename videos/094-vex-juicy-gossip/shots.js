@@ -15,6 +15,11 @@
 // prompt typed on the desk continues the assignment) and then reads the new page out loud as Scribe writes it; the last shot is her
 // laptop filmed by hand: Scribe's desk writing "The cell's group chat" in her handwriting with a pen-drawn labelled cell (README
 // §Biology: it draws the diagrams a solution needs). One voice (Scribe has no voice, so nothing on screen talks).
+// CUT 2 (user, Nov 18: "fix the script a little bit and then also show the Scribe product earlier… make sure it actually fits Scribe
+// more, even if it has to deviate a tiny bit from the original. Camera angle is nice."): the reel is now about HOMEWORK. Desk (she reads
+// the dry answer Scribe wrote, "Wait, wait.") → at 6 s her LAPTOP: Scribe's desk with the homework page in her handwriting and the
+// follow-up typed into the composer, sent, the waiting page → desk (she reads the gossip version, reacts, writes) → laptop (Scribe
+// writes + draws it, Export PDF, "bio-homework-4.pdf · saved") → desk: "Mommy won't tell." The top sticker says "Doing homework…".
 // Biology (general cell biology, any intro text): the nucleus holds the DNA and directs the cell; mitochondria make most of the
 // cell's ATP; ribosomes build proteins; the Golgi apparatus modifies, sorts and packages them.
 import * as THREE from 'three';
@@ -52,15 +57,22 @@ async function shadeBody(url) {
 export async function build(studio, story) {
   const { scene } = studio;
   const B = story.beats, W = (b, w, n = 1) => { const hits = B[b].w.filter((x) => x[0] === w); if (hits.length < n) throw new Error(`no '${w}'#${n} in ${b}`); return hits[n - 1][1]; };
-  const T = { controls: W('dry', 'controls'), wait1: W('wait', 'wait'), wait2: W('wait', 'wait', 2), scribe: W('ask', 'scribe'), write: W('ask', 'write'), juiciest: W('ask', 'juiciest'), gossip: W('ask', 'gossip'),
-    because: W('ask', 'because'), baby1: W('ask', 'baby'), lost: W('ask', 'lost'), and1: W('draw', 'and'), draw: W('draw', 'draw'), baby2: W('draw', 'baby'), see: W('draw', 'see'),
+  const END = (b) => B[b].w[B[b].w.length - 1][2];
+  const T = { controls: W('dry', 'controls'), wait1: W('wait', 'wait'), wait2: W('wait', 'wait', 2), scribe: W('ask', 'scribe'), rewrite: W('ask', 'rewrite'), homework: W('ask', 'homework'), gossip: W('ask', 'gossip'),
+    and1: W('draw', 'and'), draw: W('draw', 'draw'), sees: W('draw', 'sees'),
     okay: W('tea', 'okay'), heres: W('tea', 'heres'), tea: W('tea', 'tea'), nuc: W('nucleus', 'nucleus'), she1: W('nucleus', 'she'), place: W('nucleus', 'place'), she2: W('nucleus', 'she', 3), dna: W('nucleus', 'dna'),
-    makes: W('nucleus', 'makes'), tells: W('nucleus', 'tells'), doW: W('nucleus', 'do'), mm: W('word', 'mm'), would: W('word', 'would'),
+    tells: W('nucleus', 'tells'), doW: W('nucleus', 'do'), mm: W('word', 'mm'), would: W('word', 'would'),
     meanwhile: W('mito', 'meanwhile'), mito: W('mito', 'mitochondria'), work: W('mito', 'work'), keeping: W('mito', 'keeping'), alive: W('mito', 'alive'),
-    these: W('ribo', 'these'), guys: W('ribo', 'guys'), ribo: W('ribo', 'ribosomes'), inW: W('ribo', 'in'), proteins: W('ribo', 'proteins'), day: W('ribo', 'day'), because2: W('ribo', 'because'),
-    then: W('golgi', 'then'), golgi: W('golgi', 'golgi'), in2: W('golgi', 'in'), packages: W('golgi', 'packages'), up: W('golgi', 'up') };
-  const CUT = T.inW - 0.12;          // the reference cuts to the screen at 80 % of its length; ours at 80 %
-  const SEND = T.see + 0.62;         // she hits Enter on the follow-up
+    ribo: W('ribo', 'ribosomes'), inW: W('ribo', 'in'), proteins: W('ribo', 'proteins'), day: W('ribo', 'day'), because2: W('ribo', 'because'),
+    hw: W('done', 'homeworks'), done: W('done', 'done'), your: W('done', 'your'), handwriting: W('done', 'handwriting'), mommy: W('done', 'mommy'), tell: W('done', 'tell') };
+  // cut 2 (user, Nov 18: "show the Scribe product earlier… make sure it actually fits Scribe more, even if it has to deviate a tiny bit
+  // from the original. Camera angle is nice."): desk → SCREEN (she types the follow-up under the homework page Scribe wrote) → desk
+  // (she reads the gossip version) → SCREEN (Scribe writes + draws it, Export PDF) → desk ("Mommy won't tell.")
+  const CUT1 = T.scribe - 0.12, CUT1B = T.heres - 0.12, CUT3 = T.mommy - 0.14;   // "Okay." is said over Scribe's waiting page
+  const CUT = T.inW - 0.12;          // the reference's own cut to the screen (at 80 % of its length)
+  const SEND = END('draw') + 0.1;   // she hits Enter on the follow-up
+  const PAGE_END = T.done + 0.3, PDF_TAP = T.your + 0.1;
+  const inScreen = (t) => (t >= CUT1 && t < CUT1B) || (t >= CUT && t < CUT3);
 
   // ---------------------------------------------------------------- the dorm (073): Vex's goth room upstairs, evening
   const DM = buildDorm(studio), FY = DD.FY;
@@ -106,8 +118,8 @@ export async function build(studio, story) {
   const kit = penKit(G, 12, { line: 4.6 });
   const PRE = [...writeHand(G, 'bio hw', { x: 150, y: 230, u: 66, seed: 5 }), ...kit.line([140, 262], [470, 256]), ...writeHand(G, 'the cell', { x: 150, y: 400, u: 54, seed: 6 })];
   const NOTES = timed([
-    [T.keeping + 0.25, T.guys + 0.1, writeHand(G, 'mitochondria =', { x: 150, y: 620, u: 54, seed: 3 })],
-    [T.guys + 0.2, CUT + 0.1, writeHand(G, 'does all the work', { x: 150, y: 770, u: 54, seed: 9 })],
+    [T.keeping + 0.55, T.ribo - 0.05, writeHand(G, 'mitochondria =', { x: 150, y: 620, u: 54, seed: 3 })],
+    [T.ribo + 0.05, CUT + 0.1, writeHand(G, 'does all the work', { x: 150, y: 770, u: 54, seed: 9 })],
   ]);
   const printed = document.createElement('canvas'); printed.width = PGW; printed.height = PGH; { const g = printed.getContext('2d'); g.fillStyle = '#fbf9f2'; g.fillRect(0, 0, PGW, PGH); for (const it of PRE) drawItem(g, it, 1, BOLD); }
   let pgKey = '';
@@ -117,7 +129,7 @@ export async function build(studio, story) {
   // ---------------------------------------------------------------- her laptop's screen: Scribe's desk, the follow-up's page being written
   const LW = 1440, LH = 900, SX = 130, SY = 164, SW = 1180, SHH = 672;
   const lapT = ctex(LW, LH);
-  const PROMPT = 'write it like the juiciest middle school gossip ever + draw it out';
+  const PROMPT = 'rewrite it like the juiciest middle school gossip ever + draw it out';
   const scrBase = document.createElement('canvas'); scrBase.width = LW; scrBase.height = LH;
   { const g = scrBase.getContext('2d'); g.fillStyle = CREAM; g.fillRect(0, 0, LW, LH);
     g.drawImage(icon, 34, 12, 46, 46); txt(g, 'Scribe', 92, 48, '36px Georgia, serif'); g.fillStyle = RED; g.beginPath(); g.arc(LW - 52, 36, 24, 0, 7); g.fill(); txt(g, 'V', LW - 52, 46, '600 26px Inter, Arial', '#fff', 'center');
@@ -130,30 +142,62 @@ export async function build(studio, story) {
   const zig = (x0, y0, x1, y1, n, amp) => { const P = [], dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L; for (let i = 0; i <= n; i++) { const s = (i % 2 ? 1 : -1) * amp; P.push([x0 + dx * i / n + nx * s, y0 + dy * i / n + ny * s]); } return P; };
   const note = (a, b, x, y, seed) => [...sk.text(a, x, y, { u: 25, seed }), ...(b ? sk.text(b, x, y + 42, { u: 25, seed: seed + 1 }) : [])];
   const PAGE = timed([
-    [T.okay + 0.15, T.tea + 0.6, [...sk.text("The cell's group chat", 52, 78, { u: 50, seed: 2 }), ...sk.line([50, 104], [640, 98], { line: 3.6 })]],
+    [T.heres - 0.05, T.tea + 0.6, [...sk.text("The cell's group chat", 52, 78, { u: 50, seed: 2 }), ...sk.line([50, 104], [640, 98], { line: 3.6 })]],
     [T.tea + 0.65, T.nuc + 0.75, sk.ellipse(CX, CY, 240, 186, { n: 46, wob: 0.02 })],
     [T.nuc + 0.8, T.she1 + 0.35, [...sk.ellipse(CX - 30, CY + 6, 76, 72, { n: 30 }), ...sk.label('nucleus', [46, 196], [CX - 106, CY - 10], { u: 34, seed: 4 })]],
     [T.she1 + 0.4, T.place + 0.7, note('thinks she runs', 'the entire place', 46, 250, 6)],
-    [T.dna - 0.35, T.makes + 0.55, [...sk.text('DNA', CX - 30, CY + 8, { u: 32, seed: 8, align: 'center', valign: 'middle' }), ...sk.poly([[CX - 74, CY - 70], [CX - 62, CY - 108], [CX - 46, CY - 80], [CX - 30, CY - 114], [CX - 14, CY - 80], [CX + 2, CY - 108], [CX + 14, CY - 70]], { line: 3.8 })]],
+    [T.dna - 0.35, T.tells + 0.4, [...sk.text('DNA', CX - 30, CY + 8, { u: 32, seed: 8, align: 'center', valign: 'middle' }), ...sk.poly([[CX - 74, CY - 70], [CX - 62, CY - 108], [CX - 46, CY - 80], [CX - 30, CY - 114], [CX - 14, CY - 80], [CX + 2, CY - 108], [CX + 14, CY - 70]], { line: 3.8 })]],
     [T.mito - 0.05, T.work - 0.25, [...sk.ellipse(CX + 132, CY - 78, 58, 28, { rot: -0.45, n: 24 }), { kind: 'p', pts: zig(CX + 92, CY - 60, CX + 172, CY - 98, 9, 9), w: 1.2, line: 3.4 }, ...sk.label('mitochondria', [880, 150], [CX + 186, CY - 96], { u: 34, seed: 10 })]],
     [T.work - 0.2, T.alive + 0.5, note('doing ALL', 'the actual work', 888, 204, 12)],
-    [T.guys, T.ribo + 0.85, [...[[-150, 96], [-128, 128], [-166, 134], [-112, 94], [-140, 160], [-104, 146], [-176, 104]].flatMap(([dx, dy]) => sk.dot(CX + dx, CY + dy, { r: 5 })), ...sk.label('ribosomes', [46, 452], [CX - 186, CY + 118], { u: 34, seed: 14 })]],
+    [T.ribo - 0.15, T.inW - 0.05, [...[[-150, 96], [-128, 128], [-166, 134], [-112, 94], [-140, 160], [-104, 146], [-176, 104]].flatMap(([dx, dy]) => sk.dot(CX + dx, CY + dy, { r: 5 })), ...sk.label('ribosomes', [46, 452], [CX - 186, CY + 118], { u: 34, seed: 14 })]],
     [T.inW + 0.1, T.day + 0.45, note('in the corner making', 'proteins all day', 46, 506, 16)],
-    [T.golgi - 0.1, T.in2 + 0.4, [...[0, 1, 2, 3].map((i) => ({ kind: 'p', pts: arcPts(CX + 126, CY + 150 - i * 17, 52 - i * 5, 26, PI * 0.12, PI * 0.88), w: 0.7, line: 3.8 })), ...sk.label('golgi', [920, 430], [CX + 186, CY + 132], { u: 34, seed: 18 })]],
-    [T.packages - 0.1, T.up + 0.55, note('packages', 'everything up', 920, 484, 20)],
+    [T.because2 - 0.1, T.because2 + 1.15, [...[0, 1, 2, 3].map((i) => ({ kind: 'p', pts: arcPts(CX + 126, CY + 150 - i * 17, 52 - i * 5, 26, PI * 0.12, PI * 0.88), w: 0.7, line: 3.8 })), ...sk.label('golgi', [920, 430], [CX + 186, CY + 132], { u: 34, seed: 18 })]],
+    [T.because2 + 1.2, PAGE_END, note('packages', 'everything up', 920, 484, 20)],
   ]);
   const nib = (() => { const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'); g.translate(12, 84); g.rotate(-0.8); g.fillStyle = '#1a1b20'; g.fillRect(0, -10, 80, 20); g.fillStyle = '#e0b04a'; g.beginPath(); g.moveTo(0, -10); g.lineTo(-20, 0); g.lineTo(0, 10); g.fill(); return c; })();
+  // round 1 on the desk: the homework page Scribe wrote from her scan (typed questions, the answers in her handwriting), and the composer.
+  // A narrower column than the gossip page (AW of the 1440): the pushed-in lens shows ~80 % of the screen's width.
+  const AX = 270, AW = 900, HWH = 700, hwBase = document.createElement('canvas'); hwBase.width = AW; hwBase.height = HWH;
+  { const g = hwBase.getContext('2d'); g.fillStyle = '#fffefb'; g.fillRect(0, 0, AW, HWH); g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 2; g.strokeRect(1, 1, AW - 2, HWH - 2);
+    txt(g, 'BIO 101  ·  HOMEWORK 4', 48, 60, '600 22px Inter, Arial', '#7a766e'); txt(g, 'Handwritten work only', AW - 48, 60, '500 22px Inter, Arial', '#7a766e', 'right'); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(48, 80, AW - 96, 2);
+    txt(g, '3.  What does the nucleus do?', 48, 142, '500 34px Georgia, serif', '#16161a'); txt(g, '4.  What do mitochondria do?', 48, 474, '500 34px Georgia, serif', '#16161a');
+    for (const it of [...sk.text("The nucleus contains the cell's", 54, 226, { u: 34, seed: 31 }), ...sk.text('genetic information and controls', 54, 306, { u: 34, seed: 32 }), ...sk.text("the cell's activities.", 54, 386, { u: 34, seed: 36 }),
+      ...sk.text('Mitochondria make most of', 54, 558, { u: 34, seed: 33 }), ...sk.text("the cell's ATP.", 54, 638, { u: 34, seed: 34 })]) drawItem(g, it, 1, BOLD2, 1); }
+  const WAITING = timed([[SEND + 0.55, SEND + 1.1, sk.text('Be patient', 150, 100, { u: 46, seed: 35 })]]);
+  const PFONT = '500 40px Inter, Arial', PLINES = (() => { const g = lapT.canvas.getContext('2d'); g.font = PFONT; const out = ['']; for (const w of PROMPT.split(' ')) { const tryS = out[out.length - 1] ? out[out.length - 1] + ' ' + w : w; if (g.measureText(tryS).width > AW - 150 && out[out.length - 1]) out.push(w); else out[out.length - 1] = tryS; } return out; })();
+  const typedN = (t) => (t >= SEND ? 0 : Math.floor(PROMPT.length * u01(t, T.rewrite - 0.15, SEND - 0.4)));
+  const COMP_H = 96 + 50 * (PLINES.length - 1), COMP_Y = LH - 28 - COMP_H, CLIP_B = COMP_Y - 18;
   let scKey = '';
+  function drawAsk(t) {
+    const n = typedN(t), k = ease(u01(t, SEND + 0.08, SEND + 0.55)), caret = Math.floor(t * 2.6) % 2, press = t >= SEND - 0.02 && t < SEND + 0.16, key = `a${n}.${Math.round(k * 60)}.${keyOf(WAITING, t)}.${caret}.${press}`;
+    if (key === scKey) return; scKey = key; const g = lapT.canvas.getContext('2d'), dy = -470 * k; g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = CREAM; g.fillRect(0, 0, LW, LH);
+    g.save(); g.beginPath(); g.rect(0, 72, LW, CLIP_B - 72); g.clip();
+    rr(g, AX + AW - 330, 86 + dy, 330, 58, 29, '#e8e2d6'); g.fillStyle = '#fffefb'; g.fillRect(AX + AW - 312, 96 + dy, 30, 38); g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1.5; g.strokeRect(AX + AW - 312, 96 + dy, 30, 38); txt(g, 'Scanned pages  ·  1 page', AX + AW - 268, 124 + dy, '500 22px Inter, Arial', '#2a2a2a');
+    g.fillStyle = 'rgba(0,0,0,.10)'; g.fillRect(AX + 4, SY + dy + 5, AW, HWH); g.drawImage(hwBase, AX, SY + dy);
+    if (k > 0) { const by = SY + dy + HWH + 26; g.globalAlpha = k; g.font = '500 25px Inter, Arial'; const bw = g.measureText(PROMPT).width + 48; rr(g, AX + AW - bw, by, bw, 56, 28, '#e8e2d6'); txt(g, PROMPT, AX + AW - bw + 24, by + 37, '500 25px Inter, Arial', '#2a2a2a'); g.globalAlpha = 1;
+      const sy = by + 78; g.fillStyle = 'rgba(0,0,0,.10)'; g.fillRect(AX + 4, sy + 5, AW, LH); g.fillStyle = '#fffefb'; g.fillRect(AX, sy, AW, LH); g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 2; g.strokeRect(AX, sy, AW, LH);
+      if (t > SEND + 0.45) { g.drawImage(icon, AX + 60, sy + 48, 64, 64); g.save(); g.translate(AX, sy); writeAt(WAITING, t, g, BOLD2, 1); g.restore(); } }
+    g.restore();
+    g.fillStyle = CREAM; g.fillRect(0, 0, LW, 72); g.drawImage(icon, AX, 12, 46, 46); txt(g, 'Scribe', AX + 58, 48, '36px Georgia, serif'); g.fillStyle = RED; g.beginPath(); g.arc(AX + AW - 24, 36, 24, 0, 7); g.fill(); txt(g, 'V', AX + AW - 24, 46, '600 26px Inter, Arial', '#fff', 'center'); g.fillStyle = 'rgba(0,0,0,.09)'; g.fillRect(0, 70, LW, 2);
+    rr(g, AX, COMP_Y, AW, COMP_H, 34, '#fff', n ? RED : 'rgba(0,0,0,.2)', n ? 3.5 : 2);
+    if (n) { let left = n; g.font = PFONT; PLINES.forEach((ln, li) => { if (left <= 0) return; const str = ln.slice(0, left), y = COMP_Y + 62 + li * 50; txt(g, str, AX + 34, y, PFONT, '#1d1d1d'); g.font = PFONT; if (left <= ln.length + 1 && caret) { g.fillStyle = RED; g.fillRect(AX + 37 + g.measureText(str).width, y - 36, 3.5, 46); } left -= ln.length + 1; }); }
+    else txt(g, 'Ask Scribe…', AX + 34, COMP_Y + 62, PFONT, '#a6a096');
+    const bx = AX + AW - 56, byc = COMP_Y + COMP_H - 50; g.fillStyle = press ? '#5a0e14' : RED; g.beginPath(); g.arc(bx, byc, press ? 29 : 32, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, byc + 14); g.lineTo(bx, byc - 14); g.moveTo(bx - 12, byc - 2); g.lineTo(bx, byc - 14); g.lineTo(bx + 12, byc - 2); g.stroke();
+    lapT.needsUpdate = true;
+  }
   function drawScreen(t) {
-    const st0 = writeAt(PAGE, t, null), key = keyOf(PAGE, t) + (st0.tip ? st0.tip.map((v) => Math.round(v)).join('.') : '') + (t > T.up + 0.55 ? 'd' : '');
+    if (t < CUT1B) return drawAsk(t);
+    const st0 = writeAt(PAGE, t, null), done = t > PAGE_END, tap = t >= PDF_TAP, toast = Math.round(u01(t, PDF_TAP + 0.22, PDF_TAP + 0.5) * 10), key = keyOf(PAGE, t) + (st0.tip ? st0.tip.map((v) => Math.round(v)).join('.') : '') + (done ? 'd' : '') + (tap ? 't' + toast : '');
     if (key === scKey) return; scKey = key; const g = lapT.canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(scrBase, 0, 0);
     g.save(); g.beginPath(); g.rect(SX, SY, SW, LH - SY); g.clip(); g.translate(SX, SY); const st = writeAt(PAGE, t, g, BOLD2, 1);
     if (st.tip) g.drawImage(nib, st.tip[0] - 6, st.tip[1] - 56, 62, 62); g.restore();
     g.fillStyle = CREAM; g.fillRect(0, LH - 62, LW, 62); g.fillStyle = 'rgba(0,0,0,.09)'; g.fillRect(0, LH - 62, LW, 2);
     txt(g, '1 page', SX + 10, LH - 22, '500 24px Inter, Arial', '#6a6a6a');
-    if (t <= T.up + 0.55) { txt(g, 'Pause', SX + 150, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); rr(g, SX + 250, LH - 52, 170, 42, 21, RED); txt(g, 'Finish now', SX + 335, LH - 23, '600 24px Inter, Arial', '#fff', 'center'); }
-    else { txt(g, 'Shuffle', SX + 150, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); txt(g, 'Replay', SX + 270, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); txt(g, 'Export PDF', SX + 380, LH - 22, '600 25px Inter, Arial', RED); }
+    if (!done) { txt(g, 'Pause', SX + 150, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); rr(g, SX + 250, LH - 52, 170, 42, 21, RED); txt(g, 'Finish now', SX + 335, LH - 23, '600 24px Inter, Arial', '#fff', 'center'); }
+    else { txt(g, 'Shuffle', SX + 150, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); txt(g, 'Replay', SX + 270, LH - 22, '600 25px Inter, Arial', '#3a3a3a'); if (tap) rr(g, SX + 366, LH - 52, 170, 42, 21, t < PDF_TAP + 0.18 ? '#5a0e14' : RED); txt(g, 'Export PDF', SX + 380, LH - 22, '600 25px Inter, Arial', tap ? '#fff' : RED); }
     rr(g, SX + 620, LH - 54, SW - 620, 46, 23, '#fff', 'rgba(0,0,0,.16)'); txt(g, 'Ask Scribe…', SX + 646, LH - 23, '500 23px Inter, Arial', '#a6a096');
+    if (tap && toast > 0) { g.globalAlpha = toast / 10; rr(g, SX + 250, LH - 134, 470, 58, 16, '#1d1d1d'); txt(g, 'bio-homework-4.pdf  ·  saved', SX + 485, LH - 96, '600 25px Inter, Arial', '#fff', 'center'); g.globalAlpha = 1; }
     lapT.needsUpdate = true;
   }
 
@@ -314,8 +358,8 @@ export async function build(studio, story) {
     pen: (t) => { const pn = penBoth(t); return { target: pn.tip.clone().addScaledVector(pn.dir, PEN_L - 0.022), axis: dir(-0.85, 0.25, 0.15), palmN: dir(0.0, -1, 0.2), grip: 'pinch', shape: PINCH, pole: dir(0.8, -0.6, 0.1), locked: true }; },
   };
   const DEF_POLE = { R: POLE_R, L: POLE_L };
-  const R_KEYS = [[0, 'idle'], [T.wait1 + 0.18, 'gest', 0.3], [T.draw + 0.12, 'air', 0.3], [T.baby2 + 0.1, 'gest', 0.35], [T.okay + 0.5, 'cheek', 0.5], [T.mm + 0.4, 'point', 0.42], [T.meanwhile + 0.3, 'up', 0.36], [T.keeping + 0.2, 'write', 0.6]];
-  const L_KEYS = [[0, 'rest'], [T.wait1 + 0.14, 'stop', 0.26], [T.scribe + 0.55, 'type', 0.5], [SEND + 0.55, 'rest', 0.5], [T.tells + 0.05, 'stop', 0.3], [T.mm + 0.45, 'rest', 0.45]];
+  const R_KEYS = [[0, 'idle'], [T.wait1 + 0.18, 'gest', 0.3], [CUT1B - 0.2, 'cheek', 0.4], [T.mm + 0.4, 'point', 0.42], [T.meanwhile + 0.3, 'up', 0.36], [T.keeping - 0.05, 'gest', 0.32], [T.keeping + 0.5, 'write', 0.5], [CUT3 - 0.1, 'cheek', 0.4]];
+  const L_KEYS = [[0, 'rest'], [T.wait1 + 0.14, 'stop', 0.26], [CUT1 + 0.6, 'rest', 0.4], [T.tells + 0.05, 'stop', 0.3], [T.mm + 0.45, 'rest', 0.45]];
   const mixV = (a, b, u) => a.clone().lerp(b, u), mixD = (a, b, u) => a.clone().lerp(b, u).normalize(), mixS = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
   function specAt(keys, SPEC, t) {
     let i = 0; for (let k = 0; k < keys.length; k++) if (t >= keys[k][0] - (keys[k][2] ?? 0.4)) i = k;
@@ -350,25 +394,24 @@ export async function build(studio, story) {
   //            t                 lean  tilt   nod   turn  lookX lookY   (turn/look + = toward her laptop, on her left)
   const BODY = [[0,               0.10, 0.05,  0.12, 0.34, 0.5, -0.45],
     [T.wait1 + 0.15,              0.04, -0.04, 0.0,  0.34, 0.5, -0.4],
-    [T.scribe + 0.3,              0.12, 0.05,  0.06, 0.36, 0.5, -0.42],
-    [T.gossip + 0.2,              0.14, -0.05, 0.04, 0.36, 0.5, -0.42],
-    [T.baby1 + 0.2,               0.10, 0.12,  0.06, 0.02, -0.35, -0.55],   // "my baby is just lost": a look at the lens
-    [T.and1 + 0.15,               0.12, 0.0,   0.06, 0.36, 0.5, -0.42],
-    [T.okay + 0.5,                0.20, 0.05,  0.10, 0.38, 0.5, -0.45],
+    [CUT1,                        0.06, 0.0,   0.02, 0.34, 0.5, -0.4],
+    [CUT1B,                       0.20, 0.05,  0.10, 0.38, 0.5, -0.45],     // (off screen meanwhile: she typed the follow-up) leaning in to read it
     [T.place + 0.1,               0.20, -0.05, 0.05, 0.38, 0.5, -0.45],
     [T.dna + 0.3,                 0.22, 0.04,  0.10, 0.38, 0.5, -0.45],
     [T.mm + 0.35,                 0.12, 0.10,  0.04, 0.0, -0.4, -0.6],      // "She would.": side-eye at the lens
     [T.meanwhile + 0.3,           0.10, -0.03, -0.02, 0.34, 0.5, -0.35],
     [T.keeping + 0.25,            0.14, 0.03,  0.48, 0.06, 0.05, -0.8],     // bends over the notebook
-    [CUT,                         0.15, 0.03,  0.5, 0.06, 0.05, -0.8]];
+    [CUT,                         0.15, 0.03,  0.5, 0.06, 0.05, -0.8],
+    [CUT3,                        0.12, 0.10,  0.05, 0.0, -0.4, -0.6],      // "Mommy won't tell.": at the lens
+    [story.duration,              0.15, 0.13,  0.08, 0.0, -0.4, -0.6]];
   const lips = (t) => { const w = story.words.find((x) => t >= x.t0 && t < x.t1 - 0.03); if (!w) return { mouth: 0 }; const v = (w.w.toLowerCase().match(/[aeiouy]/g) || ['a']).map((c) => (c === 'y' ? 'i' : c)), u = clamp((t - w.t0) / Math.max(0.08, w.t1 - w.t0 - 0.03)) * v.length, i = Math.min(v.length - 1, Math.floor(u)); return { mouth: (0.2 + 0.46 * Math.sin(Math.PI * (u - i))) * (v[i] === 'e' || v[i] === 'i' ? 0.62 : 1), vowel: v[i] }; };   // her 'e'/'i' shapes bare the teeth: from the low lens they read as a grimace at full strength
   const lids = (t, base = 0.03) => ((((t + 0.4) % 3.6) < 0.12) ? 1 : base);
   const win = (t, a, b, f = 0.2) => ease(u01(t, a, a + f)) * (1 - ease(u01(t, b - f, b)));
   function faceOf(t) {
-    const bored = 1 - ease(u01(t, T.wait1 - 0.1, T.wait1 + 0.1)), stop = win(t, T.wait1, T.scribe + 0.3), pout = win(t, T.baby1, T.and1 + 0.1), tea = win(t, T.okay + 0.2, T.mm, 0.4), gasp = win(t, T.place - 0.2, T.she2, 0.25) + win(t, T.tells, T.mm, 0.25),
-      smirk = win(t, T.mm + 0.2, T.meanwhile + 0.1, 0.25), wow = win(t, T.meanwhile + 0.1, T.keeping, 0.25), down = ease(u01(t, T.keeping, T.keeping + 0.4));
-    return { relaxed: 0.08 + 0.26 * bored + 0.12 * tea + 0.25 * smirk + 0.1 * down, angry: 0.12 * (1 - bored) * (1 - tea) * (1 - pout) + 0.1 * smirk, sad: 0.3 * pout, surprised: 0.28 * stop + 0.2 * tea + 0.3 * gasp + 0.34 * wow,
-      blink: lids(t, 0.03 + 0.22 * bored + 0.1 * smirk + 0.3 * down), blinkLeft: t > T.would + 0.3 && t < T.would + 0.7 ? 1 : 0 };
+    const bored = 1 - ease(u01(t, T.wait1 - 0.1, T.wait1 + 0.1)), stop = win(t, T.wait1, CUT1 + 0.3), tea = win(t, T.heres - 0.4, T.mm, 0.4), gasp = win(t, T.place - 0.2, T.she2, 0.25) + win(t, T.tells, T.mm, 0.25),
+      smirk = win(t, T.mm + 0.2, T.meanwhile + 0.1, 0.25) + ease(u01(t, CUT3 - 0.2, CUT3)), wow = win(t, T.meanwhile + 0.1, T.keeping, 0.25), down = win(t, T.keeping, CUT + 0.3, 0.4);
+    return { relaxed: 0.08 + 0.26 * bored + 0.12 * tea + 0.25 * smirk + 0.1 * down, angry: 0.12 * (1 - bored) * (1 - tea) + 0.1 * smirk, surprised: 0.28 * stop + 0.2 * tea + 0.3 * gasp + 0.34 * wow,
+      blink: lids(t, 0.03 + 0.22 * bored + 0.1 * smirk + 0.3 * down), blinkLeft: (t > T.would + 0.3 && t < T.would + 0.7) || (t > T.tell + 0.2 && t < T.tell + 0.65) ? 1 : 0 };
   }
 
   // ---------------------------------------------------------------- text layer: the reference's top sticker, small white captions, the end sticker
@@ -382,21 +425,21 @@ export async function build(studio, story) {
   const CH = {
     dry: [['The nucleus contains', 3], ["the cell's genetic information", 4], ['and controls', 2]],
     wait: [['Wait, wait.', 2]],
-    ask: [['Scribe.', 1], ['Write this like', 3], ["it's the juiciest", 3], ['middle school gossip ever,', 4], ['because my baby', 3], ['is just lost.', 3]],
-    draw: [['And draw it out.', 4], ['Baby needs to', 3], ['actually see it.', 3]],
+    ask: [['Scribe.', 1], ["Rewrite my baby's homework", 4], ["like it's the juiciest", 4], ['middle school gossip ever.', 4]],
+    draw: [['And draw it out,', 4], ['so baby actually sees it.', 5]],
     tea: [['Okay.', 1], ["Here's the tea.", 3]],
-    nucleus: [['The nucleus?', 2], ['She thinks she runs', 4], ['the entire place.', 3], ['She has all the DNA,', 5], ['makes all the decisions,', 4], ['and tells everyone', 3], ['what to do.', 3]],
+    nucleus: [['The nucleus?', 2], ['She thinks she runs', 4], ['the entire place.', 3], ['She has all the DNA,', 5], ['and tells everyone', 3], ['what to do.', 3]],
     word: [['Mm.', 1], ['She would.', 2]],
     mito: [['Meanwhile,', 1], ['mitochondria are doing', 3], ['all the actual work,', 4], ['keeping everyone alive.', 3]],
-    ribo: [['And these little guys,', 4], ['ribosomes?', 1], ['In the corner', 3], ['making proteins all day,', 4], ['because nobody else', 3], ['wants to.', 2]],
-    golgi: [['And then Golgi', 3], ['comes in,', 2], ['and packages', 2], ['everything up.', 2]] };
+    ribo: [['And ribosomes?', 2], ['In the corner', 3], ['making proteins all day,', 4], ['because nobody else', 3], ['wants to.', 2]],
+    done: [["Homework's done, baby.", 3], ['In your handwriting.', 3], ["Mommy won't tell.", 3]] };
   const CAPS = [];
   for (const id of story.order) { const ch = CH[id], ws = B[id].w; if (!ch) continue; let i = 0; for (const [text, n] of ch) { if (text) CAPS.push({ text, t0: ws[i][1], t1: ws[i + n - 1][2] }); i += n; } if (i !== ws.length) throw new Error(`captions: beat ${id} has ${ws.length} words, chunks cover ${i}`); }
   CAPS.forEach((c, i) => { const nx = CAPS[i + 1]; c.end = c.t1; c.t1 = nx && nx.t0 - c.t1 < 0.45 ? nx.t0 : c.t1 + 0.25; });
-  window.EDSTUDIO_CUTS = [CUT];
-  for (const c of CAPS) if (CUT > c.end - 0.2 && CUT < c.t1) c.t1 = CUT;
+  window.EDSTUDIO_CUTS = [CUT1, CUT1B, CUT, CUT3];
+  for (const c of CAPS) for (const q of window.EDSTUDIO_CUTS) if (q > c.end - 0.2 && q < c.t1) c.t1 = q;
   const stickers = [
-    { lines: ['Studying like I’m listening', 'to juicy gossip💅'], t0: 0, t1: 1e9, y: 0.168, pop: false },
+    { lines: ['Doing homework like I’m listening', 'to juicy gossip💅'], t0: 0, t1: 1e9, y: 0.168, size: 52, pop: false },
     { lines: ['lol thanks Scribe'], t0: CUT + 0.05, t1: 1e9, y: 0.872, x: 0.6, size: 50, pop: true },
   ].map((s) => { const el = document.createElement('div'); el.className = 'stk'; el.innerHTML = s.lines.join('<br>'); el.style.top = `${s.y * 1920}px`; if (s.x) el.style.left = `${s.x * 1080}px`; if (s.size) el.style.fontSize = `${s.size}px`; ui.appendChild(el); return { ...s, el }; });
   let capKey = '';
@@ -418,8 +461,9 @@ export async function build(studio, story) {
   // B: her phone, held up to the laptop from where she sits: the screen across the frame, the keyboard under it, a slow push-in
   const EYE0 = V(E0.x, E0.y + 0.0, E0.z + 0.05), SCR = lapPt(0.5, 0.5);
   const nibUV = (t) => { const st = writeAt(PAGE, t, null); return st.tip ? [(SX + st.tip[0]) / LW, (SY + st.tip[1]) / LH] : null; };
-  const AIMS = [[CUT, 0.5, 0.64, 52], [CUT + 1.3, 0.5, 0.6, 50], [T.day + 0.3, 0.4, 0.47, 39], [T.golgi - 0.3, 0.4, 0.46, 38], [T.in2 + 0.3, 0.62, 0.45, 36], [story.duration, 0.63, 0.45, 35]];
-  const camB = (t) => { const k = u01(t, CUT, story.duration), back = EYE0.clone().sub(SCR).normalize(), [au, av, fv] = KFs(t, AIMS), aim = lapPt(au, av), p = EYE0.clone().addScaledVector(back, 0.03 - 0.085 * k).add(V(0.006 * Math.sin(t * 1.3) + 0.003 * Math.sin(t * 3.1), 0.005 * Math.sin(t * 1.7 + 1), 0.004 * Math.sin(t * 0.9)));
+  const AIMS1 = [[CUT1, 0.5, 0.6, 50], [T.rewrite + 0.4, 0.5, 0.63, 44], [SEND, 0.5, 0.64, 43], [CUT1B, 0.5, 0.6, 42]];
+  const AIMS2 = [[CUT, 0.5, 0.64, 52], [CUT + 1.1, 0.5, 0.6, 50], [T.day + 0.3, 0.4, 0.47, 39], [T.because2 + 0.3, 0.62, 0.46, 36], [PAGE_END, 0.6, 0.5, 38], [T.your + 0.1, 0.5, 0.67, 48], [CUT3, 0.5, 0.68, 47]];
+  const camScr = (t, AIMS, t0, t1) => { const k = u01(t, t0, t1), back = EYE0.clone().sub(SCR).normalize(), [au, av, fv] = KFs(t, AIMS), aim = lapPt(au, av), p = EYE0.clone().addScaledVector(back, 0.03 - 0.085 * k).add(V(0.006 * Math.sin(t * 1.3) + 0.003 * Math.sin(t * 3.1), 0.005 * Math.sin(t * 1.7 + 1), 0.004 * Math.sin(t * 0.9)));
     return { pos: p.toArray(), look: aim.add(V(0.003 * Math.sin(t * 2.1), 0.003 * Math.sin(t * 1.5 + 2), 0)).toArray(), fov: fv, up: V(0.014 * Math.sin(t * 0.8), 1, 0).normalize() }; };
 
   function poseHer(tt) {
@@ -429,20 +473,20 @@ export async function build(studio, story) {
     upd(tt, P);
     return poseArms(tt, P);
   }
-  if (SCAN) { const rows = []; let worst = { pen: -1 }; for (let tt = 0; tt < CUT; tt += 0.1) { poseHer(tt); const q = bustPen(); if (q.pen > worst.pen) worst = { ...q, t: tt }; if (q.pen > 0.004) rows.push(`${tt.toFixed(1)}:${q.where}:${(q.pen * 1000).toFixed(0)}mm`); }
+  if (SCAN) { const rows = []; let worst = { pen: -1 }; for (let tt = 0; tt < story.duration; tt += 0.1) { if (inScreen(tt)) continue; poseHer(tt); const q = bustPen(); if (q.pen > worst.pen) worst = { ...q, t: tt }; if (q.pen > 0.004) rows.push(`${tt.toFixed(1)}:${q.where}:${(q.pen * 1000).toFixed(0)}mm`); }
     console.warn('[094] bust scan worst', worst.t?.toFixed(1), worst.where, (worst.pen * 1000).toFixed(0) + 'mm', '|', rows.join(' ')); }
   const upY = V(0, 1, 0);
   function update(t) {
-    const screen = t >= CUT;
+    const screen = inScreen(t);
     DM.setPower(0.8, 0.3); DM.lights.key.intensity = 1.7 * 0.8 * 0.6;
     drawScreen(t);
     VEX.root.visible = !screen || !!DBG;
     let cam, hf = null;
     if (!screen || DBG) {
-      hf = poseHer(Math.min(t, CUT));
+      hf = poseHer(t);
       cam = CAM_A;
     }
-    if (screen) { drawPaper(CUT + 0.2); cam = camB(t); if (!DBG) { pen.position.copy(paperPt(900, 1050, 0.005)); pen.quaternion.setFromUnitVectors(V(0, 1, 0), dir(0.9, 0.02, 0.4)); } }
+    if (screen) { drawPaper(t); cam = t < CUT1B ? camScr(t, AIMS1, CUT1, CUT1B) : camScr(t, AIMS2, CUT, CUT3); if (!DBG) { pen.position.copy(paperPt(900, 1050, 0.005)); pen.quaternion.setFromUnitVectors(V(0, 1, 0), dir(0.9, 0.02, 0.4)); } }
     if (DBG) { const h = hf ? hf.H.clone().lerp(VEX.bpos('head'), 0.5) : V(...CAM_A.look); cam = DBG === 'side' ? { pos: [h.x - 0.9, h.y + 0.1, h.z + 0.25], look: [h.x, h.y, h.z], fov: 46 } : DBG === 'top' ? { pos: [h.x + 0.01, h.y + 1.3, h.z + 0.3], look: [h.x, h.y - 0.3, h.z + 0.25], fov: 50 } : { pos: [h.x + 0.05, h.y + 0.05, h.z + 0.9], look: [h.x, h.y, h.z], fov: 46 }; }
     studio.camera.up.copy(cam.up || upY);
     studio.camera.near = 0.02; studio.camera.far = 60; studio.camera.updateProjectionMatrix();

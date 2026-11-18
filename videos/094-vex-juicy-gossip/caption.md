@@ -1,4 +1,4 @@
-Studying like I'm listening to juicy gossip 💅
+Doing homework like I'm listening to juicy gossip 💅
 
 #fyp #studytok #biology #college #homework
 
@@ -17,5 +17,10 @@ Studying like I'm listening to juicy gossip 💅
   nothing on screen talks, Vex reads the page out loud. The desk UI is our own mock-up.
 - Voice: the Fish library voice "Mommy" 60bd8f0f5bbc462a8fa1686dd81af336 (clean settings, tempo 1.15 as in 092). Persona: "my baby",
   "Baby needs to actually see it"; flirty, no more.
+- Cut 2 (user, Nov 18: "fix the script a little bit and then also show the scribe product earlier… make sure it actually fits scribe
+  more, even if it has to deviate a tiny bit from the original"): the reel is about homework now. Scribe's desk is on screen from 6 s
+  (the homework page in her handwriting, the follow-up typed into the composer and sent, the waiting page "Be patient"), again for the
+  gossip page + Export PDF, and the last line is "Homework's done, baby. In your handwriting. Mommy won't tell." (README §Teaching it
+  your handwriting, §The writing desk → Export PDF; "Be patient…" is the README's waiting page). 42.8 s.
 - No music (user rule for the dupes): voice + foley only.
 - No link, no plug. -->

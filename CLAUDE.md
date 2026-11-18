@@ -969,6 +969,16 @@ videos/NNN-slug/
   front lens (dark rings floating at the wrists); her 'e'/'i' mouth shapes bare the teeth: 0.62× there and 0.2 + 0.46·sin overall.
   Product logic: Scribe has no voice, so nothing on screen talks: she reads the dry answer aloud, stops, TYPES a follow-up (README
   §Follow-ups; keys + Enter in the foley, her left arm off frame toward the laptop) and reads the new page as it is written.
+  **The user on cut 1: "fix the script a little bit and then also show the scribe product earlier… make sure it actually fits scribe
+  more, even if it has to deviate a tiny bit from the original. Camera angle is nice."** → cut 2 (42.8 s): the reel is about HOMEWORK
+  (sticker "Doing homework like I'm listening to juicy gossip", "Rewrite my baby's homework like…", the closer "Homework's done, baby.
+  In your handwriting. Mommy won't tell."), and the laptop is on screen from 6 s: Scribe's desk with the homework page in her
+  handwriting, the follow-up typed into the composer while she says it (two lines at 40 px), sent, the waiting page; then her
+  reactions; then the gossip page + Export PDF + a "saved" toast; then one last desk shot. **For a dupe whose reference shows its
+  product only at the end: keep the reference's camera and beats but cut to OUR product inside the first ~15 %** and say what it does
+  (homework, in your handwriting). A screen filmed pushed-in shows ~80 % of its width: lay the page out in a 900 px column of the 1440
+  canvas and keep handwriting lines ≤ ~800 px (u 34), or the line ends are cropped. A hand moving from beside her head down to the
+  page crosses her bust: route it through a side pose (`up → gest → write`) and re-run the scan.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
