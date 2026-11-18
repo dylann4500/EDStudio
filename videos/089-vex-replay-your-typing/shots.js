@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeVroid, dressGoth } from '@engine/vroid.js';
-import { loadHand, loadImg } from '@engine/build/scribe.js';
+import { loadHand, loadImg, writeHand } from '@engine/build/scribe.js';
 import { subjectSheet } from '@engine/build/subjects.js';
 import { buildStacks } from '@engine/povstory/stacks.js';
 import { addInk } from '@engine/povstory/look.js';
@@ -53,6 +53,50 @@ async function shadeBody(url) {
   arc(852, 612, 136, 28, 0.3 * PI, 0.7 * PI, 2.2, 1.0, '#8e4858', 0.45); arc(1196, 612, 136, 28, 0.3 * PI, 0.7 * PI, 2.2, 1.0, '#8e4858', 0.45);
   g.globalCompositeOperation = 'multiply'; g.drawImage(L, 0, 0);
   return c.toDataURL('image/png');
+}
+
+// The teacher outfit (089; user, Nov 18: "put her in a teacher outfit with cute glasses, doesn't always have to be in a bikini"):
+// a white blouse with rolled sleeves, open at the collar, tucked into a black high-waisted skirt, painted on VRoid's 2048² body atlas
+// over the bikini (the UV grid trick, DBG = 'uv': front torso = x 768–1280 with its centre line at 1024, the back = x 512–768 and
+// 1280–1536 meeting at the strip's two ends, rows: collarbone 256–384, bust 384–640, waist 768–896, hips 1024+; her right arm = the
+// left column x 0–480, her left arm = x 1570–2048, shoulder → wrist = y 0 → 1000).
+async function dressTeacher(VEX, url) {
+  const img = await loadImg(url), W = img.width, S = W / 2048;
+  const c = document.createElement('canvas'); c.width = W; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0); g.scale(S, S);
+  const WH = '#f1f4fb', SHD = 'rgba(96,104,140,.6)', BK = '#16131a';
+  const poly = (pts, col) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+  const line = (pts, w, col, blur = 0) => { g.save(); if (blur) g.filter = `blur(${blur * S}px)`; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore(); };
+  // the blouse: the whole torso strip from the shoulders to the waist, open in a V down to the top of the cleavage
+  poly([[500, 96], [878, 96], [904, 170], [918, 240], [1024, 586], [1130, 240], [1144, 170], [1170, 96], [1548, 96], [1548, 884], [500, 884]], WH);
+  g.save(); g.beginPath(); [[500, 96], [878, 96], [904, 170], [918, 240], [1024, 586], [1130, 240], [1144, 170], [1170, 96], [1548, 96], [1548, 884], [500, 884]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); g.strokeStyle = 'rgba(110,134,200,.42)'; g.lineWidth = 2.2; for (let x = 506; x < 1548; x += 21) { g.beginPath(); g.moveTo(x, 90); g.lineTo(x, 890); g.stroke(); } g.restore();   // pinstripes
+  // soft form shading so the white still has a bust: under each cup, between them below the V, down the sides
+  for (const s of [-1, 1]) { const P = []; for (let i = 0; i <= 24; i++) { const a = (0.14 + 0.72 * i / 24) * Math.PI; P.push([1024 + s * 172 + 156 * Math.cos(a) * s, 600 + 40 * Math.sin(a)]); } line(P, 16, 'rgba(120,110,135,.42)', 9); line(P, 3, 'rgba(110,100,125,.4)', 1.2);
+    line([[1024 + s * 34, 590], [1024 + s * 150, 470]], 12, 'rgba(120,110,135,.2)', 9); line([[1024 + s * 258, 420], [1024 + s * 250, 860]], 20, 'rgba(120,110,135,.25)', 12); }
+  line([[1024, 592], [1024, 884]], 26, 'rgba(120,110,135,.16)', 8);
+  // the button band + buttons, the V's edge (a narrow fold), the collar's seam
+  line([[1008, 600], [1008, 884]], 2.4, SHD); line([[1040, 600], [1040, 884]], 2.4, SHD);
+  for (const y of [640, 716, 792, 862]) { g.fillStyle = '#d9d5d8'; g.beginPath(); g.arc(1024, y, 8.5, 0, 7); g.fill(); g.strokeStyle = 'rgba(90,84,100,.75)'; g.lineWidth = 2; g.stroke(); g.fillStyle = 'rgba(90,84,100,.75)'; g.fillRect(1020, y - 2, 3, 3); g.fillRect(1026, y - 2, 3, 3); }
+  line([[918, 240], [1024, 586], [1130, 240]], 5, 'rgba(110,118,150,.8)');
+  for (const sgn of [-1, 1]) { const X = (x) => 1024 + sgn * (x - 1024), leaf = [[X(1170), 96], [X(1130), 240], [X(1212), 330], [X(1262), 150]]; poly(leaf, '#fbfcff'); line([...leaf, leaf[0]], 4.5, 'rgba(96,104,140,.85)'); }   // the collar's two leaves
+  // the skirt: black from the waist down (front + back), a waistband
+  poly([[500, 884], [1548, 884], [1548, 1128], [500, 1128]], BK); line([[500, 890], [1548, 890]], 5, '#3a3442'); line([[500, 912], [1548, 912]], 2.5, '#2c2733');
+  // sleeves rolled to the elbow: both arm columns, a cuff band
+  for (const [x0, x1] of [[0, 484], [1566, 2048]]) { poly([[x0, 0], [x1, 0], [x1, 470], [x0, 470]], WH); g.strokeStyle = 'rgba(110,134,200,.42)'; g.lineWidth = 2.2; for (let x = x0 + 8; x < x1; x += 21) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 436); g.stroke(); } poly([[x0, 436], [x1, 436], [x1, 474], [x0, 474]], '#e6e2e2'); line([[x0, 436], [x1, 436]], 3, SHD); line([[x0, 474], [x1, 474]], 4, 'rgba(110,100,125,.6)'); line([[x0, 150], [x1, 150]], 2.5, 'rgba(120,110,135,.35)'); }
+  // by skin weights (in UV space): the HANDS get their skin back (their island sits inside the torso strip's bounding box, so the
+  // blouse's rectangle painted the backs of her hands white), and the top of each thigh joins the skirt
+  let mesh = null; VEX.model.traverse((o) => { if (o.isSkinnedMesh && /Body_00_SKIN/.test(o.material.name || '')) mesh = o; });
+  const geo = mesh.geometry, uv = geo.attributes.uv, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, pos = geo.attributes.position, ix = geo.index;
+  const kind = mesh.skeleton.bones.map((bn) => (/Hand|Thumb|Index|Middle|Ring|Little/.test(bn.name) ? 1 : /UpperLeg/.test(bn.name) ? 2 : 0));
+  const dom = (v) => { let best = -1, bi = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(v, k); if (w > best) { best = w; bi = si.getComponent(v, k); } } return kind[bi]; };
+  let yTop = -1e9; for (let i = 0; i < pos.count; i++) if (dom(i) === 2) yTop = Math.max(yTop, pos.getY(i));
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const hands = new Path2D(), skirt = new Path2D(), H2 = img.height, n = ix ? ix.count : pos.count, at = (i) => (ix ? ix.getX(i) : i);
+  for (let i = 0; i < n; i += 3) { const a = at(i), b = at(i + 1), d = at(i + 2), ka = dom(a), kb = dom(b), kd = dom(d);
+    const P = ka === 1 && kb === 1 && kd === 1 ? hands : (ka === 2 || kb === 2 || kd === 2) && Math.min(pos.getY(a), pos.getY(b), pos.getY(d)) > yTop - 0.23 ? skirt : null; if (!P) continue;
+    P.moveTo(uv.getX(a) * W, uv.getY(a) * H2); P.lineTo(uv.getX(b) * W, uv.getY(b) * H2); P.lineTo(uv.getX(d) * W, uv.getY(d) * H2); P.closePath(); }
+  g.fillStyle = BK; g.strokeStyle = BK; g.lineWidth = 2 * S; g.fill(skirt); g.stroke(skirt);
+  g.save(); g.clip(hands); g.drawImage(img, 0, 0); g.restore();
+  const tx = mesh.material.map; tx.image = c; tx.needsUpdate = true;
 }
 
 // ====================================================================================================================
@@ -183,16 +227,16 @@ export async function build(studio, story) {
   const END = story.duration;
   const T = {
     baby: W('hook', 'baby'), you: W('hook', 'you'), right: W('hook', 'right'),
-    playB: B.play.t0, title: W('play', 'title'), then: W('play', 'then'), pasted: W('play', 'pasted'), once: W('play', 'once'),
+    playB: B.play.t0, font: W('play', 'font'), every: W('play', 'every'), identical: W('play', 'identical'),
     certB: B.cert.t0, here: W('cert', 'here'), answers: W('cert', 'answers'),
     zeroB: B.zero.t0, zero: W('zero', 'zero'),
-    handB: B.hand.t0, yours: W('hand', 'yours'), handwritten: W('hand', 'handwritten'), nothing: W('hand', 'nothing'), replay2: W('hand', 'replay'),
+    handB: B.hand.t0, yours: W('hand', 'yours'), same: W('hand', 'same'), perfect: W('hand', 'perfect'), match: W('hand', 'match'),
     scribeB: B.scribe.t0, wrote: W('scribe', 'wrote'), hw: W('scribe', 'handwriting'),
     endB: B.end.t0, homework: W('end', 'homework'), cheater: W('end', 'cheater'), mommy: W('end', 'mommy'), tell: W('end', 'tell'),
   };
-  // the laptop's clock: click → replay (title typed → idle → paste → the first line selected + deleted) → the zero; then submission 2
-  const K = { click1: T.playB + 0.12, type0: T.playB + 0.3, type1: T.title + 0.55, paste: T.pasted + 0.04, sel0: T.here - 0.15, sel1: T.answers + 0.25, del: T.answers + 0.72, stamp: T.zeroB + 0.14,
-    grem: T.zero - 0.06, click2: T.yours + 0.5, panel: T.handwritten - 0.12, stamp2: T.nothing + 0.35 };
+  // the laptop's clock: click → the handwriting check (her in-class quiz vs this page) → "a font" → the three identical e's → the first line → the zero; then submission 2
+  const K = { click1: T.playB + 0.1, card1: T.playB + 0.3, verdict1: T.font - 0.05, es: T.every - 0.1, merge: T.identical - 0.05, sel0: T.here - 0.15, sel1: T.answers + 0.3, stamp: T.zeroB + 0.14,
+    grem: T.zero - 0.06, click2: T.yours + 0.42, card2: T.same - 0.2, verdict2: T.perfect - 0.05, stamp2: T.match + 0.35 };
   const A = { replay: T.scribeB + 0.3, w0: T.scribeB + 0.5, w1: T.endB - 0.1, exportTap: T.homework + 0.15 };
   const CUT = { lap1: T.playB - 0.08, grem: K.grem, lap2: T.handB - 0.08, app: T.scribeB - 0.06, face2: T.mommy - 0.12 };
 
@@ -235,9 +279,24 @@ export async function build(studio, story) {
   scan.draw(scan.total + 1, true);
 
   // ---------------------------------------------------------------- Vex (087's look + perk) at her tall desk
-  const body = await shadeBody('/videos/054-goth-tutor/vex-body2.png');
+  const uvGrid = () => { const c = document.createElement('canvas'); c.width = c.height = 2048; const g = c.getContext('2d'); for (let r = 0; r < 16; r++) for (let q = 0; q < 16; q++) { g.fillStyle = `hsl(${(q * 53 + r * 97) % 360},70%,${55 + ((q + r) % 2) * 20}%)`; g.fillRect(q * 128, r * 128, 128, 128); g.fillStyle = '#000'; g.font = '700 44px Arial'; g.fillText(`${q},${r}`, q * 128 + 14, r * 128 + 80); } return c.toDataURL('image/png'); };
+  const body = DBG === 'uv' ? uvGrid() : await shadeBody('/videos/054-goth-tutor/vex-body2.png');
   const VEX = await makeVroid('/videos/054-goth-tutor/vex.vrm', { textures: { Body_00_SKIN: body }, bust: 1.22, thigh: 1.4, calf: 1.15, head: 1.08, eyes: 1.24 });
   const GOTH = dressGoth(VEX); scene.add(VEX.root);
+  if (DBG !== 'uv') await dressTeacher(VEX, body);
+  // the teacher look: no hair shades, no bikini ties / chain belt / bandeau charm; round glasses + a collar
+  if (GOTH.shades) GOTH.shades.visible = false;
+  for (const o of VEX.H.hips.children) if (!o.isBone && !o.isMesh) o.visible = false;
+  { const extra = VEX.H.upperChest.children.filter((o) => !o.isBone && !o.isMesh); if (extra[1]) extra[1].visible = false; }
+  // the glasses sit on her nose, BEHIND her fringe (user: "shouldn't the hair be on top of the glasses?"): 0.086 m in front of the eye bones; at 0.10+ they floated in front of the hair
+  { VEX.update(0, {}); VEX.root.updateMatrixWorld(true);
+    const le = VEX.bpos('leftEye'), re = VEX.bpos('rightEye'), mid = le.clone().add(re).multiplyScalar(0.5), sep = le.x - re.x, GX2 = sep / 2 + 0.016, R = sep * 0.56;
+    const gl = VEX.attach('head', [mid.x, mid.y - 0.014, mid.z + 0.086]); gl.rotation.x = 0.1; const fr = new THREE.MeshBasicMaterial({ color: 0x17131c }), lens = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, depthWrite: false }), glint = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false });
+    for (const sgn of [-1, 1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0023, 8, 40), fr); rim.position.x = sgn * GX2; rim.scale.set(1.08, 1, 1); gl.add(rim);
+      const ln = new THREE.Mesh(new THREE.CircleGeometry(R * 0.98, 28), lens); ln.position.set(sgn * GX2, 0, -0.0006); ln.scale.set(1.08, 1, 1); gl.add(ln);
+      const st = new THREE.Mesh(new THREE.PlaneGeometry(R * 0.5, R * 0.1), glint); st.position.set(sgn * GX2 - R * 0.3, R * 0.45, 0.0006); st.rotation.z = 0.6; gl.add(st);
+      const tp = new THREE.Mesh(new THREE.CylinderGeometry(0.0014, 0.0014, 0.1, 6), fr); tp.rotation.x = PI / 2; tp.rotation.z = sgn * -0.1; tp.position.set(sgn * (GX2 + R * 1.08 + 0.003), 0.004, -0.05); gl.add(tp); }
+    const br = new THREE.Mesh(new THREE.TorusGeometry(Math.max(0.006, GX2 - R * 1.08), 0.0022, 6, 12, PI), fr); br.position.y = 0.006; gl.add(br); }
   const CUFF_R = VEX.H.rightLowerArm.children.filter((o) => !o.isBone && !o.isMesh);   // her spiked wrist cuff: hidden while that wrist is at her brow (it read as a black patch over her eye) VEX.root.rotation.order = 'YXZ';
   const BUST = VEX.springs.filter((sp) => sp.name === 'Bust').map((sp) => ({ n: sp.js[0].n, p0: sp.js[0].n.position.clone() }));
   const PERK = { lift: 0.26, up: 0.014, scale: [1.2, 1.13, 1.18] }, qPerk = new THREE.Quaternion().setFromEuler(new THREE.Euler(-PERK.lift, 0, 0));
@@ -312,77 +371,80 @@ export async function build(studio, story) {
   const INKT = '#1d1d1d', CREAM = '#f3f1eb';
   const rr = (g, x, y, w, h, r, fillS, strokeS, lw = 2) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fillS) { g.fillStyle = fillS; g.fill(); } if (strokeS) { g.strokeStyle = strokeS; g.lineWidth = lw; g.stroke(); } };
   const txt = (g, s, x, y, font, color = INKT, align = 'left') => { g.font = font; g.fillStyle = color; g.textAlign = align; g.fillText(s, x, y); g.textAlign = 'left'; };
-  const PGX = 70, PGW2 = 1080, LH = 54, BF = '500 36px Georgia, serif';
-  const CERT = 'Certainly! Here are your answers to Problem Set 5:';
-  const BODY = [CERT, '',
-    '1. To determine the acceleration of the block, we must',
-    'first identify all of the forces acting upon it. Gravity',
-    'acts downward (mg = 49 N), the normal force acts',
-    'perpendicular to the incline (N = 42.4 N), and kinetic',
-    'friction opposes the motion (f = 8.5 N). Applying',
-    "Newton's second law along the incline, we find",
-    'a = g(sin θ − μ cos θ) = 3.2 m/s².', '',
-    '2. In conclusion, because the plane travels at a',
-    'constant velocity, the net force acting upon it is zero.',
-    'Therefore lift equals weight and thrust equals drag.', '',
-    '3. F = ma = (1200)(2.5) = 3.0 × 10³ N. I hope this helps!'];
-  const TITLE = 'Problem Set 5';
+  const PGX = 70, PGW2 = 1080, LH = 56;
+  const FONT = "40px 'Bradley Hand', 'Noteworthy', 'Comic Sans MS', cursive", FINK = '#26346b';   // a "handwriting" font: every letter the same, every line dead level
+  const PARAS = ['Certainly! Here are your answers to Problem Set 5:',
+    '1. To determine the acceleration of the block, we must first identify all of the forces acting upon it: gravity (mg = 49 N), the normal force (N = 42.4 N) and kinetic friction (f = 8.5 N). Therefore a = g(sin θ − μ cos θ) = 3.2 m/s².',
+    '#[ free-body diagram: unable to draw ]',
+    '2. In conclusion, lift equals weight and thrust equals drag.',
+    '3. F = ma = 3.0 × 10³ N. I hope this helps!'];
+  // the font page, laid out once (a scan of a printed sheet): returns the first line's box for the marker
+  const fontPage = document.createElement('canvas'); fontPage.width = PGW2; fontPage.height = CH; let LINE1 = null;
+  { const g = fontPage.getContext('2d'); g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, PGW2, CH); g.textBaseline = 'alphabetic';
+    g.fillStyle = '#1d1d1d'; g.font = '700 34px Inter, Arial'; g.fillText('PHYS 1 · PROBLEM SET 5', 60, 70); g.fillStyle = '#b3261e'; g.font = '500 22px Inter, Arial'; g.fillText(NOTE, 60, 104);
+    g.fillStyle = '#333'; g.font = '500 26px Inter, Arial'; g.fillText('Name:', 60, 156); g.fillRect(140, 162, 300, 2); g.font = FONT; g.fillStyle = FINK; g.fillText('G. Remlin', 156, 154);
+    let y = 240; const x0 = 60, wmax = PGW2 - 130;
+    for (const para of PARAS) { g.font = FONT; g.fillStyle = FINK;
+      if (para[0] === '#') { const t2 = para.slice(1), w = g.measureText(t2).width; g.strokeStyle = 'rgba(38,52,107,.55)'; g.setLineDash([12, 10]); g.lineWidth = 3; g.strokeRect(x0 + 40, y - 40, wmax - 80, 150); g.setLineDash([]); g.fillText(t2, x0 + wmax / 2 - w / 2, y + 48); y += 150 + LH * 0.6; continue; }
+      let ln = ''; const out = []; for (const wd of para.split(' ')) { const tr = ln ? ln + ' ' + wd : wd; if (g.measureText(tr).width > wmax && ln) { out.push(ln); ln = wd; } else ln = tr; } out.push(ln);
+      out.forEach((l, i) => { g.fillText(l, x0, y + i * LH); if (!LINE1) LINE1 = { x: x0, y, w: g.measureText(l).width }; }); y += out.length * LH + LH * 0.5; } }
+  // samples for the handwriting check: her in-class quiz (a scrawl) vs this page (the font); Sam's quiz vs Sam's page (the same hand, written twice)
+  const drawItems = (g, items) => { for (const it of items) { if (it.kind === 'g') g.drawImage(it.c, it.x, it.y, it.w, it.h); else { g.strokeStyle = FINK; g.lineWidth = it.line ?? 3.4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); it.pts.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); } } };
+  const SBW = 372, SBH = 124;
+  const sample = (draw) => { const c = document.createElement('canvas'); c.width = SBW; c.height = SBH; const g = c.getContext('2d'); g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, SBW, SBH); draw(g); return c; };
+  const sScrawl = sample((g) => { g.strokeStyle = '#3d3d42'; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; for (let r = 0; r < 2; r++) { let x = 16 + r * 8; const y = 44 + r * 48; while (x < SBW - 50) { const ww = 26 + hash(x, r + 5) * 60; g.beginPath(); g.moveTo(x, y); for (let k = 1; k <= 9; k++) g.lineTo(x + ww * k / 9, y + (hash(x + k, r + 9) - 0.5) * 30); g.stroke(); x += ww + 14; } } });
+  const sSam = [7, 23].map((seed) => sample((g) => drawItems(g, writeHand(G, 'a = 3.2 m/s^2', { x: 22, y: 84, u: 42, seed }))));
   const cursor = (g, x, y) => { g.save(); g.translate(x, y); g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 46); g.lineTo(12, 36); g.lineTo(21, 56); g.lineTo(30, 52); g.lineTo(21, 33); g.lineTo(36, 33); g.closePath(); g.stroke(); g.fill(); g.restore(); };
-  const stamp = (g, x, y, s, k, col) => { if (k <= 0) return; const z = lerp(2.6, 1, Math.min(1, k)); g.save(); g.translate(x, y); g.rotate(-0.2); g.scale(z, z); g.globalAlpha = Math.min(1, k * 1.5); g.fillStyle = 'rgba(255,255,255,.88)'; g.beginPath(); g.arc(0, 0, 210, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 210, 0, 7); g.stroke(); g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 178, 0, 7); g.stroke(); txt(g, s, 0, s.length > 1 ? 66 : 92, `900 ${s.length > 1 ? 190 : 270}px Inter, Arial`, col, 'center'); g.restore(); };
-  const BTN = [900, 136];   // the Writing replay button
-  function chrome(g, n, who, kind, replaying) {
+  const stamp = (g, x, y, s, k, col, sc = 1) => { if (k <= 0) return; const z = lerp(2.6, 1, Math.min(1, k)) * sc; g.save(); g.translate(x, y); g.rotate(-0.2); g.scale(z, z); g.globalAlpha = Math.min(1, k * 1.5); g.fillStyle = 'rgba(255,255,255,.88)'; g.beginPath(); g.arc(0, 0, 210, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.arc(0, 0, 210, 0, 7); g.stroke(); g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 178, 0, 7); g.stroke(); txt(g, s, 0, s.length > 1 ? 66 : 92, `900 ${s.length > 1 ? 190 : 270}px Inter, Arial`, col, 'center'); g.restore(); };
+  const BTN = [900, 136];   // the Handwriting check button
+  function chrome(g, n, who, kind, on) {
     g.fillStyle = '#eef0f4'; g.fillRect(0, 0, CW, CH);
     g.fillStyle = '#1f2937'; g.fillRect(0, 0, CW, 84); txt(g, 'CourseHub', 40, 56, '800 38px Inter, Arial', '#fff'); txt(g, `PHYS 1  ·  Problem Set 5  ·  Submission ${n} of 2`, 290, 55, '500 30px Inter, Arial', '#cbd5e1');
     g.fillStyle = '#8a4fe0'; g.beginPath(); g.arc(CW - 70, 42, 28, 0, 7); g.fill(); txt(g, 'V', CW - 70, 54, '700 30px Inter, Arial', '#fff', 'center'); txt(g, 'Vex (TA)', CW - 120, 53, '500 28px Inter, Arial', '#cbd5e1', 'right');
     g.fillStyle = '#fff'; g.fillRect(0, 84, CW, 104); g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(0, 186, CW, 3);
     g.fillStyle = n === 1 ? '#d97aa0' : '#5a8fd8'; g.beginPath(); g.arc(104, 136, 34, 0, 7); g.fill(); txt(g, who[0], 104, 150, '700 36px Inter, Arial', '#fff', 'center');
     txt(g, who, 156, 128, '700 34px Inter, Arial'); txt(g, kind, 156, 166, '500 26px Inter, Arial', '#6b7280');
-    rr(g, BTN[0] - 210, BTN[1] - 38, 420, 76, 38, replaying ? '#5a0e14' : RED); txt(g, replaying ? '▶  Replaying · 60×' : '▶  Writing replay', BTN[0], BTN[1] + 13, '700 34px Inter, Arial', '#fff', 'center');
-    // the right-hand column (mostly off camera): the two submissions + the grade box
-    rr(g, 1220, 220, 720, 150, 18, n === 1 ? '#fff' : '#f6f7f9', n === 1 ? RED : 'rgba(0,0,0,.12)', n === 1 ? 4 : 2); txt(g, 'G. Remlin', 1250, 282, '700 34px Inter, Arial'); txt(g, 'typed in the editor · 11:58 PM', 1250, 330, '500 28px Inter, Arial', '#6b7280');
+    rr(g, BTN[0] - 210, BTN[1] - 38, 420, 76, 38, on ? '#5a0e14' : RED); txt(g, 'Handwriting check', BTN[0], BTN[1] + 13, '700 34px Inter, Arial', '#fff', 'center');
+    rr(g, 1220, 220, 720, 150, 18, n === 1 ? '#fff' : '#f6f7f9', n === 1 ? RED : 'rgba(0,0,0,.12)', n === 1 ? 4 : 2); txt(g, 'G. Remlin', 1250, 282, '700 34px Inter, Arial'); txt(g, 'scanned PDF · 11:58 PM', 1250, 330, '500 28px Inter, Arial', '#6b7280');
     rr(g, 1220, 390, 720, 150, 18, n === 2 ? '#fff' : '#f6f7f9', n === 2 ? RED : 'rgba(0,0,0,.12)', n === 2 ? 4 : 2); txt(g, 'Sam', 1250, 452, '700 34px Inter, Arial'); txt(g, 'scanned PDF · 9:14 PM', 1250, 500, '500 28px Inter, Arial', '#6b7280');
-    rr(g, PGX, 216, PGW2, CH, 8, '#fff', 'rgba(0,0,0,.14)', 2);
+    g.fillStyle = '#e5e7eb'; g.fillRect(PGX, 216, PGW2, CH);
   }
-  /** the typed page at replay progress: nt title characters, body 0|1, sel = how much of the first line is selected, gone = that line deleted (0..1) */
-  function typed(g, nt, body, hi, sel, gone, caret) {
-    const x0 = PGX + 70; let y = 330;
-    txt(g, TITLE.slice(0, nt), x0, y, '700 52px Georgia, serif'); g.font = '700 52px Georgia, serif'; const tw = g.measureText(TITLE.slice(0, nt)).width;
-    if (!body && caret) { g.fillStyle = INKT; g.fillRect(x0 + tw + 4, y - 46, 4, 56); }
-    if (!body) return;
-    y += 92; g.font = BF;
-    if (hi > 0) { g.fillStyle = `rgba(255,214,64,${0.55 * hi})`; g.fillRect(PGX + 40, y - 48, PGW2 - 80, BODY.length * LH + 24); }
-    BODY.forEach((ln, i) => { const yy = y + (i - (i > 0 ? 2 * gone : 0)) * LH; if (i === 0) { if (gone >= 1) return; g.font = BF; const w = g.measureText(ln).width; if (sel > 0) { g.fillStyle = 'rgba(64,132,255,.38)'; g.fillRect(x0 - 4, yy - 40, (w + 8) * sel, 52); } g.globalAlpha = 1 - gone; txt(g, ln, x0, yy, BF, '#111'); g.globalAlpha = 1; return; } if (ln) txt(g, ln, x0, yy, BF, '#222'); });
-  }
-  function timeline(g, k, pasteK) {   // the replay's scrubber: a flat line of idle minutes, then one spike
-    const x0 = PGX + 60, x1 = PGX + PGW2 - 60, y = 1178; g.fillStyle = 'rgba(255,255,255,.96)'; g.fillRect(PGX + 2, 1090, PGW2 - 4, 160); g.fillStyle = 'rgba(0,0,0,.1)'; g.fillRect(PGX, 1088, PGW2, 3);
-    g.strokeStyle = '#c7ccd6'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
-    const xs = lerp(x0, x1, 0.78); g.strokeStyle = '#2563eb'; g.lineWidth = 6; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 30, y - 16); g.lineTo(x0 + 60, y); g.lineTo(Math.min(lerp(x0, x1, k), xs), y); g.stroke();
-    if (pasteK > 0) { g.strokeStyle = RED; g.lineWidth = 9; g.beginPath(); g.moveTo(xs, y); g.lineTo(xs, y - 64 * Math.min(1, pasteK * 3)); g.stroke(); txt(g, 'PASTE', xs, y - 76, '800 28px Inter, Arial', RED, 'center'); g.strokeStyle = '#2563eb'; g.lineWidth = 6; g.beginPath(); g.moveTo(xs, y); g.lineTo(lerp(x0, x1, Math.max(0.78, k)), y); g.stroke(); }
-    g.fillStyle = '#2563eb'; g.beginPath(); g.arc(lerp(x0, x1, k), y, 16, 0, 7); g.fill();
-    txt(g, 'typed the title', x0, y + 52, '500 26px Inter, Arial', '#6b7280'); txt(g, 'idle · 43 min', lerp(x0, xs, 0.5), y + 52, '500 26px Inter, Arial', '#6b7280', 'center');
+  /** the handwriting check's card: the in-class quiz vs this page, then a verdict. right(g, x, y) draws the right-hand sample */
+  const CARD = { x: 300, y: 650, w: 840, h: 410 };
+  function card(g, k, quiz, right, verdict, col, vk) {
+    if (k <= 0) return; const { x, y, w, h } = CARD;
+    g.save(); g.translate(x + w / 2, y + h / 2); g.scale(k, k); g.translate(-(x + w / 2), -(y + h / 2));
+    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; rr(g, x, y, w, h, 24, '#fff'); g.shadowBlur = 0; rr(g, x, y, w, h, 24, null, 'rgba(0,0,0,.18)', 3);
+    txt(g, 'Handwriting check', x + 34, y + 62, '800 42px Inter, Arial');
+    txt(g, 'In-class quiz', x + 34, y + 118, '600 28px Inter, Arial', '#6b7280'); txt(g, 'This page', x + 434, y + 118, '600 28px Inter, Arial', '#6b7280');
+    g.drawImage(quiz, x + 34, y + 134); rr(g, x + 34, y + 134, SBW, SBH, 10, null, 'rgba(0,0,0,.2)', 2);
+    g.fillStyle = '#fbfaf6'; g.fillRect(x + 434, y + 134, SBW, SBH); right(g, x + 434, y + 134); rr(g, x + 434, y + 134, SBW, SBH, 10, null, 'rgba(0,0,0,.2)', 2);
+    if (vk > 0) { g.globalAlpha = Math.min(1, vk); rr(g, x + 34, y + 290, w - 68, 88, 16, col === RED ? '#fdecec' : '#e9f8ee', col, 3); txt(g, verdict, x + w / 2, y + 348, '800 40px Inter, Arial', col, 'center'); g.globalAlpha = 1; }
+    g.restore();
   }
   function drawLaptop(t) {
     const g = lg2; g.setTransform(1, 0, 0, 1, 0, 0); g.textBaseline = 'alphabetic'; lapT.needsUpdate = true;
-    if (t < CUT.lap2) {   // submission 1: the gremlin's typed page → the replay → the zero
-      const rp = t >= K.click1 + 0.1; chrome(g, 1, 'G. Remlin', 'typed in the editor · 11:58 PM', rp);
-      if (!rp) { typed(g, TITLE.length, 1, 0, 0, 1, false); cursor(g, lerp(640, BTN[0] + 40, ease(u01(t, T.playB - 0.5, K.click1 - 0.05))), lerp(620, BTN[1] + 6, ease(u01(t, T.playB - 0.5, K.click1 - 0.05)))); return; }
-      const nt = Math.round(TITLE.length * u01(t, K.type0, K.type1)), body = t >= K.paste ? 1 : 0, hi = body ? 1 - u01(t, K.paste + 0.5, K.paste + 1.5) : 0;
-      const sel = u01(t, K.sel0, K.sel1), gone = ease(u01(t, K.del, K.del + 0.22));
-      typed(g, nt, body, hi, sel, gone, Math.floor(t * 2.2) % 2 === 0);
-      if (!body && t > K.type1 + 0.15) { const m = Math.round(lerp(14, 57, u01(t, K.type1 + 0.15, K.paste - 0.1))); txt(g, `11:${m} PM`, PGX + PGW2 / 2, 700, '700 120px Inter, Arial', '#d5d9e0', 'center'); txt(g, `nothing typed for ${m - 14} min`, PGX + PGW2 / 2, 780, '500 40px Inter, Arial', '#b6bcc8', 'center'); }
-      if (body && t < K.paste + 2.2) { const k = boing(u01(t, K.paste, K.paste + 0.22)); g.save(); g.translate(PGX + PGW2 / 2, 262); g.scale(k, k); rr(g, -290, -34, 580, 68, 34, RED); txt(g, 'pasted 631 characters · 0.0 s', 0, 12, '700 32px Inter, Arial', '#fff', 'center'); g.restore(); }
-      const k = t < K.paste ? lerp(0.05, 0.76, u01(t, K.type1, K.paste)) * (t > K.type1 ? 1 : u01(t, K.type0, K.type1) * 0.07 / 0.05 * 0.7) : lerp(0.78, 0.97, u01(t, K.paste, K.del + 0.4));
-      timeline(g, clamp(k, 0.01, 0.97), body ? (t - K.paste) : 0);
-      stamp(g, PGX + PGW2 / 2 + 110, 700, '0', u01(t, K.stamp, K.stamp + 0.14), '#c81e1e');
+    if (t < CUT.lap2) {   // submission 1: the gremlin's "handwritten" page is a font
+      chrome(g, 1, 'G. Remlin', 'scanned PDF · 11:58 PM', t >= K.click1);
+      g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(PGX + 8, 236, PGW2, CH); g.drawImage(fontPage, PGX, 228);
+      const sel = u01(t, K.sel0, K.sel1); if (sel > 0) { g.fillStyle = 'rgba(255,214,64,.5)'; g.fillRect(PGX + LINE1.x - 6, 228 + LINE1.y - 42, (LINE1.w + 12) * sel, 56); }
+      stamp(g, PGX + PGW2 / 2 + 130, 470, '0', u01(t, K.stamp, K.stamp + 0.14), '#c81e1e', 0.95);
+      const mk2 = ease(u01(t, K.merge, K.merge + 0.45));
+      card(g, boing(u01(t, K.card1, K.card1 + 0.25)), sScrawl, (g2, x, y) => {   // three e's cut from the page: slide them together and they are one letter
+        const ek = u01(t, K.es, K.es + 0.2); if (ek <= 0) { g2.font = FONT; g2.fillStyle = FINK; g2.fillText('the forces', x + 22, y + 78); return; }
+        g2.font = "92px 'Bradley Hand', 'Noteworthy', 'Comic Sans MS', cursive"; g2.textAlign = 'center';
+        [-1, 0, 1].forEach((i) => { g2.fillStyle = ['rgba(200,30,30,.75)', 'rgba(38,52,107,.9)', 'rgba(21,128,61,.75)'][i + 1]; g2.fillText('e', x + SBW / 2 + i * 104 * (1 - mk2), y + 92); }); g2.textAlign = 'left';
+        if (mk2 > 0.9) txt(g2, '× 3  identical', x + SBW - 14, y + 112, '700 24px Inter, Arial', '#c81e1e', 'right'); },
+        'No match · this is a font', RED, u01(t, K.verdict1, K.verdict1 + 0.15));
+      if (t < K.card1 + 0.3) cursor(g, lerp(640, BTN[0] + 40, ease(u01(t, T.playB - 0.5, K.click1 - 0.03))), lerp(620, BTN[1] + 6, ease(u01(t, T.playB - 0.5, K.click1 - 0.03))));
       return;
     }
-    // submission 2: a scan of a handwritten page → no typing history → 100
-    chrome(g, 2, 'Sam', 'scanned PDF · 9:14 PM', false);
-    const pw = PGW2 - 90, ph = pw * scan.h / scan.w; g.fillStyle = '#e5e7eb'; g.fillRect(PGX + 2, 218, PGW2 - 4, CH); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(PGX + (PGW2 - pw) / 2 + 8, 240, pw, ph); g.drawImage(scan.canvas, PGX + (PGW2 - pw) / 2, 232, pw, ph);
-    const pk = boing(u01(t, K.panel, K.panel + 0.25));
-    if (pk > 0) { g.save(); g.translate(BTN[0] - 60, 205); g.scale(pk, pk); g.shadowColor = 'rgba(0,0,0,.3)'; g.shadowBlur = 30; rr(g, -330, 0, 640, 250, 22, '#fff'); g.shadowBlur = 0; rr(g, -330, 0, 640, 250, 22, null, RED, 4); txt(g, 'No typing history', -290, 82, '800 46px Inter, Arial'); txt(g, 'This is a scan of handwriting.', -290, 142, '500 34px Inter, Arial', '#4b5563'); txt(g, 'Nothing to replay.', -290, 196, '700 36px Inter, Arial', RED); g.restore(); }
-    stamp(g, PGX + PGW2 / 2 + 250, 690, '100', u01(t, K.stamp2, K.stamp2 + 0.14), '#15803d');
-    if (t < K.panel + 0.4) cursor(g, lerp(560, BTN[0] + 40, ease(u01(t, T.handB + 0.1, K.click2))), lerp(700, BTN[1] + 6, ease(u01(t, T.handB + 0.1, K.click2))));
+    // submission 2: a scan of a handwritten page (Scribe's) → it matches the student's quiz → 100
+    chrome(g, 2, 'Sam', 'scanned PDF · 9:14 PM', t >= K.click2);
+    const pw = PGW2 - 90, ph = pw * scan.h / scan.w; g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(PGX + (PGW2 - pw) / 2 + 8, 240, pw, ph); g.drawImage(scan.canvas, PGX + (PGW2 - pw) / 2, 232, pw, ph);
+    card(g, boing(u01(t, K.card2, K.card2 + 0.25)), sSam[0], (g2, x, y) => g2.drawImage(sSam[1], x, y), 'Match · same handwriting', '#15803d', u01(t, K.verdict2, K.verdict2 + 0.15));
+    stamp(g, PGX + PGW2 - 190, 400, '100', u01(t, K.stamp2, K.stamp2 + 0.14), '#15803d', 0.72);
+    if (t < K.card2 + 0.3) cursor(g, lerp(560, BTN[0] + 40, ease(u01(t, T.handB + 0.1, K.click2))), lerp(700, BTN[1] + 6, ease(u01(t, T.handB + 0.1, K.click2))));
   }
 
   // ---------------------------------------------------------------- the Scribe app (a full-frame "screen recording"): Replay writes the page again → Export PDF
@@ -422,13 +484,13 @@ export async function build(studio, story) {
   document.head.appendChild(stl);
   const mkEl = (cls, html) => { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; el.style.display = 'none'; ui.appendChild(el); return el; };
   const cap = mkEl('cap', ''), labG = mkEl('lab', 'no Scribe');
-  const pov1 = mkEl('pov', "pov: when students don't realize<br>you can watch a playback<br>of their typing"), pov2 = mkEl('pov', 'pov: yours is handwritten');
+  const pov1 = mkEl('pov', "pov: when students don't realize<br>you can tell it's not<br>their handwriting"), pov2 = mkEl('pov', 'pov: yours matches');
   const stk = mkEl('stk', 'written with Scribe ✓');
   const ban = mkEl('ban', '<small>COURSEHUB · now</small><b>PHYS 1 · Problem Set 5 graded: 0 / 100</b><br>“See me.” — Vex (TA)');
-  const CH_ = { hook: [['Baby.', 1], ['You know mommy can', 4], ['replay your typing,', 3], ['right?', 1]],
-    play: [['A title.', 2], ['Then the whole thing,', 4], ['pasted at once.', 3]],
+  const CH_ = { hook: [['Baby.', 1], ['You know mommy can tell', 5], ["it's not your handwriting,", 4], ['right?', 1]],
+    play: [['This is a font.', 4], ['Every E is identical.', 4]],
     cert: [['“Certainly!', 1], ['Here are your answers.”', 4]], zero: [["That's a zero.", 3]],
-    hand: [['But yours?', 2], ['Handwritten.', 1], ['Nothing to replay.', 3]],
+    hand: [['But yours?', 2], ['Same as your quiz.', 4], ['A perfect match.', 3]],
     scribe: [['Because Scribe wrote it,', 4], ['in your handwriting.', 3]],
     end: [["It's a homework cheater.", 4], ["Mommy won't tell.", 3]] };
   const CAPS = [];
@@ -439,7 +501,7 @@ export async function build(studio, story) {
   function text(t, sh) {
     const c = CAPS.find((q) => t >= q.t0 && t < q.t1), y = sh.capY ?? 0.87, key = c ? c.text + y : '';
     if (key !== capKey) { capKey = key; cap.style.display = c ? 'block' : 'none'; if (c) { cap.textContent = c.text; cap.style.top = `${y * 1920}px`; } }
-    const p1 = t < CUT.lap2 && sh.id !== 'grem' && !(t > T.here - 0.4 && t < K.stamp - 0.1), p2 = t >= CUT.lap2 && t < CUT.app;
+    const p1 = t < CUT.lap2 && sh.id !== 'grem' && !(t > K.es - 0.3 && t < K.stamp - 0.1), p2 = t >= CUT.lap2 && t < CUT.app;
     pov1.style.display = p1 ? 'block' : 'none'; pov2.style.display = p2 ? 'block' : 'none'; const py = `${(sh.povY ?? 0.72) * 1920}px`; pov1.style.top = py; pov2.style.top = py;
     { const t0 = T.tell + 0.75, on = t >= t0; stk.style.display = on ? 'block' : 'none'; if (on) stk.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${boing(u01(t, t0, t0 + 0.22)).toFixed(3)})`; }
     const bk = sh.id === 'grem' ? u01(t, sh.t0 + 0.05, sh.t0 + 0.3) : 0; ban.style.display = bk > 0 ? 'block' : 'none'; if (bk > 0) ban.style.transform = `translateY(${(-260 * (1 - ease(bk))).toFixed(1)}px)`;
@@ -460,11 +522,11 @@ export async function build(studio, story) {
     { id: 'face1', t0: 0, povY: 0.775, capY: 0.895, vex: (t) => { const shut = 1 - ease(u01(t, T.baby + 0.55, T.you - 0.1)), up = ease(u01(t, T.you - 0.2, T.you + 0.25)), rt = ease(u01(t, T.right - 0.15, T.right + 0.15));
         return { pose: { lean: 0.07, tilt: lerp(-0.1, 0.07, up) + 0.06 * rt, nod: lerp(0.32, -0.16, up), turn: 0.05 * Math.sin(t * 2.2) * up, look: [0, 0.12], face: { relaxed: 0.1, angry: 0.26 - 0.1 * rt, surprised: 0.16 * rt, blink: Math.max(shut, lids(t)) } }, hand: 1 - ease(u01(t, T.right - 0.55, T.right - 0.05)) }; },
       cam: (t) => selfie(t, 0, T.playB) },
-    { id: 'lap1', t0: CUT.lap1, lap: true, povY: 0.77, capY: 0.89, cam: (t) => { const [cx, cy, d] = keyAt(t, [[CUT.lap1, 640, 960, 0.52], [K.click1 - 0.1, 660, 900, 0.5], [K.type0 + 0.2, 610, 930, 0.5], [T.certB - 0.35, 610, 930, 0.5], [T.here - 0.25, 540, 640, 0.41], [K.del + 0.3, 540, 650, 0.41], [K.stamp, 620, 900, 0.5], [K.grem, 620, 900, 0.48]]);
-        const a = t - K.paste, a2 = t - K.stamp - 0.12; return lapCam(t, cx, cy, d, (a > 0 ? 0.006 * Math.exp(-a * 9) * Math.sin(a * 60) : 0) + (a2 > 0 ? 0.008 * Math.exp(-a2 * 9) * Math.sin(a2 * 60) : 0)); } },
+    { id: 'lap1', t0: CUT.lap1, lap: true, povY: 0.77, capY: 0.89, cam: (t) => { const [cx, cy, d] = keyAt(t, [[CUT.lap1, 590, 960, 0.52], [K.card1 + 0.3, 630, 950, 0.5], [K.es - 0.25, 660, 930, 0.48], [K.es + 0.25, 720, 880, 0.41], [T.here - 0.55, 720, 880, 0.41], [T.here - 0.15, 560, 650, 0.41], [K.stamp - 0.05, 560, 660, 0.41], [K.stamp + 0.3, 640, 900, 0.5], [K.grem, 640, 900, 0.48]]);
+        const a2 = t - K.stamp - 0.12; return lapCam(t, cx, cy, d, a2 > 0 ? 0.008 * Math.exp(-a2 * 9) * Math.sin(a2 * 60) : 0); } },
     { id: 'grem', t0: CUT.grem, capY: 0.84, g: (t) => { const k = ease(u01(t, CUT.grem + 0.25, CUT.grem + 0.5)); return { scribble: 1 - k, look: [0.1, lerp(-0.7, 0.2, k)], headPitch: lerp(0.22, 0.0, k), jaw: lerp(0.5, 1, k), bulge: k, twitch: k, lidL: 0.42 * (1 - k), snap: t > CUT.grem + 0.55 ? t - CUT.grem - 0.55 : -1 }; },
       cam: (t) => { const h = gHead(), k = u01(t, CUT.grem, CUT.lap2); return { pos: [OX + GX + 0.3, 1.3, 1.22 - 0.12 * k], look: [h.x, h.y + 0.06, h.z], fov: 38 }; } },
-    { id: 'lap2', t0: CUT.lap2, lap: true, povY: 0.78, capY: 0.89, cam: (t) => { const [cx, cy, d] = keyAt(t, [[CUT.lap2, 610, 950, 0.52], [K.click2, 640, 900, 0.5], [K.panel + 0.5, 650, 860, 0.48], [T.nothing - 0.1, 600, 930, 0.44], [K.stamp2 + 0.2, 610, 930, 0.46], [CUT.app, 610, 930, 0.44]]);
+    { id: 'lap2', t0: CUT.lap2, lap: true, povY: 0.78, capY: 0.89, cam: (t) => { const [cx, cy, d] = keyAt(t, [[CUT.lap2, 610, 950, 0.52], [K.click2, 640, 930, 0.5], [K.card2 + 0.3, 700, 930, 0.48], [K.verdict2 + 0.1, 715, 890, 0.43], [K.stamp2 - 0.05, 715, 890, 0.43], [K.stamp2 + 0.3, 650, 930, 0.48], [CUT.app, 650, 930, 0.46]]);
         const a2 = t - K.stamp2 - 0.12; return lapCam(t, cx, cy, d, a2 > 0 ? 0.008 * Math.exp(-a2 * 9) * Math.sin(a2 * 60) : 0); } },
     { id: 'app', t0: CUT.app, app: true, capY: 0.9 },
     { id: 'face2', t0: CUT.face2, capY: 0.87, vex: (t) => ({ pose: { lean: 0.1, tilt: 0.1, nod: -0.14, turn: -0.04, look: [0, 0.12], face: CONF(t, { relaxed: 0.2, blinkLeft: t > T.tell - 0.02 && t < T.tell + 0.65 ? 1 : 0 }) }, hand: 0 }), cam: (t) => selfie(t, CUT.face2, END, -0.05, -0.12) },
@@ -497,9 +559,9 @@ export async function build(studio, story) {
       else { forehead(t, P); const A1 = P.armR, aim1 = { ...P.aim }, h1 = { ...P.hands };
         if (v.hand < 0.98) { rest(t, P, 'right'); { const sw = Math.sin(PI * v.hand); P.armR = P.armR.map((d, i) => d.map((x, j) => lerp(x, A1[i][j], v.hand) + (j === 0 ? -0.42 : j === 2 ? 0.3 : 0) * sw * (i ? 1 : 0.5))); } if (v.hand > 0.5) { P.aim = aim1; P.hands = h1; } VEX.update(t, P); VEX.root.updateMatrixWorld(true); } }
       for (const c of CUFF_R) c.visible = !(v.hand > 0.02);
-      if (GOTH.shades) GOTH.shades.visible = !(v.hand > 0.45);   // her palm covers the hair shades: they come back as the hand leaves
       perk(); }
     let cam = sh.cam(t); if (cam.frac) cam = faceFrame(cam);
+    if (DBG === 'uv' || DBG === 'fit') { VEX.root.visible = true; DM.root.visible = false; L.root.visible = false; qRoot.identity(); VEX.update(t, { x: 0, z: 0, y: 0, pose: 'rest', armL: [[1, -0.25, 0], [1, -0.25, 0.05]], armR: [[-1, -0.25, 0], [-1, -0.25, 0.05]] }); const a = [0, PI, 0.9, -0.9, 0, PI][Math.floor(t) % 6], full = Math.floor(t) % 6 >= 4, y = full ? 0.85 : 1.2, d = full ? 2.6 : 1.5; cam = { pos: [Math.sin(a) * d, y, Math.cos(a) * d], look: [0, y, 0], fov: 40 }; if (Math.floor(t) === 6) { const h = VEX.bpos('leftHand'); cam = { pos: [h.x, h.y + 0.45, h.z + 0.25], look: [h.x, h.y, h.z], fov: 40 }; } if (Math.floor(t) === 7) { const h = VEX.bpos('leftHand'); cam = { pos: [h.x, h.y - 0.45, h.z + 0.2], look: [h.x, h.y, h.z], fov: 40 }; } fill.intensity = 2; }
     if (DBG === 'side' && sh.vex) cam = { pos: [P0.x - 1.3, HEADY + 0.05, P0.z + 0.5], look: [P0.x, HEADY - 0.1, P0.z + 0.05], fov: 40 };
     studio.camera.up.copy(upY); studio.camera.near = 0.02; studio.camera.far = 80; studio.camera.updateProjectionMatrix();
     studio.setCamera(cam.pos, cam.look, cam.fov, t, sh.lap ? 0.0012 : 0.003);

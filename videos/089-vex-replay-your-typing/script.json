@@ -1,5 +1,5 @@
 {
- "title": "POV: your TA can replay your typing (Vex UGC dupe #3 of a teacher's writing-playback reaction ad: the gremlin's pasted answers get caught, the handwritten page has nothing to replay because Scribe wrote it; smooth render, no music, mommy persona; Scribe: Replay + Export PDF, physics)",
+ "title": "POV: your TA can tell it's not your handwriting (Vex UGC dupe #3 of a teacher's AI-checker reaction ad: the gremlin's 'handwritten' page is a font, yours matches your quiz because Scribe wrote it in your handwriting; teacher outfit + glasses; smooth render, no music; Scribe: Replay + Export PDF, physics)",
  "tone": "promo",
  "mode": "pov",
  "voice": {
@@ -30,12 +30,12 @@
  "beats": [
   {
    "id": "hook",
-   "say": "Baby. You know mommy can replay your typing, right?",
+   "say": "Baby. You know mommy can tell it's not your handwriting, right?",
    "callouts": []
   },
   {
    "id": "play",
-   "say": "A title. Then the whole thing, pasted at once.",
+   "say": "This is a font. Every E is identical.",
    "callouts": []
   },
   {
@@ -50,7 +50,7 @@
   },
   {
    "id": "hand",
-   "say": "But yours? Handwritten. Nothing to replay.",
+   "say": "But yours? Same as your quiz. A perfect match.",
    "callouts": []
   },
   {
@@ -70,11 +70,12 @@
   "model": "s2.1-pro",
   "speed": 1.0,
   "temperature": 0.7,
-  "tempo": 1.0,
+  "tempo": 1.06,
   "format": "wav"
  },
  "maxPause": 0.45,
  "pauseFloor": -42,
  "gap": 0.12,
- "endPad": 0.35
+ "endPad": 0.35,
+ "tempo": 1.06
 }

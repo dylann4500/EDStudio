@@ -951,6 +951,22 @@ videos/NNN-slug/
   2 s of nothing until a big grey clock ("11:41 PM · nothing typed for 27 min") rolled on it; hide a persistent pov text while the
   lens is in on a line you want read; and a scripted replace that added `// comment` after a comma swallowed the next declaration
   AGAIN (`const p1 = …, // note  p2 = …`): never put a comment inside a multi-declaration line.
+  **089 cut 2 (user, Nov 18): "the caught case… it's not related to Scribe… there's a more opposite case that's more relevant to the
+  product"** — in a Scribe dupe the foil must fail at what Scribe does. The typing replay became a made-up "Handwriting check": the
+  gremlin's "handwritten" page is a FONT (a card slides three e's cut from the page into one letter; "[free-body diagram: unable to
+  draw]"), and the other page matches the student's in-class quiz because Scribe wrote it in their handwriting. **Vex in a teacher
+  outfit** (user: "put her in a teacher outfit with cute glasses, doesn't always have to be in a bikini"; then "unbutton the shirt a
+  tiny bit more", "shouldn't the hair be on top of the glasses?"): `dressTeacher(VEX, atlasURL)` in its shots.js paints a pinstripe
+  blouse (open in a V to mid-bust, x 1024 ± 106 at the collar down to y 586), rolled sleeves and a black skirt on the 2048² body atlas
+  AFTER the model loads, then uses SKIN WEIGHTS in UV space to give the hands their skin back (the hand islands sit inside the torso
+  strip's bounding box: a plain rectangle painted the backs of her hands white) and to extend the skirt over the top 23 cm of each
+  thigh. UV map (DBG 'uv' grid): front torso x 768–1280 (centre 1024), back x 512–768 + 1280–1536 meeting at the strip's ends, her
+  right arm = the left column, shoulder → wrist = y 0 → 1000. A cream blouse on her skin tone read as more skin (cooler white +
+  pinstripes fixed it); 3-D collar flaps under the choker read as metal spikes (paint the collar). **Glasses** = torus rims on the
+  head bone at the eye bones' midpoint + 0.086 m forward, 0.014 down, centres at ± (half the eye spacing + 0.016), R = 0.56 × the eye
+  spacing: at +0.10 they float in FRONT of her fringe (wrong layering), at +0.074 they are inside her face; hide `dressGoth`'s hair
+  shades, hip ties and bandeau charm for this look. `tools/render.mjs` once failed its mux with "Error writing trailer… Input/output
+  error" while three stills ran beside it: `final.mp4` was unreadable ("moov atom not found"); re-run the render alone.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
