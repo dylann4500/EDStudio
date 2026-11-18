@@ -82,6 +82,30 @@ cut to a beat drop) and @beywik "can't be ugly and dumb at the same time" (6.2M)
 | 18.3M | https://www.tiktok.com/@pudgypenguins/video/7335391763651218734 | Pudgy Penguins · animated penguin | 8 s | An eight-second relatable loop with one character |
 | 4.3M | https://www.tiktok.com/@cluely/video/7569736211493850376 | Cluely · office cast | 65 s | "Ep 9: coworkers dating" (their biggest episode) |
 
+## 2026 only (user, Nov 18: "these are all old UGC… find ones from 2026 that also did really well")
+Most rows above are 2022–2025: a TikTok video id's top 32 bits are its post time (`id >> 32` = unix seconds), so date every
+reference before offering it. Posted in 2026, views read live on Nov 18 2026 from each video's own page unless marked (w) = from a
+write-up (ugcmaxx.com's breakdown library, viral.app's Knowunity + Cluely pieces), not re-checked.
+| Views | Posted | Video | App | Length | Hook / format |
+|---|---|---|---|---|---|
+| 8.6M | May 22 | https://www.tiktok.com/@sairivic09/video/7642545030460099848 | Knowunity (ad) | 31 s | Study-with-me desk montage timed like a walk from the bedroom to the kitchen ("17 seg / 3 seg / 0.01 seg"), the app between the notes |
+| 7.8M | Feb 12 | https://www.tiktok.com/@angelanguages/video/7605898547501878548 | Airlearn | 32 s | "Airlearn taught me this, now it's time to prove it": she tries the language, the animated tutor teases her |
+| 7.4M | Apr 8 | https://www.tiktok.com/@elizabethteaches/video/7626226216026033438 | GPTZero | 15 s | "what in the ChatGPT is this??" → duped as 089 |
+| 5.3M (w) | Mar 11 | @patrickstudiess (no link in the write-up) | Knowunity (ad) | n/a | "MOM, my phone is literally SAVING my grades!! 😏": a graded test, "and it's 100% free" |
+| 4.9M | Sep 20 | https://www.tiktok.com/@irene.learns.english/video/7687619554079493409 | Pingo AI | 31 s | An AI tutor chat goes off-script and she plays along (453K likes, 40K saves) |
+| 4.85M (w) | Oct 23 | https://www.tiktok.com/@faith.lunarflow/video/7699897953116343566 | Stardust | n/a | She acts out a complaint, a tracker screen pays it off |
+| 3.6M | Sep 6 | https://www.tiktok.com/@angellingojourney/video/7682439164587019538 | Airlearn | 16 s | "Why is Thai so hard to learn? 😭": my tutor is roasting me |
+| 3.3M | Oct 16 | https://www.tiktok.com/@howtosaynihao/video/7697328901172874516 | Pingo AI | 20 s | Lesson banter with the AI tutor (617K likes, 47K saves) |
+| 2.5M | Jul 24 | https://www.tiktok.com/@prezloves/video/7665903323236601118 | Vent Now (ad) | 7 s | "Baddie to baddie, if your relationship is ACTUALLY healthy…": a peer hook to camera, the app as one tip |
+| 2.5M | Apr 2 | https://www.tiktok.com/@studywith.iana/video/7624271147504291092 | Natural Write | 5 s | "Thanks for the tip" |
+| 2.0M | Apr 9 | https://www.tiktok.com/@elizabethteaches/video/7626631510409465119 | GPTZero | 15 s | "FYI… the US Constitution does not scan as 100% AI." |
+| 1.8M (w) | May 6 | @patrickstudiess | Knowunity | n/a | "POV: when the exam results come back and u realize u just pulled off the greatest academic comeback of ur career." |
+| 1.7M | Sep 26 | https://www.tiktok.com/@elizabethteaches/video/7689662245223091487 | GPTZero | 17 s | "let's see if students even read the instructions before pasting into chatgpt 😳" |
+| 1.6M | Mar 9 | https://www.tiktok.com/@studywjess2/video/7615402610555669782 | Natural Write | 5 s | "There's no way they know.." |
+Cluely's 2026 office-sitcom episodes do better on Instagram (Ep 34 "salaries get leaked", Sep 18: 2.8M there, 465K on TikTok) (w).
+Reading a creator's grid (Latest / Popular tabs, tile view counts) works in the browser pane but TikTok stops serving it after ~3
+quick profile loads ("Something went wrong"): pause, press its Refresh once, go one profile at a time; single video pages keep working.
+
 ## What the top ones share
 - The biggest were unpaid: ordinary customers or reviewers; the brand reacted afterwards.
 - The proof is visible with the sound off (ice in a burnt car, an eye bag flattening, an AI headshot).
