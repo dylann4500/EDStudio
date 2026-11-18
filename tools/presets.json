@@ -102,13 +102,13 @@
       "music": null
     },
     "vex-mommy-clean": {
-      "_doc": "Nov 18 (087 cut 4): the Fish 'Mommy' 60bd8f0f voice AS FISH MAKES IT, for the user's \"metallic / echo-y\" complaint: speed 1.0, no tempo stretch, no breath gate, lossless takes (format wav → FLAC), only true silence trimmed. Reads ~1.75 words/s: write <= 115 words for a 65 s reel. No music on UGC dupes.",
+      "_doc": "Nov 18 (087 cut 4): the Fish 'Mommy' 60bd8f0f voice AS FISH MAKES IT, for the user's \"metallic / echo-y\" complaint: speed 1.0, no tempo stretch, no breath gate, lossless takes (format wav → FLAC), only true silence trimmed. tempo 1.06 = the user's \"speed it up a tiny bit\" (one light pass on the same takes; stay <= 1.06): ~1.88 words/s, write <= 115 words for ~61 s. No music on UGC dupes.",
       "fish": {
         "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
         "model": "s2.1-pro",
         "speed": 1.0,
         "temperature": 0.7,
-        "tempo": 1.0,
+        "tempo": 1.06,
         "format": "wav"
       },
       "script": {

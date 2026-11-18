@@ -907,6 +907,8 @@ videos/NNN-slug/
   The price is pace: this voice reads 1.75 words/s untouched (115 words = 65 s), so write ≤ 115 words, no "..." (each one cost
   ~1 s), and never read out more than you must. It also fixed the "weird inflections": those were the lowered temperature + the
   squeezed pauses, not the voice. More allure = let her breathe (keep the sighs, an "Mmm." before the last line), not more processing.
+  The user's verdict on cut 4: good, but "talks a little bit slow… speed it up a tiny bit" → cut 5 = the SAME takes with `fish.tempo` 1.06
+  (one light pass; tempo is not in the take's cache key, so nothing is re-voiced): 61.4 s, 1.88 words/s. Stay at or under ~1.06.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
