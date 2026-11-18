@@ -10,7 +10,7 @@ We copy a video's FORMAT and beats; every line, drawing, screen and character is
 |---|---|---|---|---|
 | 23.3M | https://www.tiktok.com/@your.big.brain.tutor/video/7421611286431190318 | Gauth | 50 s | Tutor walks an SAT question, app demo in the middle → **duped as 087** |
 | 7.7M | https://www.tiktok.com/@studyingwithlizzie/video/7540390802527145271 | Gauth | 8 s | "no please you lying 😭✋ @app better save me" panic tag |
-| 7.4M | https://www.tiktok.com/@elizabethteaches/video/7626226216026033438 | GPTZero | 15 s | A teacher reacts: "what in the ChatGPT is this??" |
+| 7.4M | https://www.tiktok.com/@elizabethteaches/video/7626226216026033438 | GPTZero | 15 s | A teacher reacts: "what in the ChatGPT is this??" → **duped as 089** |
 | 2.5M | https://www.tiktok.com/@studywith.iana/video/7624271147504291092 | Natural Write | 5 s | "Thanks for the tip" |
 | 1.6M | https://www.tiktok.com/@studywjess2/video/7615402610555669782 | Natural Write | 5 s | "There's no way they know.." |
 | 13.4M | https://www.tiktok.com/@efewissie/video/7475020957443165448 | Cal AI | 19 s | "which one are you" comparison meme, the app on screen → **duped as 088** |

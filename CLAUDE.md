@@ -933,6 +933,22 @@ videos/NNN-slug/
   read as a (hideous) woman at once. (3) Give the foil 2–3 close angles (face, hands on the paper, the stare): in the wide her
   features are 40 px. (4) The app's page view at zoom 1.5 cut the right-hand working off the frame; 1.2 centred on the page keeps
   every line whole. (5) Clean Fish takes arrive as FLAC in `voice/`; reuse a whisper venv with `ls -d /private/tmp/claude-501/*/*/scratchpad/fw2`.
+- **Vex UGC dupe #3, a reaction + a screen filmed off a laptop (089, `videos/089-vex-replay-your-typing`):** the reference (a teacher's
+  15 s ad for an AI-writing checker, music only) = a facepalm selfie, then her laptop filmed by hand (a student's essay → the checker's
+  panel → a playback where whole paragraphs land at once), under ONE pov text the whole way. Ours: Vex the TA replays the gremlin's
+  pasted problem set on a made-up course site ("Certainly! Here are your answers…" selected and deleted), a zero, a 1 s cutaway of the
+  gremlin getting the notification (088's library parked at x 300), then a scanned HANDWRITTEN page with "no typing history", and
+  Scribe's own Replay writing that page (the product rhymes with the reference's playback). Copy from its shots.js: a **laptop whose
+  screen is a 2000 × 1250 canvas** + `lapCam(t, cx, cy, d)` (a hand-held lens aimed at a canvas point from d m, a little off the
+  normal, with sway and impact kicks; d 0.5 at fov 36 shows ~1,100 canvas px across the frame, so lay the content out in the left
+  1,150 px at ≥ 36 px type; aim at canvas y ≈ 930 so the screen's top meets the frame's top and the keyboard fills the bottom third,
+  where the pov text and captions sit); `forehead()` = her palm on her forehead by IK (target = the eye midpoint + (−0.018, 0.088,
+  0.088), palm normal back at her head, fingers up) — hide `dressGoth`'s hair shades and that wrist's spiked cuff while the hand is up
+  (the cuff read as a black patch over her eye) and blend the arm back to rest with an outward bump or the wrist crosses her face;
+  a DOM push-notification banner over a cutaway; stamps that slam on a canvas with a camera kick. Lessons: a blank replay page was
+  2 s of nothing until a big grey clock ("11:41 PM · nothing typed for 27 min") rolled on it; hide a persistent pov text while the
+  lens is in on a line you want read; and a scripted replace that added `// comment` after a comma swallowed the next declaration
+  AGAIN (`const p1 = …, // note  p2 = …`): never put a comment inside a multi-declaration line.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

@@ -1,0 +1,36 @@
+{
+ "text": "But yours? Handwritten. Nothing to replay.",
+ "ext": ".flac",
+ "words": [
+  {
+   "w": "But",
+   "t0": 0.0,
+   "t1": 0.32
+  },
+  {
+   "w": "yours?",
+   "t0": 0.32,
+   "t1": 0.64
+  },
+  {
+   "w": "Handwritten.",
+   "t0": 1.92,
+   "t1": 3.04
+  },
+  {
+   "w": "Nothing",
+   "t0": 3.44,
+   "t1": 4.0
+  },
+  {
+   "w": "to",
+   "t0": 4.0,
+   "t1": 4.08
+  },
+  {
+   "w": "replay.",
+   "t0": 4.08,
+   "t1": 4.96
+  }
+ ]
+}

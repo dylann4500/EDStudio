@@ -1,0 +1,41 @@
+{
+ "text": "Because Scribe wrote it, in your handwriting.",
+ "ext": ".flac",
+ "words": [
+  {
+   "w": "Because",
+   "t0": 0.0,
+   "t1": 0.48
+  },
+  {
+   "w": "Scribe",
+   "t0": 0.48,
+   "t1": 1.04
+  },
+  {
+   "w": "wrote",
+   "t0": 1.04,
+   "t1": 1.44
+  },
+  {
+   "w": "it,",
+   "t0": 1.44,
+   "t1": 1.76
+  },
+  {
+   "w": "in",
+   "t0": 2.4,
+   "t1": 2.56
+  },
+  {
+   "w": "your",
+   "t0": 2.56,
+   "t1": 2.72
+  },
+  {
+   "w": "handwriting.",
+   "t0": 2.72,
+   "t1": 3.68
+  }
+ ]
+}

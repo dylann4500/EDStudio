@@ -1,0 +1,80 @@
+{
+ "title": "POV: your TA can replay your typing (Vex UGC dupe #3 of a teacher's writing-playback reaction ad: the gremlin's pasted answers get caught, the handwritten page has nothing to replay because Scribe wrote it; smooth render, no music, mommy persona; Scribe: Replay + Export PDF, physics)",
+ "tone": "promo",
+ "mode": "pov",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice, the user's pick Nov 17)"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 118
+ },
+ "lead": 0.04,
+ "tail": 1.9,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Baby. You know mommy can replay your typing, right?",
+   "callouts": []
+  },
+  {
+   "id": "play",
+   "say": "A title. Then the whole thing, pasted at once.",
+   "callouts": []
+  },
+  {
+   "id": "cert",
+   "say": "Certainly! Here are your answers.",
+   "callouts": []
+  },
+  {
+   "id": "zero",
+   "say": "That's a zero.",
+   "callouts": []
+  },
+  {
+   "id": "hand",
+   "say": "But yours? Handwritten. Nothing to replay.",
+   "callouts": []
+  },
+  {
+   "id": "scribe",
+   "say": "Because Scribe wrote it, in your handwriting.",
+   "callouts": []
+  },
+  {
+   "id": "end",
+   "say": "It's a homework cheater. Mommy won't tell.",
+   "gap": 0.4,
+   "callouts": []
+  }
+ ],
+ "fish": {
+  "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
+  "model": "s2.1-pro",
+  "speed": 1.0,
+  "temperature": 0.7,
+  "tempo": 1.0,
+  "format": "wav"
+ },
+ "maxPause": 0.45,
+ "pauseFloor": -42,
+ "gap": 0.12,
+ "endPad": 0.35
+}
