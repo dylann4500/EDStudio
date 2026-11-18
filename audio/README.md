@@ -241,6 +241,14 @@ motif at each beat, a lift to Bb for the twist, half-speed arp for the punch lin
   under the foley (music stem −13 dB). Applause + crowd_cheer beds carry the ending into the end card. The posted cut is
   `out/nomusic.mp4`.
 
+## An ugly cry (093, the gremlin; user, Nov 18: "make it really ugly… like a weird ogre creature, disgusting, is crying")
+`ugly_cry` (kind, dur, pitch, wet): `wail` (a cracking, wobbling bawl at ~185 Hz with a sub-octave growl and gated phlegm noise),
+`blubber` (the stuttered "buh-huh-huh"), `hic` (an inhaled squeak that slams shut), `snort` (a ~60 Hz fluttering pig snort), `sniff`
+(a long wet sniffle with bubbles), `gurgle` (snot bubbling: use it under a growing bubble), `blow` (a two-push nose honk). All
+low-passed ≤ 3.2 kHz. Levels that worked on paper (not ear-checked by the session that wrote it): wail −11…−13 where nobody
+speaks, blubber −22 under a line, hic/snort −13…−15 in gaps, blow −11 as the last sound. The first cue of a reel must start at
+≥ 0.1 s (a soft cue at 0.05 s crashed synth's onset check: "argmin of an empty sequence").
+
 ## A pre-made track as the music bed (Nov 10, opt-in)
 `cues.json` → `"music": {"file": "/abs/path.mp3", "file_start": 0, "file_in": 0.3, "file_gain_db": -6, "file_fade_in": 0.5,
 "file_fade_out": 2.0}` (`synth.py file_music`): decodes any audio file, places it from `file_in`, loops it with a 1 s crossfade

@@ -1016,6 +1016,10 @@ videos/NNN-slug/
   pops), `palm` (her hand to her temple: at the forehead's centre the mitt covered her whole face). Keep the video full-screen under
   the rising app sheet and pop the tile in after: shrinking it early showed the black bezel. A laugh = VRoid `happy 0.85` + head back
   + a 46 rad/s shoulder bob (her resting face still never uses `happy`).
+  **093 cut 2 (user: "make the gremlin cry uglier, like the sound… a weird ogre creature, disgusting"):** the dog `whimper` was far too
+  cute. `audio/synth.py` gained `ugly_cry` (kinds wail / blubber / hic / snort / sniff / gurgle / blow: audio/README.md); the reel
+  now bawls on frame 1, hiccups and snorts in Vex's pauses, blubbers under her lines, and ends on a nose-blow honk into her sleeve
+  after the bubble pops (`palm` + `palmAt` at the nose, lids shut, two head pushes; `sob` heaves her whole bulk).
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

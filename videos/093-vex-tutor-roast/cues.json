@@ -107,63 +107,69 @@
  ],
  "events": [
   {
-   "t": 0.08,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 0.1,
+   "sound": "ugly_cry",
+   "gain_db": -11,
    "pan": -0.1,
    "args": {
-    "pitch": 0.62,
-    "dur": 0.42
+    "kind": "wail",
+    "dur": 0.46,
+    "pitch": 1.0
    }
   },
   {
-   "t": 0.78,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 0.58,
+   "sound": "ugly_cry",
+   "gain_db": -22,
    "pan": -0.1,
    "args": {
-    "pitch": 0.6799999999999999,
-    "dur": 0.42
+    "kind": "blubber",
+    "dur": 0.5,
+    "pitch": 0.95
    }
   },
   {
-   "t": 1.48,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 1.184,
+   "sound": "ugly_cry",
+   "gain_db": -14,
    "pan": -0.1,
    "args": {
-    "pitch": 0.74,
-    "dur": 0.42
+    "kind": "hic",
+    "dur": 0.24,
+    "pitch": 1.0
    }
   },
   {
-   "t": 2.18,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 1.464,
+   "sound": "ugly_cry",
+   "gain_db": -13,
    "pan": -0.1,
    "args": {
-    "pitch": 0.62,
-    "dur": 0.42
+    "kind": "snort",
+    "dur": 0.36,
+    "pitch": 1.0
    }
   },
   {
-   "t": 2.88,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 1.915,
+   "sound": "ugly_cry",
+   "gain_db": -22,
    "pan": -0.1,
    "args": {
-    "pitch": 0.6799999999999999,
-    "dur": 0.42
+    "kind": "blubber",
+    "dur": 1.56,
+    "pitch": 0.9
    }
   },
   {
-   "t": 3.58,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 3.575,
+   "sound": "ugly_cry",
+   "gain_db": -12,
    "pan": -0.1,
    "args": {
-    "pitch": 0.74,
-    "dur": 0.42
+    "kind": "wail",
+    "dur": 0.45,
+    "pitch": 1.08
    }
   },
   {
@@ -176,6 +182,50 @@
    }
   },
   {
+   "t": 4.151,
+   "sound": "ugly_cry",
+   "gain_db": -19,
+   "pan": -0.1,
+   "args": {
+    "kind": "sniff",
+    "dur": 0.55,
+    "pitch": 1.0
+   }
+  },
+  {
+   "t": 4.771,
+   "sound": "ugly_cry",
+   "gain_db": -20,
+   "pan": -0.1,
+   "args": {
+    "kind": "hic",
+    "dur": 0.22,
+    "pitch": 1.0
+   }
+  },
+  {
+   "t": 8.951,
+   "sound": "ugly_cry",
+   "gain_db": -18,
+   "pan": -0.1,
+   "args": {
+    "kind": "blubber",
+    "dur": 0.9,
+    "pitch": 0.85
+   }
+  },
+  {
+   "t": 9.951,
+   "sound": "ugly_cry",
+   "gain_db": -20,
+   "pan": -0.1,
+   "args": {
+    "kind": "snort",
+    "dur": 0.34,
+    "pitch": 1.0
+   }
+  },
+  {
    "t": 11.442,
    "sound": "flash_swish",
    "gain_db": -27,
@@ -183,6 +233,17 @@
    "args": {
     "dur": 0.3,
     "peak": 0.5
+   }
+  },
+  {
+   "t": 13.679,
+   "sound": "ugly_cry",
+   "gain_db": -21,
+   "pan": -0.1,
+   "args": {
+    "kind": "sniff",
+    "dur": 0.5,
+    "pitch": 1.0
    }
   },
   {
@@ -228,52 +289,56 @@
    }
   },
   {
-   "t": 16.148,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 16.068,
+   "sound": "ugly_cry",
+   "gain_db": -22,
    "pan": -0.1,
    "args": {
-    "pitch": 0.62,
-    "dur": 0.42
+    "kind": "blubber",
+    "dur": 0.95,
+    "pitch": 1.1
    }
   },
   {
-   "t": 16.848,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 16.348,
+   "sound": "ugly_cry",
+   "gain_db": -18,
    "pan": -0.1,
    "args": {
-    "pitch": 0.6799999999999999,
-    "dur": 0.42
+    "kind": "gurgle",
+    "dur": 2.82,
+    "pitch": 1.0
    }
   },
   {
-   "t": 17.548,
-   "sound": "whimper",
-   "gain_db": -27,
+   "t": 17.36,
+   "sound": "ugly_cry",
+   "gain_db": -15,
    "pan": -0.1,
    "args": {
-    "pitch": 0.74,
-    "dur": 0.42
-   }
-  },
-  {
-   "t": 18.248,
-   "sound": "whimper",
-   "gain_db": -27,
-   "pan": -0.1,
-   "args": {
-    "pitch": 0.62,
-    "dur": 0.42
+    "kind": "hic",
+    "dur": 0.22,
+    "pitch": 1.0
    }
   },
   {
    "t": 19.168,
    "sound": "pop",
-   "gain_db": -19,
+   "gain_db": -15,
    "pan": 0.0,
    "args": {
     "pitch": 0.8
+   }
+  },
+  {
+   "t": 19.368,
+   "sound": "ugly_cry",
+   "gain_db": -11,
+   "pan": -0.1,
+   "args": {
+    "kind": "blow",
+    "dur": 0.95,
+    "pitch": 1.0
    }
   }
  ]

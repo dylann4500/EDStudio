@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cue sheet for 093 (Scribe lane, "Why is calc so hard", Vex UGC dupe #6, smooth render) -> cues.json.
 python3 -I videos/093-vex-tutor-roast/make_cues.py   then   python3 -I audio/synth.py 093-vex-tutor-roast
-Sound identity: the reference is the creator's own sound (her crying, the app's tutor talking), no music. Ours: the gremlin's sobs
-and sniffles + her flies, Vex's voice on the call, the app sliding up, the pen writing the page, a snot bubble popping."""
+Sound identity: the reference is the creator's own sound (her crying, the app's tutor talking), no music. Ours: the gremlin's ugly cry
+(synth ugly_cry: bawl, blubber, hiccup, pig snort, wet sniffle, a nose-blow honk) + her flies, Vex's voice on the call, the app sliding up, the pen writing the page, a snot bubble popping."""
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,10 +20,21 @@ def e(t, sound, gain, pan=0.0, **args):
     d = {"t": round(t, 3), "sound": sound, "gain_db": gain, "pan": pan}
     if args: d["args"] = args
     ev.append(d)
-# her sobs + sniffles, in the gaps between Vex's words (the two selfie shots)
-for (a, b) in ((0.08, K['phone'] - 0.1), (K['selfie2'] + 0.1, K['pop'] - 0.3)):
-    t = a; i = 0
-    while t < b: e(t, "whimper", -21 if free(t, 0.4) else -27, -0.1, pitch=0.62 + 0.06 * (i % 3), dur=0.42); i += 1; t += 0.7
+# the gremlin's cry (user, Nov 18: "make it really ugly… like a weird ogre creature, disgusting, is crying"): audio/synth.py ugly_cry.
+# Loud where Vex is silent, tucked under her words.
+WT = {b: B[b]['w'] for b in story['order']}
+end = lambda b, w: [x[2] for x in WT[b] if x[0] == norm(w)][-1]
+C = lambda t, kind, gain, dur, pitch=1.0, pan=-0.1: e(t, "ugly_cry", gain, pan, kind=kind, dur=round(max(0.12, dur), 2), pitch=pitch)
+C(0.1, 'wail', -11, 0.46); C(0.58, 'blubber', -22, end('why', 'baby') - 0.6, 0.95)
+C(end('why', 'baby') + 0.08, 'hic', -14, 0.24); C(end('why', 'baby') + 0.36, 'snort', -13, 0.36)
+C(W('why', 'why') + 0.05, 'blubber', -22, end('why', 'crying') - W('why', 'why') - 0.1, 0.9)
+C(end('why', 'crying') + 0.05, 'wail', -12, K['phone'] - end('why', 'crying') + 0.2, 1.08)
+C(K['phone'] + 0.38, 'sniff', -19, 0.55); C(K['phone'] + 1.0, 'hic', -20, 0.22)                    # off screen, under her stare
+C(end('laugh', 'problem') + 0.15, 'blubber', -18, 0.9, 0.85); C(end('laugh', 'problem') + 1.15, 'snort', -20, 0.34)   # the roast lands
+C(end('scribe', 'cheater') + 0.2, 'sniff', -21, 0.5)
+C(K['selfie2'] + 0.02, 'blubber', -22, 0.95, 1.1); C(end('done', 'handwriting') + 0.03, 'hic', -15, 0.22)
+C(K['selfie2'] + 0.3, 'gurgle', -18, K['pop'] - K['selfie2'] - 0.3)                                 # the bubble grows
+C(K['pop'] + 0.2, 'blow', -11, min(0.95, D - K['pop'] - 0.3), 1.0)                                  # and she honks her nose
 e(K['phone'], "pop", -30, 0.0, pitch=1.7); e(K['selfie2'], "pop", -30, 0.0, pitch=1.7)
 e(K['open'], "flash_swish", -27, 0.0, dur=0.3, peak=0.5)                                   # Scribe slides up over the call
 t = K['w0'] + 0.1
@@ -31,7 +42,7 @@ while t < K['w1'] - 0.3:
     if free(t, 0.45): e(t, "pen_scribble", -25, 0.0, dur=0.45); t += 0.5
     else: t += 0.08
 e(K['w1'] + 0.05, "gold_chime", -26, 0.0, notes=[81, 86], spacing=0.07, vel=0.2, dur=0.45)
-e(K['pop'], "pop", -19, 0.0, pitch=0.8)                                                    # the snot bubble
+e(K['pop'], "pop", -15, 0.0, pitch=0.8)                                                    # the snot bubble
 
 amb = [{"sound": "room_tone", "t0": 0.0, "t1": D, "fade_in": 0.1, "fade_out": 0.4, "gain_db": -36, "seed": 931},
        {"sound": "buzz", "t0": 0.0, "t1": K['phone'], "fade_in": 0.1, "fade_out": 0.1, "gain_db": -30, "pan": -0.2, "seed": 932, "args": {"rate": 190.0}},

@@ -153,7 +153,8 @@ function makeGremlin() {
   const sh = V(), st = { headW: V() };
   function set(t, o = {}) {
     const plant = o.plant ?? 0, sc = o.scribble ?? 0, ty = o.tableY ?? 0.74, tz = o.tz ?? 0.62;
-    body.rotation.x = 0.06 + 0.012 * Math.sin(t * 2.4) + plant * 1.0 + sc * 0.012 * Math.sin(t * 23);
+    body.rotation.x = 0.06 + 0.012 * Math.sin(t * 2.4) + plant * 1.0 + sc * 0.012 * Math.sin(t * 23) + (o.sob ?? 0) * 0.05 * Math.sin(t * 12.6);
+    body.position.y = 0.55 + (o.sob ?? 0) * 0.016 * Math.abs(Math.sin(t * 6.3));   // 093: her whole bulk heaves with each sob
     body.rotation.z = sc * 0.014 * Math.sin(t * 11.5);
     head.rotation.set((o.headPitch ?? 0.2) - plant * 0.25 + sc * 0.02 * Math.sin(t * 23 + 1), (o.headYaw ?? 0), 0.05 + sc * 0.02 * Math.sin(t * 11.5) + (o.twitch ?? 0) * 0.03 * Math.sin(t * 47));
     const [lx, ly] = o.look || [0, 0], bulge = o.bulge ?? 0;
@@ -170,7 +171,7 @@ function makeGremlin() {
     const lineK = (t * 0.55) % 1, wx = lerp(-0.24, -0.02, lineK) + sc * 0.014 * Math.sin(t * 41), wz = tz - 0.02 + sc * 0.012 * Math.sin(t * 29);
     const TR = V(lerp(wx, -0.34, plant), ty + lerp(0.066 + sc * 0.005 * Math.abs(Math.sin(t * 41)), 0.05, plant), lerp(wz, tz + 0.42, plant));
     const TL = V(lerp(0.23, 0.36, plant), ty + 0.045, lerp(tz + 0.02, tz + 0.4, plant));
-    if ((o.palm ?? 0) > 0) { const hp = head.position.clone().applyMatrix4(body.matrix); TL.lerp(V(hp.x + 0.17, hp.y + 0.16, hp.z + 0.1), o.palm); }   // her left hand to her forehead
+    if ((o.palm ?? 0) > 0) { const hp = head.position.clone().applyMatrix4(body.matrix); const pa = o.palmAt || [0.17, 0.16, 0.1]; TL.lerp(V(hp.x + pa[0], hp.y + pa[1], hp.z + pa[2]), o.palm); }   // her left hand to her forehead
     for (const [ar, T, sx] of [[armR, TR, -1], [armL, TL, 1]]) { sh.set(sx * 0.4, 1.05 - 0.55, 0.11).applyMatrix4(body.matrix); solve(ar, sh, T, V(sx * 0.9, -0.5, -0.3)); ar.hand.rotation.set(0.05, sx * -0.35, sx * -0.1); }
     armR.hand.rotation.set(0.0, 0.45, 0.1 + sc * 0.1 * Math.sin(t * 41));
     if ((o.palm ?? 0) > 0) armL.hand.rotation.set(-1.3 * o.palm, -0.35, -0.3 * o.palm);
@@ -327,10 +328,11 @@ export async function build(studio, story) {
   const gHead = () => GR.st.headW, upY = V(0, 1, 0), PHW = V(OX + PHP.x, TABLE_Y + 0.012, PHP.z);
   const selfie = (t, t0, t1, dx, back = 0) => { const h = gHead(), k = u01(t, t0, t1); return { pos: [OX + GX + dx + 0.006 * Math.sin(t * 2.1), 1.36 + 0.005 * Math.sin(t * 2.7), 0.62 + back - 0.05 * k], look: [h.x, h.y + 0.02 * (back > 0 ? 1 : -0.5), h.z], fov: 48 }; };
   const SH = [
-    { id: 'cry1', t0: 0, capY: 0.74, g: (t) => ({ scribble: 0, palm: 1, tears: 1, look: [0.05, 0.15], headPitch: 0.06 + 0.04 * Math.sin(t * 7), jaw: 0.75 + 0.25 * Math.sin(t * 5.2), lidL: 0.72, lidR: 0.6, twitch: 0.5, sweat: 0 }), cam: (t) => selfie(t, 0, K.phone, 0.07, 0.2) },
+    { id: 'cry1', t0: 0, capY: 0.74, g: (t) => ({ scribble: 0, palm: 1, tears: 1, sob: 1, look: [0.05, 0.15], headPitch: 0.02 + 0.07 * Math.sin(t * 6.3), jaw: 0.86 + 0.14 * Math.sin(t * 12.6), lidL: 0.72, lidR: 0.6, twitch: 0.5, sweat: 0 }), cam: (t) => selfie(t, 0, K.phone, 0.07, 0.2) },
     { id: 'phone', t0: K.phone, phone: true, g: () => ({ scribble: 0, tears: 1, jaw: 0.6, sweat: 0 }),
       cam: (t) => { const k = ease(u01(t, K.open + 0.2, K.open + 1.3)), hh = lerp(0.285, 0.2, k), dz = lerp(0, 0.02, k); return { pos: [PHW.x + 0.003 * Math.sin(t * 1.7), PHW.y + hh, PHW.z - 0.004 + dz + 0.003 * Math.sin(t * 2.3)], look: [PHW.x, PHW.y, PHW.z + dz], fov: 40, up: V(0.05, 0, 1).normalize() }; } },
-    { id: 'cry2', t0: K.selfie2, capY: 0.74, g: (t) => { const sn = t < K.pop ? ease(u01(t, K.selfie2 + 0.3, K.pop - 0.05)) : 0; return { scribble: 0, palm: 0, tears: 1, look: [0.05, 0.12], headPitch: 0.0 + 0.03 * Math.sin(t * 8), jaw: 0.9 + 0.1 * Math.sin(t * 6), bulge: 0.7, lidL: 0.05, lidR: 0, snot: sn, sweat: 0 }; }, cam: (t) => selfie(t, K.selfie2, END, -0.03) },
+    { id: 'cry2', t0: K.selfie2, capY: 0.74, g: (t) => { const sn = t < K.pop ? ease(u01(t, K.selfie2 + 0.3, K.pop - 0.05)) : 0, bl = ease(u01(t, K.pop + 0.1, K.pop + 0.3)), push = bl * Math.max(0, Math.sin((t - K.pop - 0.22) * 7.4));   // after the pop: she honks her nose into her sleeve, twice
+      return { scribble: 0, palm: bl, palmAt: [0.03, -0.07, 0.27], tears: 1, sob: 0.8 * (1 - bl), look: [0.05, 0.12], headPitch: 0.0 + 0.03 * Math.sin(t * 8) + 0.14 * push, jaw: (0.9 + 0.1 * Math.sin(t * 12.6)) * (1 - 0.6 * bl), bulge: 0.7 * (1 - bl), lidL: 0.05 + 0.75 * bl, lidR: 0.7 * bl, snot: sn, sweat: 0 }; }, cam: (t) => selfie(t, K.selfie2, END, -0.03) },
   ];
   SH.forEach((s2, i) => (s2.t1 = SH[i + 1]?.t0 ?? END));
   window.EDSTUDIO_CUTS = SH.slice(1).map((s2) => s2.t0);
