@@ -117,3 +117,24 @@ quick profile loads ("Something went wrong"): pause, press its Refresh once, go 
 TikTok's page data (`__UNIVERSAL_DATA_FOR_REHYDRATION__` → `webapp.video-detail.itemInfo.itemStruct`) has the caption, stats,
 `stickersOnItem` (on-screen stickers) and `video.subtitleInfos` (creator captions with times); the `<video>` element can be paused,
 seeked and drawn to a canvas contact sheet in the browser pane (087 did both).
+
+## 2026 pool (user, Nov 18 2026: "tend to 2026 viral UGC")
+Stats read off each video's TikTok page data on Nov 18 2026; post date = the page's createTime (also `id >> 32`). Sources for the
+ids: gethandler.ai/outliers/collections/ai-study-apps and lightreel.ai/blogs (weekly reports, Nov 1–7 2026).
+| Views | Posted | Video | App | Length | Format |
+|---|---|---|---|---|---|
+| 2.9M | 2026-10-15 | https://www.tiktok.com/@astnstudies/video/7696974182285937950 | Solvely | 40 s | "Studying like I'm listening to juicy gossip": she stops the dry AI tutor, "explain it like the juiciest middle school gossip… and draw it out", it retells the cell as gossip on a whiteboard (373K likes, 72K saves) → **duped as 094** |
+| 2.3M (ad) | 2026-10-18 | https://www.tiktok.com/@studywithmamaarung/video/7697819244095884565 | Solvely | 37 s | Same gossip format |
+| 1.8M | 2026-09-21 | https://www.tiktok.com/@studyfetch.kendall/video/7687877955111947551 | StudyFetch | 32 s | Same gossip format (the heart as "the most exclusive club in town") |
+| 2.6M | 2026-10-28 | https://www.tiktok.com/@studytipswnicole/video/7701525489051127061 | Studley AI | 77 s | Talking head with a paper day-schedule ("you only have one, maybe two hours left to study"), then the tool |
+| 914K | 2026-07-26 | https://www.tiktok.com/@niacanstudy/video/7666723429890002189 | Aistote | 6 s | One long POV text over a study clip ("you finished studying 4 hours early because you listened to this guy with a 96 average…"); siblings 626K (7682844674637253919), 478K (7689196881917906189) |
+| 1.1M | 2026-11-03 | https://www.tiktok.com/@themarketinginternss/video/7703858586245516557 | Claude | 12 s | Office meme: devs sprint back to their desks when the limit resets |
+| 1.2M | 2026-10-31 | https://www.tiktok.com/@picswithchloe/video/7702849641355676949 | RadCam | 8 s | Result first, "app used in the comments" |
+| 5.9M | 2026-11-05 | https://www.tiktok.com/@agenomicsphd/video/7704701594750815520 | (a pink touchscreen laptop) | 23 s | Silent hands-only unboxing/demo |
+| 1.8M | 2026-11-01 | https://www.tiktok.com/@courtneyayamanife/video/7703212899732344078 | (manifesting) | 39 s | Direct command to camera, "comment 888" |
+| 5.0M | 2025-12-04 | https://www.tiktok.com/@studyfetchsebastian/video/7579887582750788894 | StudyFetch | 19 s | Burnout skit to a game theme, "semester ain't done but I sure am" (832K likes, 160K shares) |
+| 11.7M | 2025-03-10 | https://www.tiktok.com/@kay444tldl/video/7480087749635149078 | (PDF → quizzes app) | 12 s | "POV: you have an exam TOMORROW and JUST found this now" + a rapid screen demo (409K saves) |
+
+Already in the tables above and posted in 2026: Natural Write "There's no way they know.." family (Jan–Apr), GPTZero teacher (Apr,
+duped as 089), Cluely Ep 18 (Feb), Staples "baddie" (Feb), Turbo AI paid ad (Jan, 9.3M), Ryanair (Jun), Khaby × DoorDash / Holafly (Jun, Sep).
+The biggest study-app hits (Conch, essay timeline, Gizmo, Fonts Art) are 2022–2024.

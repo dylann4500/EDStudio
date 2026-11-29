@@ -1020,6 +1020,58 @@ videos/NNN-slug/
   cute. `audio/synth.py` gained `ugly_cry` (kinds wail / blubber / hic / snort / sniff / gurgle / blow: audio/README.md); the reel
   now bawls on frame 1, hiccups and snorts in Vex's pauses, blubbers under her lines, and ends on a nose-blow honk into her sleeve
   after the bubble pops (`palm` + `palmAt` at the nose, lids shut, two head pushes; `sob` heaves her whole bulk).
+- **Tutor-ad dupe #2 with a laptop and a phone photo (092, "The hardest question on this year's SAT", `videos/092-vex-hardest-sat`):**
+  the same genre as 087, so its shots.js is ASSEMBLED from 087's blocks (the dorm, Vex + desk, the pen, the hold kit, the caption CSS)
+  plus three new things to copy: (1) a laptop on her desk turned to face her (`lap`, built like 090's `makeLaptop`, `rotation.y = π`)
+  with a made-up search card typeset on a 1440 × 900 canvas (`question()` draws a real stacked fraction); the POV lens at her eyes
+  needs fov ≈ 29 aimed at the card, at fov 36 the question was too small to read; (2) **her hand holding her phone up to the laptop**
+  = 066's `holdPose` with grip "palm": palm normal toward her eyes, hand axis up, fingers nearly flat `[0.42, 0.06, 0.06, 0.08, 0.1]`,
+  and the phone placed from the measured palm each frame at `palm + N·0.024 + A·0.066` (at `N·0.008` with curled fingers her fingers
+  wrapped over the screen); the phone's canvas runs Scribe home → camera on the laptop card → the scan screen; (3) the phone's
+  screen "close" = a full-frame canvas with a drawn bezel over a desk-coloured ground, the page scaled 1.3× so the handwriting
+  reads. **A low selfie lens sits where a laptop's lid is**: the lid filled two thirds of her second selfie, so the laptop is only
+  visible in the POV shots (`lap.visible = !!sh.pov`). The demo hand has no '?': leave it off handwritten questions. Vex wears the
+  teacher outfit (`engine/vexwear.js`). The reference talks 3.3 words/s; our clean voice does 2.0, so the script is 98 words for 48 s.
+  **The user on that cut: "lil bit slow paced make it faster" and "tone down the writing sound a tiny bit"** → cut 2: the same takes at
+  `fish.tempo` 1.15 (one pass), `gap` 0.05, `maxPause` 0.28, `tail` 1.0 = 42.3 s, 2.3 words/s; pen foley 4 dB lower (paper −26 dB,
+  Scribe's on-screen pen −32). For a fast-talking tutor reference start at tempo ~1.15, not the 1.06 that suited 087's slower read.
+  A sound-only change needs no re-render: `python3 -I audio/synth.py NNN` then `node tools/mux.mjs NNN`.
+- **A one-shot desk-camera dupe: gestures as blended hand specs (094, "Studying like I'm listening to juicy gossip", `videos/094-vex-juicy-gossip`;
+  reference posted Oct 2026, user: "tend to 2026 viral ugc" + "copy the same camera angles"):** 80 % of the reel is ONE fixed lens: a
+  phone standing on her desk in front of her on her right, 10 cm over the desk top, fov 64, her eyes at 0.30 of the frame (the look
+  height solved once from a rest pose, NOT per frame: a fixed camera must not track her), her notebook at the bottom edge; then her
+  laptop filmed by hand from her eye point (the push-in follows Scribe's pen: fov 52 → 35 and the aim slides to the part being
+  written, so the handwriting reads; the reference's mild push-in left it tiny). Copy from its shots.js: (1) **`specAt` + `poseArms`**:
+  each hand has a key track `[t, name, blendSeconds]` of SPECS `{target (pinch or palm point), axis (wrist → knuckles), palmN, shape}`
+  blended by lerp/nlerp and solved with 066's `holdPose` every frame, so she moves between poses without snaps; a right-hand spec
+  may fix the pen (`pen: {tip, dir}`), else the pen lies along `web − pinch`, and the writing pose is one more spec (`write: true`,
+  087's searched hand). (2) **What the low lens sees**: it is BELOW her shoulders, so a hand held forward at shoulder height lands on
+  her face and fills the frame; keep gesture points inside `C(x, y, z)` (from her chest centre at shoulder height) |x| ≤ 0.17,
+  y ≤ 0.1, z ≤ 0.22, and check each one on a still. (3) **Her arms must never pass through her bust** (user on the first stills: "her arm going through her breast… make sure that
+  doesn't happen"): `BSPH` = two spheres fitted once to the skinned vertices weighted ≥ 0.5 to the Bust bones (r ≈ 6.2 cm, kept in
+  bone space), `armHit(sd)` = the deepest arm capsule inside one, and after the two `holdPose` calls `poseArms` swings the ELBOW out
+  of a hit (pole += n·push·14; the hand stays on target so a held pen stays held) or, for a free hand, moves the target out along
+  the sphere normal; `SCAN = true` poses every 0.1 s of the shot at build and logs each hit with its time and depth: **run the scan
+  (scratch `scan094.sh` pattern) and get it clean BEFORE every full render** (one render went out after a late tweak re-broke it).
+  The reference's listening pose (the pen held level in both hands at the chin) does not fit her: hands at her collar put both
+  forearms inside her bust, palms down put her hands over her mouth; she holds the pen up beside her jaw instead (`cheek`, in head
+  space via `faceAt`; head-space points need the head's rotation RELATIVE to rest, `headQ · headQ0⁻¹`). `perk()` is not idempotent:
+  every pose goes through `upd()` = update + perk once. (4) `timed()` +
+  `writeAt()` = any list of `[t0, t1, pen items]` written onto a canvas (her notebook AND Scribe's page on the laptop, with the nib),
+  and a labelled cell drawn with `penKit` (ellipse, label + leader, dot, zigzag, arcs). (5) Hide dressGoth's spiked cuffs from a low
+  front lens (dark rings floating at the wrists); her 'e'/'i' mouth shapes bare the teeth: 0.62× there and 0.2 + 0.46·sin overall.
+  Product logic: Scribe has no voice, so nothing on screen talks: she reads the dry answer aloud, stops, TYPES a follow-up (README
+  §Follow-ups; keys + Enter in the foley, her left arm off frame toward the laptop) and reads the new page as it is written.
+  **The user on cut 1: "fix the script a little bit and then also show the scribe product earlier… make sure it actually fits scribe
+  more, even if it has to deviate a tiny bit from the original. Camera angle is nice."** → cut 2 (42.8 s): the reel is about HOMEWORK
+  (sticker "Doing homework like I'm listening to juicy gossip", "Rewrite my baby's homework like…", the closer "Homework's done, baby.
+  In your handwriting. Mommy won't tell."), and the laptop is on screen from 6 s: Scribe's desk with the homework page in her
+  handwriting, the follow-up typed into the composer while she says it (two lines at 40 px), sent, the waiting page; then her
+  reactions; then the gossip page + Export PDF + a "saved" toast; then one last desk shot. **For a dupe whose reference shows its
+  product only at the end: keep the reference's camera and beats but cut to OUR product inside the first ~15 %** and say what it does
+  (homework, in your handwriting). A screen filmed pushed-in shows ~80 % of its width: lay the page out in a 900 px column of the 1440
+  canvas and keep handwriting lines ≤ ~800 px (u 34), or the line ends are cropped. A hand moving from beside her head down to the
+  page crosses her bust: route it through a side pose (`up → gest → write`) and re-run the scan.
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a

@@ -1,0 +1,80 @@
+{
+ "title": "The hardest question on this year's SAT (Vex UGC dupe #5: a tutor's SAT-question ad; selfie -> laptop screen -> phone photo -> Scribe writes it -> she solves it on paper -> CTA; smooth render, no music, teacher outfit)",
+ "tone": "promo",
+ "mode": "pov",
+ "preset": "vex-mommy-clean",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice), clean preset"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 200
+ },
+ "lead": 0.04,
+ "tail": 1.0,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "This is the hardest question on this year's S A T.",
+   "callouts": []
+  },
+  {
+   "id": "read",
+   "say": "If two x minus y is ten, what is four to the x, over two to the y?",
+   "callouts": []
+  },
+  {
+   "id": "stuck",
+   "say": "Don't know how? Aww. Let mommy show you a little cheat.",
+   "callouts": []
+  },
+  {
+   "id": "snap",
+   "say": "Open Scribe, and snap a picture of the question.",
+   "callouts": []
+  },
+  {
+   "id": "cook",
+   "say": "It solves it, and writes every step in your own handwriting.",
+   "callouts": []
+  },
+  {
+   "id": "explain",
+   "say": "Here's the trick, baby. Four is two squared, so four to the x is two to the two x. Dividing? Subtract the exponents. Two to the two x minus y. And two x minus y is ten. So, two to the tenth.",
+   "callouts": []
+  },
+  {
+   "id": "cta",
+   "say": "Stuck on your homework like that? Try Scribe.",
+   "callouts": []
+  }
+ ],
+ "fish": {
+  "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
+  "model": "s2.1-pro",
+  "speed": 1.0,
+  "temperature": 0.7,
+  "tempo": 1.15,
+  "format": "wav"
+ },
+ "gap": 0.05,
+ "maxPause": 0.28,
+ "pauseFloor": -42,
+ "endPad": 0.25
+}
