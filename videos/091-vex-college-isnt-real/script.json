@@ -1,0 +1,58 @@
+{
+ "title": "College literally isn't real anymore (Vex UGC dupe #5 of a note-taking app's lecture-hall ad: filmed from the row behind a slouched student, brainrot on one half of his laptop, Scribe doing his biology problem set in his handwriting on the other; mommy professor at the front; smooth render, no music)",
+ "tone": "promo",
+ "mode": "pov",
+ "preset": "vex-mommy-clean",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice), heard from the front of the hall"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 200
+ },
+ "cast": {
+  "vex": {
+   "name": "Vex",
+   "color": "#ffffff",
+   "fx": "far",
+   "gain_db": 3.0
+  }
+ },
+ "lead": 0.5,
+ "tail": 1.6,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.04,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.06,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.03,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "lec",
+   "say": "Two heterozygous parents. Three to one ratio. Easy.",
+   "callouts": []
+  },
+  {
+   "id": "eyes",
+   "say": "Eyes up here, baby. Mommy's talking.",
+   "gap": 0.6,
+   "callouts": []
+  },
+  {
+   "id": "due",
+   "say": "Problem set's due tonight. Handwritten only.",
+   "gap": 1.0,
+   "callouts": []
+  }
+ ]
+}

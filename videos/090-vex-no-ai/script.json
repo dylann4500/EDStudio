@@ -1,0 +1,61 @@
+{
+ "title": "No AI?? (Vex UGC dupe #3: a phone POV in a lecture hall, mommy professor writing NO AI on the board, a classmate's laptop running Scribe; smooth render, no music)",
+ "tone": "promo",
+ "mode": "pov",
+ "preset": "vex-mommy-clean",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice), heard from the front of the hall"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 200
+ },
+ "cast": {
+  "vex": {
+   "name": "Vex",
+   "color": "#ffffff",
+   "fx": "far",
+   "gain_db": 3.0
+  }
+ },
+ "lead": 0.45,
+ "tail": 0.9,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.04,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.06,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.03,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "rule",
+   "who": "vex",
+   "say": "No AI on this homework, class. Handwritten only.",
+   "gap": 0.45,
+   "callouts": []
+  },
+  {
+   "id": "knows",
+   "who": "vex",
+   "say": "And don't even think about it, baby. Mommy always knows.",
+   "gap": 0.9,
+   "callouts": []
+  },
+  {
+   "id": "score",
+   "who": "vex",
+   "say": "Perfect score. Good job, baby.",
+   "callouts": []
+  }
+ ]
+}

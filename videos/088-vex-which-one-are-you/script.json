@@ -1,0 +1,75 @@
+{
+ "title": "Which one are you? (Vex UGC dupe of a 'which one are you' two-at-a-table app meme: no Scribe = a hand-writing gremlin, Scribe = Vex; smooth render, no music, mommy persona; Scribe: scan -> solve -> written in her handwriting, chemistry)",
+ "tone": "promo",
+ "mode": "pov",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice, the user's pick Nov 17)"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 118
+ },
+ "lead": 0.04,
+ "tail": 2.0,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "say": "Which one are you, baby?",
+   "callouts": []
+  },
+  {
+   "id": "no",
+   "say": "This is you without Scribe. Doing it all by hand.",
+   "callouts": []
+  },
+  {
+   "id": "me",
+   "say": "And this is mommy.",
+   "callouts": []
+  },
+  {
+   "id": "snap",
+   "say": "I snap one picture,",
+   "callouts": []
+  },
+  {
+   "id": "write",
+   "say": "and Scribe solves it, in my own handwriting.",
+   "callouts": []
+  },
+  {
+   "id": "end",
+   "say": "Aww, baby. It's a homework cheater. Mommy won't tell.",
+   "gap": 0.5,
+   "callouts": []
+  }
+ ],
+ "fish": {
+  "reference_id": "60bd8f0f5bbc462a8fa1686dd81af336",
+  "model": "s2.1-pro",
+  "speed": 1.0,
+  "temperature": 0.7,
+  "tempo": 1.0,
+  "format": "wav"
+ },
+ "maxPause": 0.45,
+ "pauseFloor": -42,
+ "gap": 0.12,
+ "endPad": 0.35
+}

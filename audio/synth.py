@@ -3521,6 +3521,83 @@ def sfx_shutter(rng):
 SFX.update({"hand_clap": (sfx_hand_clap, "prop"), "mass_clap": (sfx_mass_clap, "prop"), "phone_buzz": (sfx_phone_buzz, "prop"),
             "gull_cry": (sfx_gull_cry, "prop"), "shutter": (sfx_shutter, "ui")})   # 061
 
+def sfx_ugly_cry(rng, kind="wail", dur=1.0, pitch=1.0, wet=1.0):
+    """093 (user, Nov 18: "make the gremlin cry uglier… like a weird ogre creature, disgusting, is crying"): one piece of an ugly,
+    wet, guttural cry. kind = 'wail' (a cracking, wobbling bawl with a growl under it and phlegm in it), 'blubber' (the stuttered
+    "buh-huh-huh" that follows), 'hic' (an inhaled hiccup that cuts off), 'snort' (a pig snort on the in-breath), 'sniff' (a long wet
+    sniffle), 'gurgle' (snot bubbling) or 'blow' (a honking nose blow). Low-passed like every voice here: ugly, never piercing."""
+    n = nsamp(dur)
+    t = tvec(n)
+    u = np.clip(t / dur, 0, 1)
+    saw = lambda ph: 2.0 * ((ph / (2 * np.pi)) % 1.0) - 1.0
+    def voice(f, growl=0.5, rattle=0.5):
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        src = 0.6 * saw(ph) + 0.4 * np.sign(np.sin(ph)) + growl * saw(ph / 2) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 33 * t)))
+        open_ = bp(src, 560, 980) + 0.8 * bp(src, 1000, 1600)        # "aah"
+        dark = bp(src, 300, 600) + 0.7 * bp(src, 650, 1000)          # "uhh"
+        v = open_ * (1 - u) ** 0.6 + dark * u ** 0.8 + 0.25 * lp(src, 400)
+        gate = lp(np.clip(np.sign(np.sin(2 * np.pi * (27 + 9 * rng.random()) * t + 6 * rng.random())), 0, 1), 220)
+        ph2 = bp(pink(n, rng), 260, 1500) * gate * rattle * wet    # phlegm in the throat
+        return v / (np.max(np.abs(v)) + 1e-9) + 0.55 * ph2 / (np.max(np.abs(ph2)) + 1e-9)
+    def bubbles(k, lo=220, hi=620):
+        y = np.zeros(n)
+        for _ in range(k):
+            t0 = rng.random() * max(0.02, dur - 0.09); d = 0.035 + 0.05 * rng.random(); f0 = lo + (hi - lo) * rng.random()
+            i0, m = int(t0 * SR), nsamp(d)
+            tt = tvec(m); seg = np.sin(2 * np.pi * (f0 * tt + 0.5 * f0 * 1.6 / d * tt * tt)) * np.sin(np.pi * tt / d) ** 2
+            y[i0:i0 + m] += seg[:max(0, min(m, n - i0))] * (0.5 + 0.5 * rng.random())
+        return y
+    if kind in ("wail", "blubber"):
+        base = (185 if kind == "wail" else 140) * pitch
+        f = base * (1 + 0.45 * np.sin(np.pi * np.clip(u * 3.2, 0, 0.5)) - 0.5 * u ** 1.4) * (1 + 0.09 * np.sin(2 * np.pi * 7.3 * t + 2 * np.sin(2 * np.pi * 1.9 * t)))
+        for _ in range(3 if kind == "wail" else 1):                  # the voice cracks: a short jump up, then it falls back
+            c0 = 0.12 + 0.7 * rng.random(); w = 0.03 + 0.04 * rng.random() / max(dur, 0.3)
+            f = f * (1 + 0.55 * np.exp(-0.5 * ((u - c0) / w) ** 2))
+        v = voice(f, growl=0.6 if kind == "wail" else 0.8, rattle=0.6)
+        sob_rate = 5.6 if kind == "wail" else 6.4
+        depth = np.clip((u - 0.35) / 0.2, 0, 1) * 0.6 if kind == "wail" else 0.92
+        am = 1 - depth * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * sob_rate * t)) * 0.5 - 0.5 * np.abs(np.sin(2 * np.pi * sob_rate * t)) + 0.25)
+        am = lp(np.clip(am, 0.05, 1), 40)
+        env = np.clip(t / 0.035, 0, 1) * np.clip((dur - t) / 0.14, 0, 1)
+        y = v * am * env + 0.2 * bubbles(int(6 * dur * wet) + 1) * env
+        return Sound(norm(fades(lp(y, 3200, 3), 0.004, 0.05)), onsets=[(0.0, "soft")])
+    if kind == "hic":                                                # "hhk!": an in-breath squeak that slams shut
+        f = 330 * pitch * (1 + 1.5 * u ** 0.6)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        v = (saw(ph) * 0.6 + np.sin(ph)) * np.clip(t / 0.02, 0, 1) * (u < 0.72) * (0.4 + 0.6 * u)
+        br = bp(pink(n, rng), 700, 2600) * (u < 0.74) * u * 0.8
+        thud = np.sin(2 * np.pi * 92 * t) * np.exp(-np.clip(t - 0.72 * dur, 0, None) * 45) * (u >= 0.72)
+        return Sound(norm(fades(lp(v + br, 3000, 3) + 0.7 * thud, 0.003, 0.02)), onsets=[(0.0, "soft")])
+    if kind == "snort":                                              # the pig snort: a fluttering in-breath through a blocked nose
+        rate = (58 + 16 * u) * pitch
+        fl = lp(np.clip(saw(2 * np.pi * np.cumsum(rate * np.ones(n)) / SR) + 0.35, 0, 1), 400)
+        nz = bp(pink(n, rng), 170, 950) * fl + 0.5 * bp(white(n, rng), 300, 560) * fl
+        buzz = saw(2 * np.pi * np.cumsum(rate * np.ones(n)) / SR) * 0.45
+        env = np.sin(np.pi * np.clip(u, 0, 1) ** 0.7) ** 1.2 * (u < 0.93)
+        return Sound(norm(fades(lp((nz / (np.max(np.abs(nz)) + 1e-9) + lp(buzz, 500)) * env, 2600, 3), 0.004, 0.012)), onsets=[(0.0, "soft")])
+    if kind in ("sniff", "gurgle"):                                  # a long wet sniffle / snot bubbling
+        nz = pink(n, rng)
+        a = bp(nz, 500, 1500) * (1 - u) + bp(nz, 1100, 2600) * u if kind == "sniff" else 0.25 * bp(nz, 300, 900)
+        fl = 0.55 + 0.45 * lp(np.sign(np.sin(2 * np.pi * (24 + 22 * u) * t)), 180)
+        env = np.sin(np.pi * u ** (0.8 if kind == "sniff" else 1.0)) ** 1.3
+        y = a / (np.max(np.abs(a)) + 1e-9) * fl * env * (1.0 if kind == "sniff" else 0.5) + (0.55 if kind == "sniff" else 1.0) * bubbles(int((9 if kind == "sniff" else 16) * dur * wet) + 2) * env
+        return Sound(norm(fades(lp(y, 2900, 3), 0.01, 0.04)), onsets=[(0.0, "soft")])
+    if kind == "blow":                                               # the honk: two pushes into a sleeve
+        f = 150 * pitch * (1 + 0.1 * np.sin(2 * np.pi * 3.1 * t) - 0.18 * u) * (1 + 0.03 * np.sin(2 * np.pi * 41 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        horn = np.sign(np.sin(ph)) * 0.6 + saw(ph) * 0.5 + 0.4 * saw(ph * 1.5)
+        horn = bp(horn, 240, 1300) + 0.3 * lp(horn, 300)
+        fl = 0.6 + 0.4 * lp(np.sign(np.sin(2 * np.pi * 37 * t)), 200)
+        push = np.clip(np.sin(np.pi * np.clip(u / 0.55, 0, 1)) ** 0.7 + 0.85 * np.sin(np.pi * np.clip((u - 0.62) / 0.38, 0, 1)) ** 0.8, 0, 1)
+        wetn = bp(pink(n, rng), 400, 1800) * fl * 0.5 * wet
+        y = (horn / (np.max(np.abs(horn)) + 1e-9) * fl + wetn / (np.max(np.abs(wetn)) + 1e-9) * 0.45) * push + 0.3 * bubbles(int(8 * dur * wet) + 2) * push
+        return Sound(norm(fades(lp(y, 2800, 3), 0.008, 0.05)), onsets=[(0.0, "soft")])
+    raise ValueError(f"ugly_cry: unknown kind {kind!r}")
+
+
+SFX.update({"ugly_cry": (sfx_ugly_cry, "prop")})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video", nargs="?", help="video folder under videos/ (reads videos/<video>/cues.json, writes videos/<video>/audio.wav)")

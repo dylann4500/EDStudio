@@ -1,0 +1,24 @@
+{
+ "tone": "build",
+ "mode": "pov",
+ "title": "Vex profile pictures (stills only: node tools/render.mjs _vex-pfp --stills 0,1,2,3 --full, then crop the square)",
+ "fps": 30,
+ "motionBlur": 1,
+ "duration": 4.0,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": {},
+ "order": [],
+ "words": [],
+ "callouts": []
+}

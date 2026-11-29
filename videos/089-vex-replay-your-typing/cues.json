@@ -1,0 +1,406 @@
+{
+ "title": "089 - pov: your TA can tell it's not your handwriting (Vex UGC dupe #3, no music: voice + foley + Fish 'Mommy' 60bd8f0f, clean takes)",
+ "duration": 25.83,
+ "target_lufs": -14.0,
+ "limiter_ceiling_dbtp": -1.5,
+ "end_fade": [
+  25.529999999999998,
+  25.83
+ ],
+ "stem_gain_db": {
+  "music": -11.0,
+  "sfx": 2.5,
+  "amb": 5.0,
+  "voice": 0.0
+ },
+ "stem_dynamics": {
+  "music": {
+   "limit_dbfs": -6.0,
+   "lim_win": 0.015
+  },
+  "sfx": {
+   "comp_thr_dbfs": -14.0,
+   "ratio": 2.5,
+   "win": 0.004,
+   "limit_dbfs": -5.0
+  },
+  "voice": {
+   "comp_thr_dbfs": -12.0,
+   "ratio": 1.8,
+   "win": 0.01,
+   "limit_dbfs": -2.0
+  }
+ },
+ "sfx_lowpass_hz": 5200,
+ "voice": {
+  "file": "voice.wav",
+  "gain_db": 0.0,
+  "duck_db": -8.0,
+  "amb_duck_db": -5.0,
+  "presence_db": 0.0,
+  "hp": 70
+ },
+ "shots": [
+  0.0,
+  4.281,
+  7.992,
+  10.957,
+  12.491,
+  16.811,
+  20.278,
+  25.83
+ ],
+ "music": {
+  "gain_db": 0.0,
+  "reverb_db": -14.0,
+  "pad_db": 0.0,
+  "pad_reverb_db": -6.0,
+  "mallet_db": 0.0,
+  "drums_db": 0.0,
+  "instrument": "pluck",
+  "end": 25.83,
+  "chords": [
+   [
+    0.0,
+    "C"
+   ]
+  ],
+  "sections": [],
+  "melody": [],
+  "mallet_melody": [],
+  "pad": [],
+  "drums": [],
+  "drum_patterns": []
+ },
+ "ambience": [
+  {
+   "sound": "room_tone",
+   "t0": 0.0,
+   "t1": 25.83,
+   "fade_in": 0.2,
+   "fade_out": 0.5,
+   "gain_db": -38,
+   "seed": 891
+  },
+  {
+   "sound": "buzz",
+   "t0": 11.424999999999999,
+   "t1": 12.411,
+   "fade_in": 0.06,
+   "fade_out": 0.08,
+   "gain_db": -28,
+   "pan": -0.1,
+   "seed": 892,
+   "args": {
+    "rate": 190.0
+   }
+  }
+ ],
+ "events": [
+  {
+   "t": 3.133,
+   "sound": "blanket_rustle",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.3,
+    "softness": 0.5,
+    "intensity": 0.5
+   }
+  },
+  {
+   "t": 4.201,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 4.381,
+   "sound": "latch_click",
+   "gain_db": -20,
+   "pan": 0.0,
+   "args": {
+    "kind": "close",
+    "bright": 1.3
+   }
+  },
+  {
+   "t": 4.581,
+   "sound": "pop",
+   "gain_db": -24,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.3
+   }
+  },
+  {
+   "t": 4.835,
+   "sound": "knock",
+   "gain_db": -24,
+   "pan": 0.0,
+   "args": {
+    "pitch": 0.7
+   }
+  },
+  {
+   "t": 5.838,
+   "sound": "pop",
+   "gain_db": -26,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.6
+   }
+  },
+  {
+   "t": 6.969,
+   "sound": "flash_swish",
+   "gain_db": -28,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.35,
+    "peak": 0.6
+   }
+  },
+  {
+   "t": 7.319,
+   "sound": "knock",
+   "gain_db": -25,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.2
+   }
+  },
+  {
+   "t": 9.201,
+   "sound": "flash_swish",
+   "gain_db": -29,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.45,
+    "peak": 0.4
+   }
+  },
+  {
+   "t": 11.197,
+   "sound": "knock",
+   "gain_db": -17,
+   "pan": 0.0,
+   "args": {
+    "pitch": 0.6
+   }
+  },
+  {
+   "t": 11.207,
+   "sound": "clunk",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "size": 0.5,
+    "metal": 0.0
+   }
+  },
+  {
+   "t": 11.425,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 11.485,
+   "sound": "phone_buzz",
+   "gain_db": -22,
+   "pan": -0.1
+  },
+  {
+   "t": 11.995,
+   "sound": "wood_snap",
+   "gain_db": -19,
+   "pan": -0.2,
+   "args": {
+    "dur": 0.35,
+    "size": 0.35
+   }
+  },
+  {
+   "t": 12.411,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 13.138,
+   "sound": "latch_click",
+   "gain_db": -20,
+   "pan": 0.0,
+   "args": {
+    "kind": "close",
+    "bright": 1.3
+   }
+  },
+  {
+   "t": 13.581,
+   "sound": "pop",
+   "gain_db": -24,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.3
+   }
+  },
+  {
+   "t": 15.523,
+   "sound": "gold_chime",
+   "gain_db": -27,
+   "pan": 0.0,
+   "args": {
+    "notes": [
+     79,
+     84
+    ],
+    "spacing": 0.07,
+    "vel": 0.2,
+    "dur": 0.45
+   }
+  },
+  {
+   "t": 16.475,
+   "sound": "knock",
+   "gain_db": -17,
+   "pan": 0.0,
+   "args": {
+    "pitch": 0.6
+   }
+  },
+  {
+   "t": 16.535,
+   "sound": "gold_chime",
+   "gain_db": -25,
+   "pan": 0.0,
+   "args": {
+    "notes": [
+     81,
+     86,
+     89
+    ],
+    "spacing": 0.07,
+    "vel": 0.24,
+    "dur": 0.6
+   }
+  },
+  {
+   "t": 17.111,
+   "sound": "latch_click",
+   "gain_db": -21,
+   "pan": 0.0,
+   "args": {
+    "kind": "close",
+    "bright": 1.3
+   }
+  },
+  {
+   "t": 17.311,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 17.811,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 18.311,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 18.811,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 19.311,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 19.811,
+   "sound": "pen_scribble",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "dur": 0.36699999999999733
+   }
+  },
+  {
+   "t": 20.881,
+   "sound": "latch_click",
+   "gain_db": -21,
+   "pan": 0.0,
+   "args": {
+    "kind": "close",
+    "bright": 1.3
+   }
+  },
+  {
+   "t": 22.346,
+   "sound": "pop",
+   "gain_db": -30,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.7
+   }
+  },
+  {
+   "t": 23.417,
+   "sound": "gold_chime",
+   "gain_db": -26,
+   "pan": 0.2,
+   "args": {
+    "notes": [
+     84,
+     88
+    ],
+    "spacing": 0.06,
+    "vel": 0.22,
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 24.047,
+   "sound": "pop",
+   "gain_db": -23,
+   "pan": 0.0,
+   "args": {
+    "pitch": 1.2
+   }
+  }
+ ]
+}

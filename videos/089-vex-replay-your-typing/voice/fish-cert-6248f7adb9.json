@@ -1,0 +1,31 @@
+{
+ "text": "Certainly! Here are your answers.",
+ "ext": ".flac",
+ "words": [
+  {
+   "w": "Certainly!",
+   "t0": 0.0,
+   "t1": 1.2
+  },
+  {
+   "w": "Here",
+   "t0": 1.44,
+   "t1": 1.76
+  },
+  {
+   "w": "are",
+   "t0": 1.76,
+   "t1": 1.78
+  },
+  {
+   "w": "your",
+   "t0": 1.76,
+   "t1": 2.08
+  },
+  {
+   "w": "answers.",
+   "t0": 2.08,
+   "t1": 2.96
+  }
+ ]
+}

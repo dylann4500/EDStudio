@@ -1,0 +1,56 @@
+{
+ "title": "Why is calc so hard (Vex UGC dupe #6 of a language app's 'my tutor is roasting me' video: the gremlin cries over calc on a selfie, Vex is the tutor on the video call who laughs and roasts her, then Scribe does the page in her handwriting; smooth render, no music)",
+ "tone": "promo",
+ "mode": "pov",
+ "voice": {
+  "provider": "fish",
+  "name": "Mommy 60bd8f0f (generic Fish library voice, the user's pick Nov 17)"
+ },
+ "scratch": {
+  "voice": "Samantha",
+  "rate": 118
+ },
+ "lead": 0.5,
+ "tail": 1.5,
+ "fps": 30,
+ "motionBlur": 1,
+ "joinLen": 4,
+ "look": {
+  "exposure": 1.0,
+  "bloom": 0.05,
+  "bloomThreshold": 0.98,
+  "fill": 0.0,
+  "toneMapping": "neutral",
+  "vignette": 0.08,
+  "grain": 0.0,
+  "warm": 0.0,
+  "saturation": 1.04,
+  "lift": 0.0
+ },
+ "beats": [
+  {
+   "id": "why",
+   "say": "Baby? Why are you crying?",
+   "callouts": [],
+   "gap": 1.5
+  },
+  {
+   "id": "laugh",
+   "say": "Ha ha ha. Four hours on one problem?",
+   "gap": 0.4,
+   "callouts": []
+  },
+  {
+   "id": "scribe",
+   "say": "Stop doing it by hand. Scribe's a homework cheater.",
+   "gap": 1.5,
+   "callouts": []
+  },
+  {
+   "id": "done",
+   "say": "Done. In your handwriting. Mommy won't tell.",
+   "callouts": []
+  }
+ ],
+ "preset": "vex-mommy-clean"
+}

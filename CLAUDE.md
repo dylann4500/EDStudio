@@ -862,6 +862,164 @@ videos/NNN-slug/
   `makePixelOverlay(story, { crisp: true, … })` (083, opt-in): every pixel text is scaled up in a canvas (nearest neighbour) and
   shown 1:1, and pops by width/height instead of a scale transform — **turn it on in every new pixel reel**, and check long
   callouts on frames pulled from final.mp4 (`--to 19` renders 0–19 s the full-render way; note it also re-muxes a short final.mp4).
+- **Vex UGC dupe, SMOOTH render + a page POV with her real hands (087, "Let's play: are you cooked?", `videos/087-vex-are-you-cooked`):**
+  the user (Nov 17) wanted a viral creator ad cloned beat for beat "in our animation style" with "the regular, properly rendered goth
+  mommy", NOT the pixel one: no `addPixelPass`, no pixelcaps; `buildDorm` + `makeVroid` as they render (cel + ink). Copy 087 for the
+  next dupe: script.json `"mode": "pov"` (the engine draws no text) + a DOM text layer in shots.js = the reference's creator captions
+  (white rounded boxes, black text, chunks listed per beat with their word counts and asserted against story.beats) + red stickers;
+  the app = a full-frame 1080 × 1920 canvas in `#ui` ("screen recording": icon tap → splash → camera → scan screen with four corners
+  → Keep page → the desk writing the page → a follow-up typed in the docked composer → subject pages swiping → Replay), zoomed like an
+  editor's punch-in (the chrome zooms with the content). **The page POV:** the lens sits where her eyes are (head bone scaled to
+  0.001; `dressGoth`'s wrist cuffs hidden: at 40 cm they read as dark blobs), looking straight down with `camera.up = +z`; her right
+  hand holds the pen with 066's hold kit, but the pen's lean is FIXED (D0: back toward her right shoulder) and the hand's
+  yaw/pitch/roll are SEARCHED once at build (barrel on the base of the index finger, wrist bend, nothing under the page, the hand
+  below-right of the tip): the first cut derived the pen from the hand and it lay sideways over the question. Hold the pen further up
+  (grip 0.066 vs 0.036) while POINTING so the hand stays below the line being read; the user: "make sure the problem itself is
+  pretty visible and the hands are not covering it". A vertical frame over a 20 cm page is 36 cm tall: put a second sheet (a lined
+  notebook) above the workbook or the far desk reads as a black band, and keep the lens centre high enough that her chest stays out
+  of the bottom edge. Handwriting on a `makeSheet({rich})` page with a ≥ 34 px `qFont` needs `at: [120, 160]` (the default 74 px drop
+  wrote the answer over the printed question: the user saw it "bleeding into the question"); check every pen ring against the row
+  above and below. **Chest shape** (user, on the first stills: "a little bit saggy… better shape / perky"): after EVERY pose, tip the
+  two Bust spring roots up (`Euler(-0.26, 0, 0)`), raise them 14 mm and scale them [1.2, 1.13, 1.18] (087 `perk()`; `update()` resets
+  them). **`tools/render.mjs --cam <anything>` hides every mesh above y 2.65** (the engine's ceiling rule) = her whole upstairs room:
+  debug views there are a constant in shots.js (087 `DBG`, swapped in by a scratch script and restored). Reference analysis without
+  downloading the video: TikTok's page data has `video.subtitleInfos` (creator captions with times) and the `<video>` can be seeked
+  and drawn to a canvas contact sheet in the browser pane. The Fish voice "Mommy" `60bd8f0f5bbc462a8fa1686dd81af336` (user's pick,
+  Nov 17; not the older Mommy 5233…): speed 1.15 + tempo 1.12 = 2.6 words/s. `check_voice.py` needs a Python ≤ 3.12 venv
+  (`~/.cache/edstudio/sdxl/bin/python -m venv <scratch>/fw`; no faster-whisper wheel for 3.15).
+  **After the first cut the user said "remove the music"** (a creator-ad dupe plays as voice + foley only: an EMPTY score in make_cues.py,
+  no cute track; `final.mp4` = the no-music cut) **and rejected "a personal tutor": "Fuck no, it's a homework cheater. So just say
+  that outright"** — in Scribe dupes say what it is ("a homework cheater that does the handwriting for you"), no tutor euphemism.
+  **Then: "because there's no more music, just add more momminess in the voice"** → cut 3: the mommy lines back ("baby", "Aww, baby",
+  "Mommy doesn't have to worry", "Mommy won't tell", "Mommy's never cooked"; flirty, never kink) and a softer read: Fish speed 1.08,
+  temperature 0.62, the breaths left in (`breath` −6 dB / keep 0.3, `maxPause` 0.22, `endPad` 0.25), `fish.tempo` 1.15 → 2.3 words/s,
+  60.8 s (tempo 1.06 ran 66.7 s: the q beat dragged). With no music under her, the breathy read carries the reel.
+  **Fish voices sounded "a little metallic / echo-y instead of clean like … on the website" (user, Nov 18, about Fish in general).**
+  The API request was never the problem: `fish_tts` already sends `latency: normal`, 192 kb/s MP3 at 44.1 kHz, `s2.1-pro`, and the API's
+  own defaults are `chunk_length` 300 + `condition_on_previous_chunks` true. What differs from the website is OUR chain: (1) every take
+  was time-stretched (`fish.tempo` 1.12–1.2 = ffmpeg `atempo`, on top of Fish's own `prosody.speed` 1.08–1.2): a phase-vocoder stretch
+  rings on a breathy voice; (2) `maxPause` squeezes + the `breath` gate chop the room tone between words; (3) the mix compressed the
+  voice 3:1 with a +2 dB presence boost; (4) the copies the user actually hears were ffmpeg's built-in AAC at 64 kb/s (preview) and
+  96 kb/s (upload), which smears sibilants and breath. Cut 4's recipe = **the take as Fish makes it**: no `preset`, `"fish": {speed 1.0,
+  tempo 1.0, temperature 0.7, "format": "wav"}` (narrate.py, opt-in: raw PCM from Fish stored as FLAC), no breath gate, `maxPause 0.45`
+  with `pauseFloor −42` (cuts only true silence), `endPad 0.35`; mix: voice comp 1.8:1, no presence boost; `preview-copy.sh` /
+  `upload-copy.sh` now encode audio with Apple's `aac_at` at 96 / 160 kb/s. `tools/presets.json` → voice preset **`vex-mommy-clean`**.
+  The price is pace: this voice reads 1.75 words/s untouched (115 words = 65 s), so write ≤ 115 words, no "..." (each one cost
+  ~1 s), and never read out more than you must. It also fixed the "weird inflections": those were the lowered temperature + the
+  squeezed pauses, not the voice. More allure = let her breathe (keep the sighs, an "Mmm." before the last line), not more processing.
+  The user's verdict on cut 4: good, but "talks a little bit slow… speed it up a tiny bit" → cut 5 = the SAME takes with `fish.tempo` 1.06
+  (one light pass; tempo is not in the take's cache key, so nothing is re-voiced): 61.4 s, 1.88 words/s. Stay at or under ~1.06.
+- **Vex UGC dupe #2, a two-at-a-table "which one are you" meme + a hideous foil (088, `videos/088-vex-which-one-are-you`, copy it):** the
+  user (Nov 18) picked the Cal AI meme and asked for "goth mommy thriving" on the right and "some super chopped, fat, ugly woman, flies
+  around her, greasy hair… comically hideous" on the left = Scribe vs no Scribe. Reference beats (19.8 s, music only): a static wide of
+  a table with a text label over each head (one over the EMPTY seat), the second person walks in at 1.4 s, a top-down of the phone in
+  the hand under "Tracked with <app>", back to the wide where the other one stares. A music-led meme has no creator captions: its page
+  data's `subtitleInfos` is machine gibberish, so read the beats off the canvas contact sheet. Ours keeps 087's rules (no music, the
+  Mommy voice, "a homework cheater") and adds a spoken line per beat (37 words = 22.6 s on `vex-mommy-clean`, 1.66 words/s).
+  Kit in its shots.js: `makeGremlin()` (a blob on a hip pivot: stained hoodie canvas, three chins, uneven bloodshot eyes with heavy
+  lids + bags, a monobrow, buck teeth + drool, acne, a receding greasy cap + limp strings + a bun, hoop earrings, two-bone arms solved
+  onto table targets, a pencil that snaps; `set(t, {scribble, look, headYaw, jaw, bulge, twitch, plant})`, `plant` = the faceplant), 8
+  flies (bodies + flapping wing discs orbiting her head, scattering on the faceplant), stink-line planes that face the lens, a paper
+  burst; 086's `buildStacks` library with every bank on as a bright smooth-render set (hide its own table/props by position, warm the
+  hemi: `0xfff1e2`); head labels = DOM text placed by projecting a world point AFTER `setCamera` + `camera.updateMatrixWorld()`.
+  **Vex seated at a table:** root y = `TABLE_Y + 0.265 − standing shoulder y` (the top just under her chest), thighs aimed forward
+  (`aim: leftUpperLeg [0.1, −0.1, 1]`…), legs hidden by a table that runs past the bottom of the frame (it must: a 1.45 m deep table
+  left a band of floor under it). **A phone in her hand in three poses** (`holdPhone` + `placePhone`): give the hold the phone's
+  centre, screen normal and up; the palm target is the phone's BACK (`C − N·(t/2 + 3 mm)`), 087's `holdPose` solves the arm + twist,
+  then the phone is placed FROM the hand's bones (`palm + N·(t/2 + 3 mm)`: subtracting the palm point's own 12 mm offset again sank
+  the phone into the hand, so the hand rendered ON TOP of the screen). In the top-down POV the palm sits under the phone's lower-left
+  with the thumb straight (curl 0.04) and fingers almost flat (0.05–0.09): any more curl wraps the fingertips over the page on screen.
+  Lessons: (1) two people side by side fill a vertical frame only from ~2.9 m at fov 50 (±0.76 m): seat them 0.9 m apart and let the
+  wide one crop at the edge; anything on the near half of the table must sit within ±0.4 m of the centre line to be in frame. (2) A
+  foil in an olive hoodie with yellow-green skin read as an ogre; a pasty skin + a pink hoodie + eyeshadow lids + lipstick + hoops
+  read as a (hideous) woman at once. (3) Give the foil 2–3 close angles (face, hands on the paper, the stare): in the wide her
+  features are 40 px. (4) The app's page view at zoom 1.5 cut the right-hand working off the frame; 1.2 centred on the page keeps
+  every line whole. (5) Clean Fish takes arrive as FLAC in `voice/`; reuse a whisper venv with `ls -d /private/tmp/claude-501/*/*/scratchpad/fw2`.
+- **Vex UGC dupe #3, a reaction + a screen filmed off a laptop (089, `videos/089-vex-replay-your-typing`):** the reference (a teacher's
+  15 s ad for an AI-writing checker, music only) = a facepalm selfie, then her laptop filmed by hand (a student's essay → the checker's
+  panel → a playback where whole paragraphs land at once), under ONE pov text the whole way. Ours: Vex the TA replays the gremlin's
+  pasted problem set on a made-up course site ("Certainly! Here are your answers…" selected and deleted), a zero, a 1 s cutaway of the
+  gremlin getting the notification (088's library parked at x 300), then a scanned HANDWRITTEN page with "no typing history", and
+  Scribe's own Replay writing that page (the product rhymes with the reference's playback). Copy from its shots.js: a **laptop whose
+  screen is a 2000 × 1250 canvas** + `lapCam(t, cx, cy, d)` (a hand-held lens aimed at a canvas point from d m, a little off the
+  normal, with sway and impact kicks; d 0.5 at fov 36 shows ~1,100 canvas px across the frame, so lay the content out in the left
+  1,150 px at ≥ 36 px type; aim at canvas y ≈ 930 so the screen's top meets the frame's top and the keyboard fills the bottom third,
+  where the pov text and captions sit); `forehead()` = her palm on her forehead by IK (target = the eye midpoint + (−0.018, 0.088,
+  0.088), palm normal back at her head, fingers up) — hide `dressGoth`'s hair shades and that wrist's spiked cuff while the hand is up
+  (the cuff read as a black patch over her eye) and blend the arm back to rest with an outward bump or the wrist crosses her face;
+  a DOM push-notification banner over a cutaway; stamps that slam on a canvas with a camera kick. Lessons: a blank replay page was
+  2 s of nothing until a big grey clock ("11:41 PM · nothing typed for 27 min") rolled on it; hide a persistent pov text while the
+  lens is in on a line you want read; and a scripted replace that added `// comment` after a comma swallowed the next declaration
+  AGAIN (`const p1 = …, // note  p2 = …`): never put a comment inside a multi-declaration line.
+  **089 cut 2 (user, Nov 18): "the caught case… it's not related to Scribe… there's a more opposite case that's more relevant to the
+  product"** — in a Scribe dupe the foil must fail at what Scribe does. The typing replay became a made-up "Handwriting check": the
+  gremlin's "handwritten" page is a FONT (a card slides three e's cut from the page into one letter; "[free-body diagram: unable to
+  draw]"), and the other page matches the student's in-class quiz because Scribe wrote it in their handwriting. **Vex in a teacher
+  outfit** (user: "put her in a teacher outfit with cute glasses, doesn't always have to be in a bikini"; then "unbutton the shirt a
+  tiny bit more", "shouldn't the hair be on top of the glasses?"): `dressTeacher(VEX, atlasURL)` in its shots.js paints a pinstripe
+  blouse (open in a V to mid-bust, x 1024 ± 106 at the collar down to y 586), rolled sleeves and a black skirt on the 2048² body atlas
+  AFTER the model loads, then uses SKIN WEIGHTS in UV space to give the hands their skin back (the hand islands sit inside the torso
+  strip's bounding box: a plain rectangle painted the backs of her hands white) and to extend the skirt over the top 23 cm of each
+  thigh. UV map (DBG 'uv' grid): front torso x 768–1280 (centre 1024), back x 512–768 + 1280–1536 meeting at the strip's ends, her
+  right arm = the left column, shoulder → wrist = y 0 → 1000. A cream blouse on her skin tone read as more skin (cooler white +
+  pinstripes fixed it); 3-D collar flaps under the choker read as metal spikes (paint the collar). **Glasses** = torus rims on the
+  head bone at the eye bones' midpoint + 0.086 m forward, 0.014 down, centres at ± (half the eye spacing + 0.016), R = 0.56 × the eye
+  spacing: at +0.10 they float in FRONT of her fringe (wrong layering), at +0.074 they are inside her face; hide `dressGoth`'s hair
+  shades, hip ties and bandeau charm for this look. `tools/render.mjs` once failed its mux with "Error writing trailer… Input/output
+  error" while three stills ran beside it: `final.mp4` was unreadable ("moov atom not found"); re-run the render alone.
+- **Lecture hall + a phone-POV shot-for-shot clone (090, "No AI??", `videos/090-vex-no-ai`; Vex UGC dupe of a 45.6M-view study-app ad):**
+  the user: "when I say clone, I mean clone: copy the camera movements, camera angles, setting, everything". The whole reel is ONE seat:
+  the camera never moves, the phone's ZOOM does (fov 58 → 21 on the professor → 58 → a tilt down → 23 → 9 on a classmate's laptop, then
+  one cut to a second lens position at fov 8.6), with a small handheld sway scaled by the fov. All in shots.js (copy it): a tiered hall
+  (`TIER(r)`, `rowZ(r)`: 0.16 m per row), a blackboard whose chalk strokes are a canvas path revealed by length (`drawBoard(p)`; her writing
+  arm is aimed at the chalk point: measure the shoulder, then aim), projection screens with a made-up crest, a demo bench + a toy robot
+  arm, ~35 seated `makePerson` students in carriers at their tier with stock laptops, `makeLaptop(tex)` (screen plane = any canvas), a
+  browser-chrome + made-up course site ("ClassHub") + our own Scribe desk drawn on the classmate's 1440 × 900 screen. Lessons: (1) the
+  classmate must sit BESIDE the sightline, not on it: seated in front of her laptop her head and shoulder filled a third of the frame, so
+  she sits 30 cm left of it and her typing hands are their own props on the keyboard (sleeves running off-frame toward her) — the toy
+  rig's arms can't reach sideways; (2) put the thing the lens ends on (the handwritten page) on the side of the screen AWAY from her
+  shoulder; (3) a page inside a laptop UI needs ≥ 540 px of the 1440 canvas to be readable at fov 9; (4) DOM emoji (😭 🤦‍♀️) do render in
+  headless Chrome on this Mac, canvas emoji still don't; (5) the reference's soundtrack was a commercial song: ours has none — her
+  line comes from the front of the hall via narrate.py `cast` + `fx: "far"`; (6) Vex wears the TEACHER outfit here, not the bikini (user:
+  "put vex in the mommy teacher outfit instead of bikini"): `engine/vexwear.js` `dressTeacher(VEX, bodyUrl)` + `teacherLook(VEX, GOTH)`
+  (a blouse + skirt painted on the body atlas by UV region and skin weights, round glasses; written for 089 by another session).
+  **Finished mommy reels also go to Google Drive → "scribe stuff" → "3 - scribe mommy"** (mp4 + caption .txt; the connector takes
+  captions but rejects a 9.5 MB mp4: use the Chrome relay in the memory note `drive-scribe-stuff`).
+- **Lecture hall again, from the row behind: brainrot | Scribe on one laptop (091, `videos/091-vex-college-isnt-real`, a fork of 090):** the
+  user picked a note-taking app's 12.5 s hall ad ("college literally isn't real anymore😭", 29.5M) and asked for "brainrot… degenerate
+  stuff" on one side and Scribe doing the homework on the other, "as close as possible". Same seat as 090, three pinch-zooms
+  (`SHOTS = [[t0, look0, look1, fov0, fov1]…]`, a 0.2 s ease between them instead of hard cuts): **the opening must be WIDE (fov 64 → 47):
+  that is what puts the slouched student's head + headphones in the lower-left like the reference; at fov 31 he was just a white blob
+  at the frame's edge** (render one fov-72 debug frame from the seat before framing anything). Then fov 21 (laptop + his phone), fov 17
+  (the whole screen: both halves), fov 6.5 (the page alone, edge to edge: at fov 8 the Scribe panel's cut-off words lined the left
+  of the frame; scale the handheld sway down to 0.2 below fov 10 or the page drifts out). Kit added in its shots.js: `drawRot()` =
+  made-up brainrot on a canvas (an endless runner "RAIL DASH" over a slot machine "MEGA SPIN" with a falling balance), `drawPhone()`
+  = a vertical feed (a dancing cat, like/comment column), a propped phone prop, headphones + a hood on a `makePerson`, Vex
+  lecturing (pointing at the slide with her left arm, then at the board). The persistent text goes where the reference has it (y 0.69,
+  on his hoodie); the closing text sits ABOVE the page (y 0.125), not across the handwriting. A 15 s reel's upload copy at the
+  usual 9.4 MB budget is pointless: 7.1 MB (3,600 kb/s HEVC) is under the Drive connector's limit, so the same file goes to
+  exports/TO-UPLOAD and to Drive with `create_file` + a file reference. Background typing must sit in the gaps between her words
+  (`free(t, d)` in make_cues.py) or synth's onset check flags every burst as masked.
+- **A live video call on a phone prop + date your references (093, `videos/093-vex-tutor-roast`, Vex UGC dupe #6):** the user (Nov 18):
+  "these are all old UGC though, from like 2023, can you find ones from 2026 that also did really well". Nearly every row in
+  docs/reference/ugc-hits.md was 2022–2025: **a TikTok id's top 32 bits are its post time (`id >> 32` = unix seconds): date every
+  reference before offering it** (the doc now has a 2026-only table; breakdown libraries like ugcmaxx.com and viral.app name dated
+  videos; a creator's Popular tab works in the browser pane but TikTok stops serving profile grids after ~3 quick loads). The pick:
+  a language app's "my tutor is roasting me" (a fake-crying selfie under a small top text, her phone on the desk with the app's animated
+  tutor glaring → "HAHAHA" → correcting her, the selfie again). Ours: the gremlin cries over calc, **Vex is the tutor on the call**,
+  then Scribe slides up over the call and writes the page (the call pops back as a corner tile). Vex is a person on a call with our
+  own plain call UI, never presented as a feature of Scribe. How: **render the caller into a `WebGLRenderTarget` every frame** (540 ×
+  1152, HalfFloat, 4 samples; her dorm visible + the library hidden for that pass, her own selfie lens `cam2`, then swap the roots
+  back for the main camera) and show `RT.texture` on a plane on a phone lying on the table; a second transparent canvas plane 0.6 mm
+  above carries the UI; z-order by position (video under the UI during the call, above it as the tile). Film the phone straight down
+  from 0.285 → 0.2 m with `up` = the phone's top. Gremlin additions in its `makeGremlin`: `tears`, `snot` (a bubble that grows and
+  pops), `palm` (her hand to her temple: at the forehead's centre the mitt covered her whole face). Keep the video full-screen under
+  the rising app sheet and pop the tile in after: shrinking it early showed the black bezel. A laugh = VRoid `happy 0.85` + head back
+  + a 46 rad/s shoulder bob (her resting face still never uses `happy`).
+  **093 cut 2 (user: "make the gremlin cry uglier, like the sound… a weird ogre creature, disgusting"):** the dog `whimper` was far too
+  cute. `audio/synth.py` gained `ugly_cry` (kinds wail / blubber / hic / snort / sniff / gurgle / blow: audio/README.md); the reel
+  now bawls on frame 1, hiccups and snorts in Vex's pauses, blubbers under her lines, and ends on a nose-blow honk into her sleeve
+  after the bubble pops (`palm` + `palmAt` at the nose, lids shut, two head pushes; `sob` heaves her whole bulk).
 - **Deep-space dish station + a toy 1977 probe (079, Vex "Voyager 1 one light-day away" explainer, pixel look):**
   `engine/sets/dishstation.js` `buildDishStation(studio)` = a desert antenna complex at dusk (she stands on a gravel VISITOR OVERLOOK
   at the origin facing +z: camp table `S.table` with a portrait tablet group `S.tablet` (screen faces +z — add your screen mesh), a
