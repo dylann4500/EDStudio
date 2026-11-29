@@ -27,6 +27,8 @@ Claude Code writes, builds, renders, checks and publishes faceless short-form vi
 
 </div>
 
+**Making a "goth mommy" (Vex) Scribe reel?** Start with [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md).
+
 ## What it is
 
 Each video is a Three.js (or Canvas 2D) scene that headless Chrome renders frame by frame, in one of ten animation styles

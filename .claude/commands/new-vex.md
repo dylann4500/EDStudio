@@ -9,6 +9,7 @@ the video. Everything she needs is in the repo: the model `videos/054-goth-tutor
 `vex-body2.png`, `engine/vroid.js` (posing, faces, lip-sync, `dressGoth`), `engine/pixel.js` + `engine/pixelcaps.js`, the
 sets (`engine/sets/*`, `engine/build/dorm.js`, `feast.js`, …), `engine/build/scribe.js` (the app screens + handwriting), the
 voice/music presets in `tools/presets.json`, and 17 shipped Vex reels (054, 064–083) to copy from. Rules live in three places — read them first:
+- **docs/MOMMY-REELS.md** (the short start-here page for mommy / UGC-dupe reels: what is in the repo, which finished reel to fork, the commands).
 - **CLAUDE.md** → "Scribe lane defaults" + every Engine-cheat-sheet paragraph that mentions Vex (054 → 083: the VRoid model,
   064–067 faces/breath, 066 hold kit, 071 lighter persona, 072/076/077 explainers, 078 squats + `frac` face framing, 079–083).
 - **docs/lanes/scribe.md** (voices, music, captions, what's off-limits, which Scribe features are already used).
