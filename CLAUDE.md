@@ -1629,3 +1629,8 @@ rules above apply (no HUD/captions/question card; 16:9 4K by default). **Start w
 `python3 films/_template/tools/new_film.py <slug>`, never edit the template in place. Scans are shared in `films/_assets/`
 (gitignored); one Blender renders locally at a time (`tools/film.py` takes a lock). `films/avalon/` ("The Night Shift", the
 user's Avalon launch film, Nov 19–20) stays out of git (films/.gitignore); its lessons are in docs/FILMS.md.
+**Animated love-story reels** (vertical 1080×1920, ~3–3.5 min, a stylized toon look + ElevenLabs narration; Dec 2026:
+"Good Morning, June", "The Someday Jar", "Circled") are films too: **read `docs/LOVE-STORY.md`** (every rule and
+preference: realistic stories narrated by the hero from the future, opening "In this town"; Adam +3.5 semitones by
+resampling only; tight gaps; an unbroken music edit; warm single-key light; one-word captions; product plugs; render
+costs) and start with **`/new-love-story`**. The character kit is `films/_toon/`; each reel's own folder stays out of git.
