@@ -143,10 +143,22 @@ def vee_neck(m, shirt):
     both = nt.nodes.new("ShaderNodeMath"); both.operation = "MULTIPLY"
     nt.links.new(lt.outputs[0], both.inputs[0]); nt.links.new(fr.outputs[0], both.inputs[1])
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+    mix.name = "vee"
     mix.inputs["A"].default_value = base
     mix.inputs["B"].default_value = (*C.rgb(shirt), 1)
     nt.links.new(both.outputs[0], mix.inputs["Factor"])
     nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
+
+
+def top_color(m, col):
+    """Recolour a top's material. After vee_neck() the Principled Base Color is fed by the V mix, so setting it does
+    nothing (June's kitchen-years cardigan stayed the old colour): set the mix's A input instead."""
+    rgba = (*C.rgb(col), 1) if isinstance(col, str) else tuple(col)
+    v = m.node_tree.nodes.get("vee")
+    if v is not None:
+        v.inputs["A"].default_value = rgba
+    else:
+        m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = rgba
 
 
 # ───────────────────────────── outline shells ─────────────────────────────
@@ -286,6 +298,9 @@ def eye_shapes(a=0.082, b=0.148):
         "happy": arc(0.055, dy=-0.030),                            # an arch: laughing eyes
         "sad": (lambda x: (a * x, 0.0), lambda x: min(b * _env(x), b * (0.62 - 0.42 * x)), lambda x: -b * 0.9 * _env(x)),
         "squint": (lambda x: (a * 1.05 * x, -0.008), lambda x: b * 0.42 * _env(x), lambda x: -b * 0.55 * _env(x)),
+        "tiny": (lambda x: (a * 0.55 * x, 0.008), lambda x: b * 0.34 * _env(x), lambda x: -b * 0.34 * _env(x)),   # round pinpricks
+        "pop": (lambda x: (a * 1.30 * x, 0.010), lambda x: b * 1.34 * _env(x), lambda x: -b * 1.26 * _env(x)),   # a cartoon take
+        "angry": (lambda x: (a * x, -0.004), lambda x: min(b * _env(x), b * (0.62 + 0.42 * x)), lambda x: -b * 0.88 * _env(x)),
     }
 
 
@@ -297,19 +312,31 @@ def brow_shapes(L=0.090, w=0.027):
         "up": mk(0.036, 0.0, 0.050),
         "sad": mk(0.004, 0.042, 0.014),           # inner end up (the tilt sign was reversed: K07's "sad" rendered angry)
         "angry": mk(0.006, -0.045, -0.014),       # inner end down
+        "worried": mk(0.010, 0.060, 0.042),       # both up, inner ends highest: fear, pleading, heartbreak
+        "furrow": mk(0.002, -0.028, -0.030),      # pulled down and together: confusion, concentration, holding back tears
+        "arch": mk(0.055, 0.0, 0.034),            # a high arch (use on ONE side for a sceptical or teasing look)
     }
 
 
 def mouth_shapes():
+    # Dec 13: every open shape about 1.4-1.8x bigger than the first cut (the user: "the faces are too static"; at phone
+    # size the old laugh and gasp were dots). Lines (smile, frown, smirk) are longer and curve more. Then the takes again
+    # (o, gasp, scream, laugh ~1.4x): on Milo's big head in a close-up the "You knew?!" scream was still 9 % of the face.
     st = lambda w: (lambda x: w * _env(x, 0.4), lambda x: -w * _env(x, 0.4))
     return {
-        "smile": (lambda x: (0.070 * x, 0.028 * x * x - 0.012), *st(0.0105)),
-        "flat": (lambda x: (0.040 * x, 0.0), *st(0.008)),
-        "o": (lambda x: (0.024 * x, 0.0), lambda x: 0.031 * _env(x), lambda x: -0.031 * _env(x)),
-        "open": (lambda x: (0.050 * x, 0.010 * x * x), lambda x: 0.010 * _env(x, 0.3), lambda x: -0.052 * _env(x)),
-        "frown": (lambda x: (0.050 * x, -0.020 * x * x + 0.006), *st(0.0085)),
-        "grin": (lambda x: (0.072 * x, 0.030 * x * x - 0.012), lambda x: 0.007 * _env(x, 0.3), lambda x: -0.050 * _env(x)),
-        "wobble": (lambda x: (0.052 * x, -0.016 * x * x + 0.004 + 0.004 * math.sin(9 * x)), *st(0.009)),
+        "smile": (lambda x: (0.080 * x, 0.040 * x * x - 0.016), *st(0.0125)),
+        "flat": (lambda x: (0.042 * x, 0.0), *st(0.0095)),
+        "o": (lambda x: (0.046 * x, 0.0), lambda x: 0.062 * _env(x), lambda x: -0.070 * _env(x)),
+        "open": (lambda x: (0.060 * x, 0.012 * x * x), lambda x: 0.012 * _env(x, 0.3), lambda x: -0.072 * _env(x)),
+        "frown": (lambda x: (0.060 * x, -0.030 * x * x + 0.010), *st(0.0105)),
+        "grin": (lambda x: (0.084 * x, 0.038 * x * x - 0.014), lambda x: 0.008 * _env(x, 0.3), lambda x: -0.068 * _env(x)),
+        "wobble": (lambda x: (0.060 * x, -0.020 * x * x + 0.005 + 0.006 * math.sin(9 * x)), *st(0.011)),
+        "scream": (lambda x: (0.135 * x, 0.022 * x * x), lambda x: 0.055 * _env(x, 0.4), lambda x: -0.300 * _env(x)),
+        "gasp": (lambda x: (0.086 * x, 0.0), lambda x: 0.118 * _env(x), lambda x: -0.160 * _env(x)),
+        "laugh": (lambda x: (0.140 * x, 0.060 * x * x - 0.020), lambda x: 0.010 * _env(x, 0.3), lambda x: -0.205 * _env(x)),
+        "smirk": (lambda x: (0.070 * x, 0.022 * x * x + 0.024 * x - 0.010), *st(0.0115)),      # the viewer's-right corner up
+        "smirk_l": (lambda x: (0.070 * x, 0.022 * x * x - 0.024 * x - 0.010), *st(0.0115)),    # the viewer's-left corner up
+        "pout": (lambda x: (0.020 * x, -0.004), lambda x: 0.017 * _env(x), lambda x: -0.020 * _env(x)),
     }
 
 
@@ -748,9 +775,25 @@ class Char:
                    for k, v in drop.items()}
             self.drops[side + "rim"] = Feature("%s_droprim%s" % (n, side), dp, R, sg * (EYE_U + 0.045), EYE_V - b - 0.02, 0, rim,
                                                C.mat("tearrim", "#4F8EC2", rough=0.3), cols=12, rows=2, lift=EPS * 2.2)
-        self.mouth = Feature(n + "_mouth", head, R, 0.0, -0.335 if s.get("mustache") else -0.320, 0, mouth_shapes(), ink, cols=30, rows=4)
-        if s.get("blush"):
-            bl = soft_disc_mat("blush", "#FF8E8E", alpha=0.5)
+        # lift 0.012 R: shape keys move vertices in straight lines, so a PARTLY open or mixed big mouth (scream + gasp)
+        # cuts a chord through the sphere and the head showed through as white specks; floating 2 mm above the skin covers it
+        self.mouth = Feature(n + "_mouth", head, R, 0.0, -0.335 if s.get("mustache") else -0.320, 0, mouth_shapes(), ink, cols=30, rows=6, lift=0.012)
+        if True:                                           # every face can blush; base gain 1 if drawn with blush, else 0
+            self.blush_base = 1.0 if s.get("blush") else 0.0
+            bl = soft_disc_mat("blush_" + n, "#FF8E8E", alpha=0.5)
+            nt = bl.node_tree
+            g = nt.nodes.new("ShaderNodeValue")
+            g.name = "gain"
+            g.outputs[0].default_value = self.blush_base
+            mixn = next(nd for nd in nt.nodes if nd.type == "MIX_SHADER")
+            ramp = next(nd for nd in nt.nodes if nd.type == "VALTORGB")
+            mul = nt.nodes.new("ShaderNodeMath")
+            mul.operation = "MULTIPLY"
+            mul.use_clamp = True
+            nt.links.new(ramp.outputs["Color"], mul.inputs[0])
+            nt.links.new(g.outputs[0], mul.inputs[1])
+            nt.links.new(mul.outputs[0], mixn.inputs["Fac"])
+            self.blushmat = bl
             self.blush = [disc("%s_blush%d" % (n, sg), head, R, sg * 0.40, -0.205, 0.075, bl) for sg in (1, -1)]
         if s.get("freckles"):
             fm = matte("freckle", "#B5704F", rough=0.7)
@@ -926,6 +969,8 @@ class Char:
                 B.prop(key, 'key_blocks["%s"].value' % nm)
         for h in self.hulls:
             B.prop(h, 'modifiers["push"].strength')
+        if getattr(self, "blushmat", None) is not None:
+            B.prop(self.blushmat.node_tree, 'nodes["gain"].outputs[0].default_value')
         for limb in list(self.arms.values()) + list(self.legs.values()):
             if limb.line:
                 for i in range(5):
@@ -942,7 +987,11 @@ class Char:
           hand_L / hand_R: root-local hand target (x, y, z); pole_L / pole_R: elbow direction; palm_L/R: hand 'up' hint
           foot_L / foot_R: root-local ankle target; knee pole is forward
           eyes {name: w}, brows {name: w}, mouth {name: w}, blink 0..1, talk 0..1, gaze (du, dv) rad, brow_lift (rad)
-          blush 0..1
+            eyes: open wide half closed happy sad squint tiny pop angry   eyes_L / eyes_R: one eye only (a wink: eyes_L={"happy": 1})
+            brows: neutral up sad angry worried furrow arch     brows_L / brows_R: one side only (L = the character's left)
+            mouth: smile flat o open frown grin wobble scream gasp laugh smirk smirk_l pout
+            vis {shape: w}: the talking shape (perf.Talk.mouth gives it per syllable); brow_lift_L / _R
+          blush -0.6..1 (0 = the drawn cheeks, 1 = bright red), head_sq (+ squash, - stretch), tears 0..1, drop_L/R 0..1
         cam = the camera object (its distance sets the outline width)."""
         s = self.s
         x, y = P.get("pos", (0.0, 0.0))
@@ -973,6 +1022,8 @@ class Char:
             hy += math.atan2(loc.y, loc.x)
             hp += -math.atan2(loc.z, math.hypot(loc.x, loc.y))
         self.headpivot.rotation_euler = (hr, hp - lean * 0.6, hy)
+        hs = P.get("head_sq", 0.0)                         # + squashed (a flinch, a hit), - stretched (a take, a gasp)
+        self.headpivot.scale = (1 + 0.5 * hs, 1 + 0.5 * hs, 1 - hs)
         # torso frame (root-local) for the shoulders and hips
         M = Matrix.Translation(self.hip.location) @ self.hip.rotation_euler.to_matrix().to_4x4()
         for side, sg in (("L", 1), ("R", -1)):
@@ -1015,16 +1066,16 @@ class Char:
 
     def _pose_face(self, P):
         blink = clamp(P.get("blink", 0.0))
-        eyes = dict(P.get("eyes", {}))
-        if blink > 0:
-            for k in list(eyes):
-                eyes[k] *= (1 - blink)
-            eyes["closed"] = max(eyes.get("closed", 0.0), blink)
         for side in ("L", "R"):
+            eyes = dict(P.get("eyes_" + side, P.get("eyes", {})))      # eyes_L / eyes_R: one eye only (a wink)
+            if blink > 0:
+                for k in list(eyes):
+                    eyes[k] *= (1 - blink)
+                eyes["closed"] = max(eyes.get("closed", 0.0), blink)
             self.eyes[side].set(eyes)
             closed = eyes.get("closed", 0) + eyes.get("happy", 0)
-            self.glints[side].set({"hide": clamp(closed * 1.6 + eyes.get("half", 0) * 0.4)})
-            self.brows[side].set(P.get("brows", {}))
+            self.glints[side].set({"hide": clamp(closed * 1.6 + eyes.get("half", 0) * 0.4 + eyes.get("tiny", 0) * 1.2 + eyes.get("angry", 0) * 0.3)})
+            self.brows[side].set(P.get("brows_" + side, P.get("brows", {})))
         tears = clamp(P.get("tears", 0.0))
         for side in ("L", "R"):
             self.wells[side].set({"show": tears})
@@ -1038,12 +1089,15 @@ class Char:
         du, dv = P.get("gaze", (0.0, 0.0))
         for side in ("L", "R"):
             self.pivots["eye" + side].rotation_euler = (0, -dv, du)
-            self.pivots["brow" + side].rotation_euler = (0, -P.get("brow_lift", 0.0) - dv * 0.3, du * 0.25)
+            self.pivots["brow" + side].rotation_euler = (0, -P.get("brow_lift", 0.0) - P.get("brow_lift_" + side, 0.0) - dv * 0.3, du * 0.25)
         m = dict(P.get("mouth", {"smile": 0.0}))
         talk = clamp(P.get("talk", 0.0))
         if talk > 0:
             for k in list(m):
                 m[k] *= (1 - talk * 0.85)
-            m["open"] = m.get("open", 0) + talk * 0.75
-            m["o"] = m.get("o", 0) + talk * 0.25
+            vis = P.get("vis") or {"open": 0.75, "o": 0.25}        # the talking shape for this syllable (perf.Talk.mouth)
+            for k, w in vis.items():
+                m[k] = m.get(k, 0) + talk * w
         self.mouth.set(m)
+        if getattr(self, "blushmat", None) is not None:
+            self.blushmat.node_tree.nodes["gain"].outputs[0].default_value = clamp(self.blush_base + 1.6 * P.get("blush", 0.0), 0.0, 2.6)

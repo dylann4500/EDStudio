@@ -5,6 +5,12 @@
     python3 tools/farm_ssh.py setup                     install Blender 5.2.1 (and the libraries it needs) on every machine
     python3 tools/farm_ssh.py render <tag> [--sets a,b] [--shots S01,S02] [--pct 100] [--samples 0] [--chunk 8] [--redo]
     python3 tools/farm_ssh.py cost                      machine time and money this film has used on the SSH farm
+    render also takes --persist (keep scene data between frames: ~1.5x faster; spot-check faces), --threshold 0.04 and
+    --bounces 7,4,4,6 (passed to Blender as they are).
+    More machines on the same frames: a second run with FARM_HOSTS=farm_hosts_b.json (its own ledger:
+    FARM_LEDGER=out/farm_ssh_ledger_b.json) and FARM_REVERSE=1 (it starts at the other end; FARM_ROTATE=0.5 starts
+    mid-queue). Every run skips frames already pulled before each chunk. Two Blender jobs on one GPU = two hosts with
+    the same address and different "workdir"s (about 1.6x the throughput on an L40S).
 
 The machines are listed in farm_hosts.json in the film's folder (NOT in git: it holds addresses and key paths). Copy
 farm_hosts.example.json and fill it in:
@@ -49,10 +55,17 @@ import timeline as tl  # noqa: E402
 FILM = os.path.basename(ROOT)
 BLENDER_VERSION = "5.2.1"
 BLENDER_DIR = "blender-%s-linux-x64" % BLENDER_VERSION
-BLENDER_URL = "https://download.blender.org/release/Blender5.2/%s.tar.xz" % BLENDER_DIR
-HOSTS_FILE = os.path.join(ROOT, "farm_hosts.json")
-LEDGER = os.path.join(ROOT, "out", "farm_ssh_ledger.json")
-CODE = ["./timeline.py", "./blender", "./tools/render_blend.py"]          # what a machine needs besides the built sets
+# download.blender.org answers 403 to cloud machines (seen from AWS, Dec 2026): try its mirrors after it
+BLENDER_URLS = [m + "/release/Blender5.2/%s.tar.xz" % BLENDER_DIR for m in (
+    "https://download.blender.org", "https://mirrors.ocf.berkeley.edu/blender", "https://mirror.clarkson.edu/blender",
+    "https://ftp.nluug.nl/pub/graphics/blender")]
+HOSTS_FILE = os.environ.get("FARM_HOSTS") or os.path.join(ROOT, "farm_hosts.json")       # FARM_HOSTS: a second run on other machines
+LEDGER = os.environ.get("FARM_LEDGER") or os.path.join(ROOT, "out", "farm_ssh_ledger.json")
+PERSIST = "--persist" in sys.argv          # drafts: keep scene data between frames (fast on CPU; finals re-sync every frame)
+# extra render_blend.py options passed through as they are (e.g. --threshold 0.04: the side-by-side test's setting D)
+EXTRA = "".join(" %s %s" % (k, sys.argv[sys.argv.index(k) + 1]) for k in ("--threshold", "--bounces") if k in sys.argv)
+# what a machine needs besides the built sets (edit.json: a film whose timeline reads its voice edit)
+CODE = [c for c in ["./timeline.py", "./edit.json", "./blender", "./tools/render_blend.py"] if os.path.exists(os.path.join(ROOT, c))]
 LOCAL_BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 PRINT = threading.Lock()
 
@@ -105,7 +118,7 @@ class Host:
         return p.returncode, out
 
     def rsync(self, args):
-        cmd = ["rsync", "-az", "--exclude", "__pycache__", "--exclude", "*.blend1"]
+        cmd = ["rsync", "-az", "--exclude", "__pycache__", "--exclude", "*.blend1", "--exclude", "*.precalm.blend", "--exclude", "calm.stamp"]
         if not self.local:
             cmd += ["-e", " ".join(["ssh"] + [shlex.quote(x) for x in self.ssh_opts()])]
         return subprocess.run(cmd + args, cwd=ROOT, capture_output=True, text=True)
@@ -135,7 +148,7 @@ class Host:
         out = "frames/%s/%s" % (tag, set_name)
         cmd = "cd %s && mkdir -p %s && %s -b build/%s/%s.blend -P tools/render_blend.py -- --frames %s --out %s --pct %d%s" % (
             shlex.quote(self.workdir), out, shlex.quote(self.blender), set_name, set_name, ",".join(map(str, frames)), out, pct,
-            " --samples %d" % samples if samples else "")
+            " --samples %d" % samples if samples else "") + (" --persist" if PERSIST else "") + EXTRA
         p = self.popen(cmd)
         got, tail = 0, []
         for line in p.stdout:
@@ -205,10 +218,10 @@ if command -v apt-get >/dev/null 2>&1; then
     libxi6 libxkbcommon0 libgl1 libegl1 libsm6 libxrender1 libxfixes3 libxxf86vm1 xz-utils rsync wget >/dev/null 2>&1 \\
     || echo "WARN could not install libraries with sudo: install libxi6 libxkbcommon0 libgl1 libegl1 libsm6 xz-utils rsync yourself"
 elif command -v dnf >/dev/null 2>&1; then
-  sudo -n dnf install -y -q libXi libxkbcommon mesa-libGL mesa-libEGL libSM xz rsync wget >/dev/null 2>&1 || echo "WARN could not install libraries with sudo"
+  sudo -n dnf install -y -q libXi libxkbcommon mesa-libGL mesa-libEGL libSM libXrender libXfixes libXxf86vm libX11 libXext xz rsync wget >/dev/null 2>&1 || echo "WARN could not install libraries with sudo"
 fi
 if [ ! -x {bd}/blender ]; then
-  (wget -q {url} -O blender.tar.xz || curl -fsSL {url} -o blender.tar.xz) && tar -xf blender.tar.xz && rm -f blender.tar.xz
+  for u in {urls}; do (wget -q "$u" -O blender.tar.xz || curl -fsSL "$u" -o blender.tar.xz) && break; done; tar -xf blender.tar.xz && rm -f blender.tar.xz
 fi
 {bd}/blender -b --factory-startup --python-expr "import bpy; p = bpy.context.preferences.addons['cycles'].preferences
 for b in ('OPTIX', 'CUDA', 'HIP'):
@@ -221,7 +234,7 @@ for b in ('OPTIX', 'CUDA', 'HIP'):
         print('GPU', b, g); break
 else:
     print('GPU none: Blender will render on the CPU (very slow)')" 2>/dev/null | grep '^GPU'
-""".format(wd=shlex.quote(h.workdir), bd=BLENDER_DIR, url=BLENDER_URL)
+""".format(wd=shlex.quote(h.workdir), bd=BLENDER_DIR, urls=" ".join(BLENDER_URLS))
         rc, out = h.run(script, timeout=1800)
         say("%-14s %s" % (h.name, ("ready: " if rc == 0 else "FAILED: ") + " | ".join(l for l in out.strip().splitlines()[-4:] if l)))
     each(hosts, one)
@@ -245,8 +258,14 @@ def render(cfg, hosts):
         fr = [tl.bframe(sid, i) for sid in tl.shots_of(s) if not shots or sid in shots for i in tl.cut(sid)]
         if not redo:
             fr = [f for f in fr if not os.path.exists(os.path.join(ROOT, "frames", tag, s, "%06d.jpg" % f))]
-        for a in range(0, len(fr), size):
-            q.put((s, fr[a:a + size], 0))
+        chunks = [fr[a:a + size] for a in range(0, len(fr), size)]
+        if os.environ.get("FARM_REVERSE"):       # a second run on the same frames works from the other end
+            chunks.reverse()
+        if os.environ.get("FARM_ROTATE"):        # a third starts part-way in (0.5 = from the middle)
+            k = int(len(chunks) * float(os.environ["FARM_ROTATE"]))
+            chunks = chunks[k:] + chunks[:k]
+        for c in chunks:
+            q.put((s, c, 0))
         total += len(fr)
     if not total:
         say("nothing to render: every frame of tag '%s' is already in frames/%s/" % (tag, tag))
@@ -279,6 +298,10 @@ def render(cfg, hosts):
                 s, frames, tries = q.get_nowait()
             except queue.Empty:
                 break
+            if not redo:                           # another run (FARM_HOSTS) may have rendered these meanwhile
+                frames = [f for f in frames if not os.path.exists(os.path.join(ROOT, "frames", tag, s, "%06d.jpg" % f))]
+                if not frames:
+                    continue
             with lock:
                 c, hr = running_cost()
                 # the next chunk's cost, from the speed measured so far (the first chunk only checks what is already spent)

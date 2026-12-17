@@ -2,3 +2,9 @@
 _assets/
 # films that live only on this computer (the Avalon launch film is the owner's, not part of the kit)
 avalon/
+# the love-story reels (the owner's; the casting takes, voice keys and a commercial music recording must never reach this public repo)
+love-story/
+good-morning-june/
+someday-jar/
+circled/
+someday-jar-roblox/

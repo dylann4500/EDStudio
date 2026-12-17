@@ -2,6 +2,7 @@
 
     Blender -b build/desk/desk.blend -P tools/render_blend.py -- --frames 1000,1012,2000-2010 --out DIR
             [--pct 25] [--samples 32] [--stamp] [--names A01_0.50,...] [--device METAL|OPTIX|CUDA|CPU]
+            [--threshold 0.04] [--bounces 7,4,4,6] [--persist] [--fast]   (--samples 0 = the set's own samples)
 """
 import os
 import sys
@@ -36,9 +37,31 @@ def main():
     out = arg("--out")
     os.makedirs(out, exist_ok=True)
     sc.render.resolution_percentage = int(arg("--pct", "100"))
-    if arg("--samples"):
+    if int(arg("--samples") or 0) > 0:                        # 0 / absent = the set's own samples (0 used to mean 1 sample)
         sc.cycles.samples = int(arg("--samples"))
+    if arg("--threshold"):                                    # adaptive sampling noise threshold
+        sc.cycles.adaptive_threshold = float(arg("--threshold"))
+    if arg("--bounces"):                                      # max,diffuse,glossy,transmission
+        mx, di, gl, tr = (int(x) for x in arg("--bounces").split(","))
+        cy = sc.cycles
+        cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = mx, di, gl, tr
     dev = core.pick_device(sc, arg("--device"))
+    if dev in ("OPTIX", "CUDA"):                              # denoise on the GPU (OIDN on a GPU machine's 8 vCPUs cost more
+        try:                                                  # than the path tracing: Good Morning, June, Dec 12)
+            sc.cycles.denoising_use_gpu = True
+        except Exception:
+            pass
+    # Persistent data off: one 300-frame Metal run (Good Morning, June, Dec 12) drew a character's grey brows in the
+    # black ink material from mid-run on; the same frames rendered again were right. A re-sync per frame costs ~1-2 s.
+    sc.render.use_persistent_data = flag("--persist")          # previews only (tools/preview.py): fast, glitch risk accepted
+    if flag("--fast"):                                          # preview: fewer bounces, no caustics, quick denoise
+        cy = sc.cycles
+        cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 6, 2, 2, 6
+        cy.use_adaptive_sampling = True
+        cy.adaptive_threshold = 0.05
+        cy.denoiser = "OPENIMAGEDENOISE"
+        if hasattr(cy, "denoising_prefilter"):
+            cy.denoising_prefilter = "FAST"
     if flag("--stamp"):
         r = sc.render
         r.use_stamp = True

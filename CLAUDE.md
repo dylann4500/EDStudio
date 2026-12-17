@@ -1633,4 +1633,8 @@ user's Avalon launch film, Nov 19–20) stays out of git (films/.gitignore); its
 "Good Morning, June", "The Someday Jar", "Circled") are films too: **read `docs/LOVE-STORY.md`** (every rule and
 preference: realistic stories narrated by the hero from the future, opening "In this town"; Adam +3.5 semitones by
 resampling only; tight gaps; an unbroken music edit; warm single-key light; one-word captions; product plugs; render
-costs) and start with **`/new-love-story`**. The character kit is `films/_toon/`; each reel's own folder stays out of git.
+costs) and start with **`/love-story <idea>`** (any idea or none: it pitches, writes, voices, builds, drafts and finishes,
+stopping only at the owner's check-ins). **`/roblox <idea>`** = the same pipeline in the blocky game-avatar look (decal
+faces, an anime-girl option; any story, not only love). Kits: `films/_toon/` and `films/_roblox/` (each has a README and a
+lineup test); the template has `tools/cammotion.py` + `tools/calm.py` (find and calm busy camera stretches). Each reel's own
+folder stays out of git.

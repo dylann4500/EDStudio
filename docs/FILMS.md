@@ -224,6 +224,27 @@ rug's pile stands above its mesh (`--pile`).
   film's total past `budget.max_cost` dollars or `max_hours` machine-hours (`farm_ssh.py cost` shows the ledger).
   **Machines cost money while they are on, rendering or not:** put the command that stops them in `"after"` (it runs
   when the render ends), or stop them in the provider's console. Mixed machines are fine (a cloud GPU and a home PC).
+- **CPU machines when the GPU quota is 0** (Good Morning, June, Dec 2026: AWS GPU quota requests sat open for days):
+  `c7a.48xlarge` (192 vCPUs, ~$9.85/h on demand, much less as spot) renders a 1080×1920 toon frame at 128 samples in
+  ~30 s, a half-size 32-sample draft in ~4 s; two of them plus the Mac rendered a 266-frame look test in 45 min (~$10).
+  Setup notes: download.blender.org answers 403 to cloud machines (setup falls back to mirrors); Amazon Linux 2023
+  needs the X libraries (`libXi libxkbcommon mesa-libGL libSM libXrender …`, setup installs them with dnf);
+  `edit.json` must be in the farm's CODE list (the timeline reads it on the machine).
+- **One GPU beats the CPU farm** (same film, Dec 12, once AWS granted 8 G vCPUs): a `g6e.2xlarge` (one L40S, ~$2.24/h,
+  launched from the "Deep Learning Base OSS Nvidia Driver GPU AMI (Amazon Linux 2023)" SSM image) renders a half-size
+  32-sample draft frame in 1.8 s and a 1440×2560 96-sample final frame in ~8 s with `--persist` (first frame ~17 s):
+  about 6× a `c7a.48xlarge` per machine at a quarter of the price. Two traps on a GPU machine with only 8 vCPUs:
+  OIDN denoising ran on its CPU and cost more than the path tracing (render_blend now sets `denoising_use_gpu`; the
+  OptiX denoiser failed to start on driver 620), and `--samples 0` used to mean ONE sample, not the set's own
+  (fixed: 0 or absent keeps the set's samples). Ask for the G quota on day one; it is granted in steps.
+- **Persistent data** (`--persist`): on one 300-frame Metal run (the Mac) it drew a character's grey brows in the
+  black ink material from mid-run on (the same frames rendered again were right). On the Linux farm (CPU and OptiX)
+  every checked frame was right, and it halves a final frame there (re-syncing a scene costs ~8 s on an 8-vCPU GPU
+  machine, ~5–9 s on a c7a.48xlarge): use it on the farm, spot-check faces, keep it off on Metal.
+- **Samples, not bounces (side-by-side test, 1440×2560 toon frames):** cutting the bounces (4/2/2/2) made rooms ~5 %
+  darker and turned the shop's glass case dark and mirror-like; cutting samples changed nothing visible (96 → 40 at
+  threshold 0.04: mean pixel difference 0.5/255). 40 samples + persistent data = 4.2 s a frame on one L40S, 12 s on a
+  c7a.48xlarge (the sets' 96 samples: 8.0 s / 25 s).
 - **Draft first, always:** a quarter-size draft of the whole film, cut to the music, is what the owner reacts to.
 
 ### Renting GPU machines (any provider)
@@ -322,3 +343,42 @@ The first film was made by a lead session and seven builder agents. What worked:
 - A light beam or haze mesh is not a solid; a rug's pile sits above its mesh.
 - Music: licence first. Beats: measured, cross-checked against the score's bars.
 - Back up before long agent passes; make the end of the pipeline one command.
+- Cycles glass blocks direct light (no caustics): a face behind a shop window stays dark however bright the room is.
+  Set the glass objects' `visible_shadow = False`, or use a faint alpha tint instead of glass (a glass door opened to
+  a grazing angle also mirrored the area lights as a white board; a LIGHT alpha tint lit by the room read as fog, so
+  keep the tint dark).
+- Area lights are visible to the camera: a big soft panel in the lens's view renders as a white rectangle. Set every
+  light's `visible_camera = False` after building (and `visible_glossy = False` for fill panels near glass).
+
+### Animated (toon) films: lessons from Good Morning, June (`films/good-morning-june`, vertical 1080×1920)
+
+- **Frame from measured positions, not the pose you wrote.** A leaning, kneeling or reaching character's head can be
+  0.1–0.2 m from where its root says: four close-ups had the lens inside a head. Probe the baked .blend (open it,
+  `frame_set`, print `<name>_head` world positions) before placing close cameras.
+- **Over-the-shoulder in a vertical frame:** the frame is only ~27° wide at a 42 mm lens. Put the camera on a circle
+  round the subject so the foreground head's nearest edge sits ~9° off centre (it then fills one side); when two
+  heads are 0.45 m apart, a clean single needs the lens ~35° off their line, and the eyelines must stay on one side
+  of it (cheat each look 15–20° toward the lens instead of crossing the line).
+- **Two people side by side need distance:** 1.2 m apart fills a vertical frame at ~2.1 m with a 26 mm lens.
+- **Check the face rig's signs on a close-up:** "sad" brows rendered angry (inner ends down) until the tilt sign
+  was flipped; a mixed shape (sad + up) hid it in wider shots.
+- **A split screen can be built in the set:** two rooms stacked like a dollhouse, cut open at the front, filmed
+  from far away with a long lens (~66 mm at 6.4 m): the band between them is the split.
+- **This Mac's ffmpeg has no `drawtext` and the system Python has no Pillow:** title cards come from the Pillow in
+  `~/.cache/edstudio/sdxl` (`tools/animatic.py`); keep every card the same codec as the frames (the concat demuxer
+  needs one).
+- **Light for the story, per shot, and grade on top (user: "lighting and mood and color grading should reflect it").**
+  A set's lights are keyed per frame like anything else: `B.prop(light.data, "energy")` and `"color"`, set in the
+  shot's animate (the care home warms with the climax; the kitchen cools a step with every "forgetting" shot). Faces
+  need ONE dominant warm key (a low sun through a window) with the flat fills kept low; a big front area light makes
+  the pastel toon look flat. The section grade, the memory insets and the captions are a post pass over the frames
+  (`post/finish_frames.py`: numpy + Pillow, no re-render), so the mood can be tuned on the draft and reused on the final.
+- **Memory insets:** when a line echoes the past, show that past shot's frames in a soft feathered circle in an upper
+  corner (warm, a little faded, a thin warm halo, 0.45 s fade in / 0.6 s out). Crop each source on the FACE, not the
+  frame centre (a centred crop of a wide shot showed a raised hand and a door).
+- **Two farm runs at once:** `FARM_HOSTS=<other hosts.json> FARM_LEDGER=<other ledger>` runs a second farm on other
+  machines; `FARM_REVERSE=1` makes a run on the same set start from its last chunk, and each chunk now skips frames
+  that another run already brought home, so the two meet in the middle without rendering anything twice.
+- **Never rebuild a set while a farm run with the local `here` worker renders it:** remote machines got the .blend at
+  the start of the run, but `here` reads `build/` directly, so its chunks switch to the new build mid-run (a mix of
+  old and new frames). Rebuild between runs, or stop the run, rebuild, and start a new tag.
