@@ -2,96 +2,78 @@
 
 # EDStudio
 
-**A 3D animation studio run by Claude.**
-Claude Code writes, builds, renders, checks and publishes faceless short-form videos, and every frame is code.
+**An animation studio run by Claude.**
+Type one slash command in Claude Code and it writes, builds, renders and checks a finished vertical video, and every frame is code.
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 [![three.js 0.170](https://img.shields.io/badge/three.js-0.170-000000?logo=three.js)](https://threejs.org)
-[![Node 18+](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Blender 5.2](https://img.shields.io/badge/Blender-5.2-E87D0D?logo=blender&logoColor=white)](https://www.blender.org)
 [![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-D97757)](https://claude.com/claude-code)
 
-<img src="docs/media/smart-mars.gif" width="12%" alt="Rocket landing on Mars, from 'What if every human became twice as smart?'">
-<img src="docs/media/pregnant-bench.gif" width="12%" alt="Two pregnant commuters on a bench, from 'What if everyone on Earth woke up pregnant?'">
-<img src="docs/media/search-pigeon.gif" width="12%" alt="A search-history bubble above a man's head, from 'What if everyone's search history floated above their head?'">
-<img src="docs/media/toddler-playground.gif" width="12%" alt="Adults turned toddlers on a playground, from 'What if every adult woke up as a toddler?'">
-<img src="docs/media/nukes-globe.gif" width="12%" alt="Hologram globe of nuclear warheads, from 'What if every nuclear weapon vanished?'">
-<img src="docs/media/giant-car.gif" width="12%" alt="A 3.3 m man next to a car, from 'What if every person's height doubled overnight?'">
-<img src="docs/media/build-lighthouse.gif" width="12%" alt="Gary painting a spiral daymark on a lighthouse, from the build reel 'How a Flashlight Becomes a Lighthouse'">
-<img src="docs/media/build-jet.gif" width="12%" alt="A cutaway jet engine on a plane with its thrust reverser open, from the build reel 'How a Hair Dryer Becomes a Jet Engine'">
+<img src="docs/media/love-june.gif" width="30%" alt="Milo and June at an ice-cream shop, from the toon love story 'Good Morning, June'">
+<img src="docs/media/love-jar.gif" width="30%" alt="A blocky avatar girl at a table in the snow, from the Roblox-style love story 'The Someday Jar'">
 
-<sub>Frames from published videos: <i>twice as smart</i> (187K views) · <i>everyone pregnant</i> (141K) · <i>search history</i> (34K) ·
-<i>toddlers</i> · <i>no nukes</i> · <i>height doubled</i> (13K). Views on TikTok as of Oct 26, 2026. Last two: build reels
-<i>flashlight → lighthouse</i> · <i>hair dryer → jet engine</i>.</sub>
+<sub>Two of our love stories: <i>Good Morning, June</i> (toon look) · <i>The Someday Jar</i> (Roblox look).</sub>
 
-[Get started](GET-STARTED.md) · [Animation styles](#animation-styles) · [How a video is made](#how-a-video-is-made) · [Build reels](#build-reels) · [The operation](#run-a-channel-the-operation) · [License](#license)
+[Get started](GET-STARTED.md) · [Pick a command](#pick-a-command) · [What we make](#what-we-make) · [Animation styles](#animation-styles) · [How it works](#how-it-works) · [License](#license)
 
 </div>
 
-**Making a "goth mommy" (Vex) Scribe reel?** Start with [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md).
+## Pick a command
 
-## What it is
+Each kind of video has its own slash command. It runs the whole pipeline (idea → script → voices → sets → stills → audio →
+render → checks) and stops only where it needs your call. Give it an idea, or nothing and it pitches some.
 
-Each video is a Three.js (or Canvas 2D) scene that headless Chrome renders frame by frame, in one of ten animation styles
-(below). Python synthesizes the music and sound effects, and ffmpeg encodes everything to 1080×1920. There's no stock footage
-and no AI video, and nothing paid is required (narrated reels can use an ElevenLabs or Fish Audio voice; without a key they
-fall back to the free macOS voice). Claude Code does the work:
-- it writes the story and the 3D shots;
-- it reviews still frames and fixes what looks wrong;
-- it mixes the audio, renders and runs a QC checklist.
+| Command | Makes | Look | The method |
+|---|---|---|---|
+| `/love-story <idea>` | a bittersweet animated love story, narrated by the hero, ~2:30–3:30 | soft pastel toon (Blender) | [docs/LOVE-STORY.md](docs/LOVE-STORY.md) |
+| `/roblox <idea>` | the same pipeline with blocky game avatars and decal faces; any story | blocky toy avatars (Blender) | [films/_roblox/README.md](films/_roblox/README.md) |
+| `/new-vex <topic>` | a Vex ("goth mommy") Scribe reel: explainers, UGC-ad dupes, ratings, POVs | VRoid anime, cel or pixel | [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md) |
+| `/new-povstory <idea>` | a first-person story with 4–5 voices and a "what would you do?" ending | fisheye toon + ink | [docs/POVSTORY.md](docs/POVSTORY.md) |
+| `/new-build <a → b>` | "How a ___ Becomes a ___": a narrator roasts an object upgrading into a giant machine | toon, one continuous 60 fps take | [docs/BUILD.md](docs/BUILD.md) |
+| `/new-biography <name>` | "The story of [Name]", birth to death, narrated | toy 3D | [docs/BIOGRAPHY.md](docs/BIOGRAPHY.md) |
+| `/new-video <what if…>` | what-if sims: funny crowd sims, world-scale and science what-ifs, emotional stories | any of the ten reel styles | [docs/TONES.md](docs/TONES.md) |
+| `/new-film <concept>` | a photoreal short film, 16:9 4K | Blender Cycles | [docs/FILMS.md](docs/FILMS.md) |
+| `/operation` | runs a channel: a manager Claude hands ideas to parallel producer sessions | — | [docs/OPERATION.md](docs/OPERATION.md) |
 
-The repo also runs as a channel: a manager Claude assigns ideas to parallel producer sessions, scores each video with a
-brain-response model, sends you a preview to approve on your phone, and schedules the post. The rule book Claude follows is
-[`CLAUDE.md`](CLAUDE.md), written down one lesson at a time over 70 videos.
+Promo reels for a product follow [docs/PROMO.md](docs/PROMO.md). The rule book every command follows is
+[`CLAUDE.md`](CLAUDE.md), written one lesson at a time over ~90 reels.
 
-## What it can do
+## What we make
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Many formats, one engine**<br>
-Funny "what if everyone on Earth…" sims, science what-ifs with sourced numbers, recurring-character series, emotional
-stories, biographies, narrated build reels ("How a ___ Becomes a ___"), dupes of viral formats and product promo reels
-([`docs/PROMO.md`](docs/PROMO.md)). Each format has its own pacing, HUD and sound identity ([`docs/TONES.md`](docs/TONES.md)).
+**Love stories** (`films/`, Dec 2026)<br>
+*Good Morning, June*, *The Someday Jar* (toon and Roblox versions), *Circled*, and *Every Saturday* in production. Each
+starts "In this town", runs ~3 minutes, and is adapted from a great bittersweet book, film or drama. Built in Blender from
+Python, voiced with ElevenLabs, rendered on cloud GPUs. The reels' own folders stay private; the method and both
+character kits (`films/_toon/`, `films/_roblox/`) are here.
 
 </td>
 <td width="50%" valign="top">
 
-**A growing 3D world**<br>
-52 sets (street, suburb, supermarket, classroom, plane, pool, Mars, war room, 1800s frontier…) plus the build-reel cutaways, a posable character rig
-with crowds, kids, giants and toddlers, a prop library, and a hologram globe with Natural Earth borders.
+**Scribe reels** (`videos/049`–`094`)<br>
+Ads for a homework app: Vex explainers (energy drinks, Voyager 1, GTA 6, microwaves), clones of viral UGC ads shot for
+shot, accent-narrated f-word explainers, and promo stories in the build look. The product is always shown working on
+screen; captions never carry a link.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Sound without samples**<br>
-[`audio/synth.py`](audio/synth.py) synthesizes piano, mallet, pluck, strings, drums, pads and a foley library from a cue
-sheet. It then measures its own loudness and flags any mix where the music drops out.
+**What-if sims** (`videos/001`–`044`)<br>
+"What if everyone on Earth…" crowd comedies, world-scale thought experiments with sourced numbers, science ladders, and a
+recurring dog series (Pip). Each has its own HUD, pacing and sound identity.
 
 </td>
 <td valign="top">
 
-**A brain-response gate**<br>
-TRIBE v2 (Meta's model of the fMRI response to video) runs locally on a Mac. It scores every second and flags "dead zones",
-so the video is fixed before it ships ([`tribe-experiment/`](tribe-experiment/results/report.md)).
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**Stills first, render second**<br>
-Claude renders a contact sheet of still frames, looks at it, and fixes framing, blocking and light before spending minutes
-on a full render.
-
-</td>
-<td valign="top">
-
-**A channel on autopilot, with you approving**<br>
-Daily research, several videos building at once, a phone preview for your yes, and posts scheduled at fixed times
-([`docs/OPERATION.md`](docs/OPERATION.md)).
+**Build reels and POV stories**<br>
+Eight build reels (subway, dam, car factory, space station, fire truck, tank, lighthouse, jet engine) with a cutaway set
+each, and first-person POV stories with many voices.
 
 </td>
 </tr>
@@ -128,141 +110,69 @@ reel. The full contract (what a new style has to deliver) and per-style notes ar
 Start a reel in any style with `npm run new -- NNN-slug --from _<style>-template` (toon reels start from `/new-build`, anime
 from an existing reel such as `--from 067-vex-deceive`).
 
-## How a video is made
+Love stories use their own Blender kits instead: `films/_toon/` (round-headed toy people with drawn faces) and
+`films/_roblox/` (blocky avatars, 36 decal expressions, an anime-girl option).
 
-```
-/new-video what if everyone on Earth could hear each other's thoughts
-```
+## How it works
 
-1. **Concept and story:** Claude picks the tone, then writes `videos/NNN-slug/story.json`. It holds the opening question,
-   the HUD counter, subtitles with timings, and the end card.
-2. **3D shots:** `shots.js` builds the scene from `engine/sets/*`, `engine/rig.js` and `engine/props.js`. It defines the
-   shot list, the camera moves and the per-frame poses.
-3. **Stills review:** `node tools/render.mjs NNN-slug --stills …` and `tools/sheet.mjs` make a contact sheet. Claude opens
-   it, fixes what's wrong and re-renders. This is the main loop.
-4. **Audio:** `cues.json` goes into `audio/synth.py` and comes out as `audio.wav`, with a loudness and dropout self-check.
-5. **Render and QC:** `node tools/render.mjs NNN-slug` produces `final.mp4`. Then it goes through the checklist at the
-   bottom of `CLAUDE.md` (text safe zones, readable subtitles, no flicker, end card held ≥ 3.5 s) and a 1-frame-per-2-s
-   scan like this one:
+**Reels (`videos/`)**: a Three.js or Canvas 2D scene that headless Chrome renders frame by frame, Python-synthesized music
+and sound, ffmpeg to 1080×1920. Narrated reels use ElevenLabs or Fish Audio voices with word-level timing.
+
+1. **Story:** `story.json` (text, timings) or `script.json` (narration, voiced by `tools/narrate.py`).
+2. **Shots:** `shots.js` builds the scene from `engine/sets/*`, the rigs and props, and defines cameras and poses.
+3. **Stills first:** `node tools/render.mjs NNN-slug --stills …` + `tools/sheet.mjs` make a contact sheet. Claude looks at
+   it and fixes framing, blocking and light before spending minutes on a full render.
+4. **Audio:** `cues.json` → `audio/synth.py` → `audio.wav`, with its own loudness and music-dropout check.
+5. **Render and QC:** `node tools/render.mjs NNN-slug` → `final.mp4`, then the checklist at the bottom of `CLAUDE.md`.
 
 <p align="center"><img src="docs/media/qc-sheet-014.jpg" width="90%" alt="One frame every 2 seconds of video 014, used to find static stretches"></p>
 
-6. **Brain score (optional, required in the operation):** `sh tools/tribe-score.sh videos/NNN-slug v1` scores the video
-   against the best posted one. The weakest beats get a fix pass.
-7. **Caption and commit:** `caption.md` must pass `tools/caption.py`, then the video folder is committed.
-
-## Build reels
-
-```
-/new-build hair dryer → jet engine
-```
-
-"How a ___ Becomes a ___": a narrator roasts a humble object while it upgrades into a giant machine, one fix at a time, and
-each fix gets its real engineering name. Gary the builder gets hurt by every failure. It has its own harness, written up in
-[`docs/BUILD.md`](docs/BUILD.md):
-- **The voice sets the clock.** `tools/narrate.py` voices `script.json` (ElevenLabs Adam on Eleven v3, or the macOS `say`
-  voice when there's no key) and lays out `story.json` from the per-word timestamps.
-- **One continuous camera, no cuts.** `engine/build/rail.js` plans a single gliding take through framings placed on the words
-  they must show, with hard impact kicks on every landing. Renders run at 60 fps with motion blur.
-- **One spoken word on screen at a time**, plus yellow callouts that name each term and counters that roll up the real
-  numbers (`engine/build/captions.js`).
-- **A cutaway set per reel** in `engine/build/` (subway, dam, car factory, space station, fire truck, tank, lighthouse, jet
-  engine) and a big-headed cast in `toon.js`.
-- **Measured pace.** `tools/pace.py`, `density.py`, `scenes.py` and `flow.py` check a cut against the reference reel:
-  ≈ 5.8 syllables/s, a new place or look every ~2 s, and a camera under ~2.2 frame widths/s.
-- **Five reviewers.** Each cut goes to five read-only Claude subagents (logic, look, pacing, camera, comedy) that score it
-  out of 10. Claude applies their fixes and repeats until the scores reach the bar ([`docs/BUILD-REVIEW.md`](docs/BUILD-REVIEW.md)).
-
-All eight build reels are in `videos/` with the script, shots, cue sheet, the voice takes they use and the final cut: 024
-subway, 025 dam, 026 car factory, 032 space station, 033 fire truck, 034 tank, 039 lighthouse (the reference cut) and 041 jet
-engine. For the real narrator, put `ELEVENLABS_API_KEY=…` in `~/.config/edstudio/.env` (outside the repo) or in a git-ignored
-`.env` at the repo root.
-
-## Architecture
+**Films (`films/`)**: Python builds every scene in Blender 5.2 (Cycles); a render farm renders the frames (AWS or any GPU
+cloud over SSH via `tools/farm_ssh.py`, Modal, or the local machine); Python mixes, grades and cuts. Motion and pacing are
+measured per shot (`tools/motion.py`, `cammotion.py`, `calm.py`), and big films hand their sets to parallel builder
+subagents.
 
 ```mermaid
 flowchart LR
-  subgraph W["Claude writes (videos/NNN-slug/)"]
-    S["story.json<br/>title, HUD, subtitles, timing"]
-    J["shots.js<br/>shots, cameras, poses"]
-    C["cues.json<br/>music + SFX cue sheet"]
+  subgraph R["Reels · videos/NNN-slug/"]
+    S["story.json / script.json"] --> K["engine/ (Three.js)"]
+    J["shots.js"] --> K
+    K --> H["headless Chrome"] --> F["ffmpeg"]
+    C["cues.json"] --> A["audio/synth.py"] --> F
   end
-  subgraph E["engine/ (Three.js)"]
-    K["core · rig · props<br/>sets · globe · sky"]
+  subgraph M["Films · films/slug/"]
+    B["blender/set_*.py"] --> BL["Blender 5.2 Cycles"]
+    BL --> FA["render farm<br/>AWS · SSH GPUs · Modal"]
+    V["ElevenLabs voices + music"] --> MX["mix + grade + cut"]
+    FA --> MX
   end
-  subgraph R["tools/render.mjs"]
-    H["headless Chrome<br/>steps the timeline frame by frame"]
-    F["ffmpeg<br/>H.264 1080×1920, 30 fps"]
-  end
-  A["audio/synth.py<br/>procedural music + SFX"]
-  T["tools/tribe-score.sh<br/>TRIBE v2 score"]
-  S --> K
-  J --> K
-  K --> H --> F
-  C --> A --> F
-  F --> V["final.mp4"] --> T
+  F --> O["final.mp4"]
+  MX --> O
 ```
-
-## Run a channel: the operation
-
-```
-/operation setup
-```
-
-```mermaid
-flowchart TD
-  RS["Research task (daily)<br/>ops/research/"] --> ID["ops/ideas.md<br/>backlog + never-repeat list"]
-  ID --> M["Manager session"]
-  M -->|"one brief per video"| P["Producer sessions<br/>own git worktree each, in parallel"]
-  P -->|"one TRIBE run at a time"| G["TRIBE gate"]
-  G --> M
-  M -->|"phone preview + one-time code"| U["You: yes / no"]
-  U --> M
-  M -->|"TikTok Studio scheduler"| TT["Posts at fixed times"]
-  M --> L["ops/ledger.csv<br/>status, scores, 24 h / 48 h views"]
-```
-
-Each account gets its own content lane ([`docs/lanes/`](docs/lanes/README.md)). The state lives in files, so a new session
-picks it up with `/operation resume`. Claude never types passwords, never solves CAPTCHAs, and never posts without your yes.
 
 ## Engineering notes
 
-**Deterministic frames**
-- *Problem:* the still you approve has to be the frame that ships, and several renders share one machine.
-- *Approach:* `tools/render.mjs` doesn't play the scene in real time. It sets the timeline to t = i/30, screenshots each
-  frame and pipes the JPEGs into ffmpeg. All randomness goes through a seeded `rng(seed)` (mulberry32 in `engine/core.js`),
-  and `Math.random`/`Date` are banned in video code.
-- *Why:* a busy machine can't drop or blur frames, and a still at 12.0 s is exactly frame 360 of the video.
-- *Tradeoff:* rendering is slower than real time, about 3–6 minutes for a 70 s video.
+**Deterministic frames.** `tools/render.mjs` sets the timeline to t = i/30, screenshots each frame and pipes it into
+ffmpeg; all randomness goes through a seeded `rng(seed)`. A still at 12.0 s is exactly frame 360 of the video, so the
+frame you approve is the frame that ships.
 
-**Sound with no samples, checked by the synth itself**
-- *Problem:* no stock audio, a different sound identity per format, and a house rule that the music never cuts out.
-- *Approach:* `audio/synth.py` builds every instrument and sound effect in numpy/scipy from a cue sheet. It then measures
-  the mix: integrated loudness (BS.1770 plus ffmpeg `ebur128`), true peak, and a scan for any 50 ms window where the music
-  stem falls more than 12 dB under its median.
-- *Why:* the rules are enforced by a number in the log, not by someone listening.
-- *Tradeoff:* synthesized instruments sound toy-like, which matches the visuals but not orchestral realism.
+**Sound with no samples.** `audio/synth.py` builds every instrument and effect in numpy/scipy from a cue sheet, then
+measures loudness, true peak and any 50 ms window where the music drops out. The house rules are enforced by a number in
+the log.
 
-**A brain model on a laptop**
-- *Problem:* TRIBE v2 expects CUDA. On a 24 GB Mac a single clip needed more than 20 GB and swapped.
-- *Approach:* `tribe-experiment/mac_patches.py` computes attention in query chunks (max difference 0.0) and averages tokens
-  per layer before stacking. V-JEPA 2 runs in half precision, with a feature correlation of 0.999997 against full
-  precision. `tools/tribe-score.sh` holds a global lock so only one run happens at a time across all sessions.
-- *Why:* scoring every video before it posts (~20 min each) makes "no dead zones" a production step.
-- *Tradeoff:* it's a quality signal, not proven reach. On the main account it doesn't track views yet (rank correlation
-  0.37, n = 6), so `ops/ledger.csv` keeps logging scores against 48 h views per account.
+**Voices that set the clock.** `tools/narrate.py` voices each line, checks every take with a whisper transcript, and lays
+the shots out from per-word timestamps, so cuts land on the words they show.
 
 ## Tech stack
 
 | Layer | Used |
 |---|---|
-| 3D / 2D | three.js 0.170, plus our own rig, sets, props and globe (`engine/`); Canvas 2D for flat2d + mg; VRM characters via three's GLTFLoader (`engine/vroid.js`) |
-| Rendering | puppeteer-core 23 driving installed Chrome (WebGL2); ffmpeg (bundled via `@ffmpeg-installer`) |
-| Text overlay | HTML/CSS in the page, with the Inter and Newsreader fonts (`@fontsource`) |
+| Reels | three.js 0.170 + our own rigs, sets and props (`engine/`); Canvas 2D for flat2d + mg; VRM characters (`engine/vroid.js`) |
+| Films | Blender 5.2 Cycles driven by Python; `films/_toon`, `films/_roblox` character kits; AWS EC2 GPUs / SSH farms / Modal |
+| Rendering | puppeteer-core driving Chrome (WebGL2); ffmpeg |
 | Audio | Python 3, numpy, scipy (`audio/synth.py`) |
-| Narration | `tools/narrate.py`: ElevenLabs (Eleven v3) or Fish Audio (`--fish`, word-level timestamps), both optional; macOS `say` as the free scratch voice |
-| Scoring | TRIBE v2 (PyTorch, V-JEPA 2, w2v-BERT), local, optional |
-| Automation | Claude Code: `/new-video`, `/new-build`, `/new-biography`, `/operation`, parallel sessions, scheduled tasks, Claude in Chrome |
+| Voices | ElevenLabs and Fish Audio (optional); macOS `say` as the free scratch voice; faster-whisper to check takes |
+| Automation | Claude Code slash commands, parallel sessions and subagents |
 
 ## Getting started
 
@@ -296,45 +206,29 @@ Flags: `--preview` (fast draft), `--from 20 --to 28` (time range), `--cam top` (
 ## Repository layout
 
 ```
-engine/            core (renderer, timeline helpers, text overlay), rig, props, sets/ (52 locations), globe, sky,
-                   pixel.js (pixel pass), vroid.js + vrm.js (anime characters), pixelcaps.js
-engine/build/      the build-reel kit: one-take camera rail, word captions, toon cast, effects, cutaway sets, Scribe app kit
-engine/<style>/    sim/, flat2d/, voxel/, iso/, mg/: one folder per animation style (docs/STYLES.md)
-videos/            one folder per video: story.json + shots.js + cues.json + caption.md + final.mp4;
-                   _<style>-template/ folders are the starting point for each style
-audio/             synth.py: procedural music + sound-effects library
-tools/             render, stills sheet, new video, doctor, TRIBE lock, upload/preview copies, caption check
-docs/              FORMAT.md + TONES.md (style), STYLES.md (the animation styles), BUILD.md + BUILD-REVIEW.md (build reels),
-                   PROMO.md (promo reels), lanes/ (one brief per channel), OPERATION.md, reference/, media/
+.claude/commands/  the slash commands: love-story, roblox, new-vex, new-povstory, new-build, new-biography, new-video, new-film, operation
+engine/            the reel engine: core, rig, props, sets/ (59 locations), globe, sky, pixel pass, VRoid characters
+engine/<style>/    build/, sim/, flat2d/, voxel/, iso/, mg/, rbx/, povstory/: one folder per look or genre kit
+videos/            one folder per reel (story/script, shots.js, cues.json, caption.md, final.mp4); _<style>-template/ starters
+films/             Blender films: _template (the engine), _toon + _roblox (love-story kits); each film's own folder is private
+audio/             synth.py: procedural music + sound effects
+tools/             render, stills sheet, narrate, pace/motion checks, caption check, upload/preview copies
+docs/              one method page per genre (LOVE-STORY, POVSTORY, BUILD, BIOGRAPHY, PROMO, MOMMY-REELS, FILMS…),
+                   FORMAT + TONES + STYLES (style), OPERATION + lanes/ (the channel), reference/, media/
 ops/               the operation's state: ledger, idea backlog, research digests
-tribe-experiment/  local TRIBE v2 scoring, plus the study against real views
-brand/             channel handles, bios and avatars
 CLAUDE.md          the rule book for AI agents: style, engine cheat sheet, hard-won lessons
 ```
 
-## Checking your setup
-
-| Check | Command | Pass |
-|---|---|---|
-| Environment | `npm run doctor` | every line ✅ |
-| Rendering | `node tools/render.mjs _template --stills 2,6,9` | 3 JPEGs in `videos/_template/stills/` |
-| Caption format | `python3 -I tools/caption.py videos/014-toddler-world` | prints the caption, exit 0 |
-| TRIBE lock | `sh tools/tribe-score.sh --status` | `free`, or the run that holds it |
-
 ## Status and limits
 
-- **Narration is optional.** Build reels and promo reels are narrated; the what-if formats carry on-screen text, music and
-  sound effects only. A real narrator needs an ElevenLabs or Fish Audio key; without one, `narrate.py` uses the macOS `say`
-  voice (a scratch stand-in, macOS only).
-- **One machine does all the work.** Renders and TRIBE runs are local, and TRIBE runs one at a time (20–60 min each), so
-  output per day is bounded by that computer.
-- **The brain score isn't proven to predict views** (see the third engineering note). It's logged so it can be tested.
-- **Posting goes through TikTok Studio's web scheduler in your browser**, because there's no API. A CAPTCHA or a sign-in
-  needs you.
+- **Voices are optional.** Without an ElevenLabs or Fish Audio key, narration falls back to the macOS `say` voice.
+- **Films need a GPU farm** for a final in reasonable time (a ~3 min love story is a few hours on 4 cloud GPUs); reels
+  render locally in minutes.
+- **Posting is manual.** Claude delivers the file and the caption; you post it.
 
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE). Free for personal, non-commercial use, with credit kept on every copy. Commercial
 use needs written permission: running monetized channels with it, selling or repackaging it, or selling a course or
 service built on it. To ask, open an issue. The rendered videos, the GIFs in `docs/media/` and the brand assets are all
-rights reserved. Third-party components keep their own licenses, and TRIBE v2 is CC BY-NC 4.0.
+rights reserved. Third-party components keep their own licenses.
