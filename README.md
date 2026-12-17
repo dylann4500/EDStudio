@@ -10,10 +10,18 @@ Type one slash command in Claude Code and it writes, builds, renders and checks 
 [![Blender 5.2](https://img.shields.io/badge/Blender-5.2-E87D0D?logo=blender&logoColor=white)](https://www.blender.org)
 [![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-D97757)](https://claude.com/claude-code)
 
-<img src="docs/media/love-june.gif" width="30%" alt="Milo and June at an ice-cream shop, from the toon love story 'Good Morning, June'">
-<img src="docs/media/love-jar.gif" width="30%" alt="A blocky avatar girl at a table in the snow, from the Roblox-style love story 'The Someday Jar'">
+<img src="docs/media/smart-mars.gif" width="12%" alt="Rocket landing on Mars, from 'What if every human became twice as smart?'">
+<img src="docs/media/pregnant-bench.gif" width="12%" alt="Two pregnant commuters on a bench, from 'What if everyone on Earth woke up pregnant?'">
+<img src="docs/media/search-pigeon.gif" width="12%" alt="A search-history bubble above a man's head, from 'What if everyone's search history floated above their head?'">
+<img src="docs/media/love-june.gif" width="12%" alt="Milo and June at an ice-cream shop, from the toon love story 'Good Morning, June'">
+<img src="docs/media/love-jar.gif" width="12%" alt="A blocky avatar girl at a snowy window, from the Roblox love story 'The Someday Jar'">
+<img src="docs/media/giant-car.gif" width="12%" alt="A 3.3 m man next to a car, from 'What if every person's height doubled overnight?'">
+<img src="docs/media/build-lighthouse.gif" width="12%" alt="Gary painting a spiral daymark on a lighthouse, from the build reel 'How a Flashlight Becomes a Lighthouse'">
+<img src="docs/media/build-jet.gif" width="12%" alt="A cutaway jet engine on a plane with its thrust reverser open, from the build reel 'How a Hair Dryer Becomes a Jet Engine'">
 
-<sub>Two of our love stories: <i>Good Morning, June</i> (toon look) · <i>The Someday Jar</i> (Roblox look).</sub>
+<sub>Frames from published videos: <i>twice as smart</i> (187K views) · <i>everyone pregnant</i> (141K) · <i>search history</i> (34K) ·
+love stories <i>Good Morning, June</i> (toon) · <i>The Someday Jar</i> (Roblox) · <i>height doubled</i> (13K). Last two: build reels
+<i>flashlight → lighthouse</i> · <i>hair dryer → jet engine</i>.</sub>
 
 [Get started](GET-STARTED.md) · [Pick a command](#pick-a-command) · [What we make](#what-we-make) · [Animation styles](#animation-styles) · [How it works](#how-it-works) · [License](#license)
 
@@ -81,7 +89,7 @@ each, and first-person POV stories with many voices.
 
 ## Animation styles
 
-One engine, ten looks. Every style is real, merged code with a starter template, and each one shipped at least one finished
+Twelve looks: ten on the reel engine, two in Blender for the love stories. Every style is real, merged code with a starter template, and each one shipped at least one finished
 reel. The full contract (what a new style has to deliver) and per-style notes are in [`docs/STYLES.md`](docs/STYLES.md).
 
 <table>
@@ -102,16 +110,13 @@ reel. The full contract (what a new style has to deliver) and per-style notes ar
 </tr>
 <tr>
 <td align="center"><img src="docs/media/styles/rbx.jpg" width="150" alt="rbx: a blocky avatar carrying a corgi off a football field"><br><b>rbx</b> (blocky avatars)<br><sub>a blocky-avatar sandbox game: studded baseplates, chat log, the "oof"<br><code>engine/rbx/</code> · <code>_rbx-template</code></sub></td>
-<td></td>
-<td></td>
+<td align="center"><img src="docs/media/styles/lovetoon.jpg" width="150" alt="love-story toon: Milo and June at an ice-cream shop"><br><b>love-story toon</b><br><sub>round-headed toy people with drawn faces, Blender Cycles<br><code>films/_toon/</code> · <code>/love-story</code></sub></td>
+<td align="center"><img src="docs/media/styles/loveroblox.jpg" width="150" alt="love-story roblox: a blocky avatar girl at a snowy window"><br><b>love-story roblox</b><br><sub>blocky avatars with decal faces, Blender Cycles<br><code>films/_roblox/</code> · <code>/roblox</code></sub></td>
 </tr>
 </table>
 
 Start a reel in any style with `npm run new -- NNN-slug --from _<style>-template` (toon reels start from `/new-build`, anime
 from an existing reel such as `--from 067-vex-deceive`).
-
-Love stories use their own Blender kits instead: `films/_toon/` (round-headed toy people with drawn faces) and
-`films/_roblox/` (blocky avatars, 36 decal expressions, an anime-girl option).
 
 ## How it works
 
