@@ -36,7 +36,7 @@ render → checks) and stops only where it needs your call. Give it an idea, or 
 |---|---|---|---|
 | `/love-story <idea>` | a bittersweet animated love story, narrated by the hero, ~2:30–3:30 | soft pastel toon (Blender) | [docs/LOVE-STORY.md](docs/LOVE-STORY.md) |
 | `/roblox <idea>` | the same pipeline with blocky game avatars and decal faces; any story | blocky toy avatars (Blender) | [films/_roblox/README.md](films/_roblox/README.md) |
-| `/new-vex <topic>` | a Vex ("goth mommy") Scribe reel: explainers, UGC-ad dupes, ratings, POVs | VRoid anime, cel or pixel | [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md) |
+| `/new-vex <topic>` | an anime-host reel (our VRoid character Vex): explainers, UGC-ad dupes, ratings, POVs; plugs any product | VRoid anime, cel or pixel | [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md) |
 | `/new-povstory <idea>` | a first-person story with 4–5 voices and a "what would you do?" ending | fisheye toon + ink | [docs/POVSTORY.md](docs/POVSTORY.md) |
 | `/new-build <a → b>` | "How a ___ Becomes a ___": a narrator roasts an object upgrading into a giant machine | toon, one continuous 60 fps take | [docs/BUILD.md](docs/BUILD.md) |
 | `/new-biography <name>` | "The story of [Name]", birth to death, narrated | toy 3D | [docs/BIOGRAPHY.md](docs/BIOGRAPHY.md) |
@@ -44,7 +44,7 @@ render → checks) and stops only where it needs your call. Give it an idea, or 
 | `/new-film <concept>` | a photoreal short film, 16:9 4K | Blender Cycles | [docs/FILMS.md](docs/FILMS.md) |
 | `/operation` | runs a channel: a manager Claude hands ideas to parallel producer sessions | — | [docs/OPERATION.md](docs/OPERATION.md) |
 
-Promo reels for a product follow [docs/PROMO.md](docs/PROMO.md). The rule book every command follows is
+Product promo reels in the build look follow [docs/PROMO.md](docs/PROMO.md). The rule book every command follows is
 [`CLAUDE.md`](CLAUDE.md), written one lesson at a time over ~90 reels.
 
 ## What we make
@@ -62,10 +62,10 @@ character kits (`films/_toon/`, `films/_roblox/`) are here.
 </td>
 <td width="50%" valign="top">
 
-**Scribe reels** (`videos/049`–`094`)<br>
-Ads for a homework app: Vex explainers (energy drinks, Voyager 1, GTA 6, microwaves), clones of viral UGC ads shot for
-shot, accent-narrated f-word explainers, and promo stories in the build look. The product is always shown working on
-screen; captions never carry a link.
+**Product ads and explainers**<br>
+Reels that sell any app or product without feeling like ads: an anime host explaining a topic, shot-for-shot clones of
+viral UGC ads, accent-narrated explainers, and promo stories in the build look. The product is shown working on screen,
+and captions never carry a link.
 
 </td>
 </tr>
