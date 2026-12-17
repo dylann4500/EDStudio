@@ -319,6 +319,12 @@ One L40S is roughly 6× a 192-core machine at a quarter of the price.
   - **48 samples at threshold 0.04 looked the same as 96 / 0.03** on the Roblox look (mean pixel difference < 1/255 on a
     close face, a dark wide, the jar label) at roughly half the time. `--persist` gave the same pixels (difference
     0.1–0.2/255) on sets with keyed light energies and shader values (the aurora, the paper), and ~1.5× faster.
+  - **CPU machines are ~13× the cost per frame of an L40S.** The owner asked to "use all AWS compute", so four c7a
+    machines (the whole 256 + 256 Standard vCPU quota) joined the four L40S for the last 100 min. A c7a.48xlarge
+    rendered a 1440×2560 48-sample Roblox frame in ~12.5 s ($9.85/h on demand: ~$0.034 a frame); one L40S with two
+    jobs did ~5 s a frame (~$0.003). The CPUs rendered 1,001 of 6,424 frames for ~$27 and saved ~25 min; the GPUs
+    did the rest for ~$18. Both spot CPU machines were reclaimed after ~45 min (the farm marks their chunks "left
+    out" and the other runs pick them up). Add CPUs only when the deadline is worth it, and say the price first.
 
 ## 9. Delivery
 
