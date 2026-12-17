@@ -123,6 +123,12 @@ pauses / deadspace is a bit too much".
   - Searched crossfades in mid-piece still sounded "choppy", and an unsearched one sounded like "a glitch".
 - **Place the climax on the story's emotional peak**, e.g. the old heroine's moment of recognition. The quieter music
   after it carries the loss; the final chords carry the wordless last shot.
+- **Background sound before the music is one smooth bed, never per-shot room tones** (the owner on the Someday Jar's
+  first seconds, Dec 17: a slight background noise that "cut and changed twice before the music comes in… makes it
+  seem low quality"). The reel's `sound/foley.py` laid a room tone per shot, each levelled on its own with 60 ms fades,
+  and the short opening shots put those changes in the gaps between the first lines. Run ONE bed from frame 1 that
+  eases in (~0.6 s) and dissolves under the music as it enters (~1.8 s); fade the next room in over a second. Same for
+  any run of short shots in one place, and anywhere the music is not yet covering a change of room.
 
 ## 6. Picture
 
