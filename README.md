@@ -19,8 +19,8 @@ Type one slash command in Claude Code and it writes, builds, renders and checks 
 <img src="docs/media/build-lighthouse.gif" width="12%" alt="Gary painting a spiral daymark on a lighthouse, from the build reel 'How a Flashlight Becomes a Lighthouse'">
 <img src="docs/media/build-jet.gif" width="12%" alt="A cutaway jet engine on a plane with its thrust reverser open, from the build reel 'How a Hair Dryer Becomes a Jet Engine'">
 
-<sub>Frames from published videos: <i>twice as smart</i> (187K views) · <i>everyone pregnant</i> (141K) · <i>search history</i> (34K) ·
-love stories <i>Good Morning, June</i> (toon) · <i>The Someday Jar</i> (Roblox) · <i>height doubled</i> (13K). Last two: build reels
+<sub>Frames from published videos: <i>twice as smart</i> (600K views) · <i>everyone pregnant</i> (400K) · <i>search history</i> (100K) ·
+love stories <i>Good Morning, June</i> (toon) · <i>The Someday Jar</i> (Roblox) · <i>height doubled</i> (60K). Last two: build reels
 <i>flashlight → lighthouse</i> · <i>hair dryer → jet engine</i>.</sub>
 
 [Get started](GET-STARTED.md) · [Pick a command](#pick-a-command) · [What we make](#what-we-make) · [Animation styles](#animation-styles) · [How it works](#how-it-works) · [License](#license)
