@@ -1,4 +1,4 @@
-# The toon kit (animated love-story reels)
+# The Pastel Toon kit (soft animated story reels)
 
 The character kit behind EDStudio's animated love-story reels (`docs/LOVE-STORY.md`). It gives big matte sphere heads
 with a thin dark outline, flat ink faces, soft fabric bodies, mitten hands and cloud-puff hair, in the soft pastel look

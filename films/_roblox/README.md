@@ -1,4 +1,4 @@
-# The blocky kit (Roblox-style love-story reels)
+# The Roblox HD kit (high-quality Roblox-style reels, any story)
 
 The character and world kit behind the Roblox-style version of "The Someday Jar" (Dec 2026). It gives polished toy
 avatars in the spirit of the classic blocky game avatar (our own design): a rounded block head with **flat decal faces

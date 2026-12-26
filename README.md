@@ -13,14 +13,14 @@ Type one slash command in Claude Code and it writes, builds, renders and checks 
 <img src="docs/media/smart-mars.gif" width="12%" alt="Rocket landing on Mars, from 'What if every human became twice as smart?'">
 <img src="docs/media/pregnant-bench.gif" width="12%" alt="Two pregnant commuters on a bench, from 'What if everyone on Earth woke up pregnant?'">
 <img src="docs/media/search-pigeon.gif" width="12%" alt="A search-history bubble above a man's head, from 'What if everyone's search history floated above their head?'">
-<img src="docs/media/love-june.gif" width="12%" alt="Milo and June at an ice-cream shop, from the toon love story 'Good Morning, June'">
-<img src="docs/media/love-jar.gif" width="12%" alt="A blocky avatar girl at a snowy window, from the Roblox love story 'The Someday Jar'">
+<img src="docs/media/love-june.gif" width="12%" alt="Milo and June at an ice-cream shop, from the pastel toon love story 'Good Morning, June'">
+<img src="docs/media/love-jar.gif" width="12%" alt="A blocky avatar girl at a snowy window, from the Roblox HD love story 'The Someday Jar'">
 <img src="docs/media/giant-car.gif" width="12%" alt="A 3.3 m man next to a car, from 'What if every person's height doubled overnight?'">
 <img src="docs/media/build-lighthouse.gif" width="12%" alt="Gary painting a spiral daymark on a lighthouse, from the build reel 'How a Flashlight Becomes a Lighthouse'">
 <img src="docs/media/build-jet.gif" width="12%" alt="A cutaway jet engine on a plane with its thrust reverser open, from the build reel 'How a Hair Dryer Becomes a Jet Engine'">
 
 <sub>Frames from published videos: <i>twice as smart</i> · <i>everyone pregnant</i> · <i>search history</i> ·
-love stories <i>Good Morning, June</i> (toon) · <i>The Someday Jar</i> (Roblox) · <i>height doubled</i>. Last two: build reels
+love stories <i>Good Morning, June</i> (pastel toon) · <i>The Someday Jar</i> (Roblox HD) · <i>height doubled</i>. Last two: build reels
 <i>flashlight → lighthouse</i> · <i>hair dryer → jet engine</i>.</sub>
 
 [Get started](GET-STARTED.md) · [Pick a command](#pick-a-command) · [What we make](#what-we-make) · [Animation styles](#animation-styles) · [How it works](#how-it-works) · [License](#license)
@@ -34,8 +34,8 @@ render → checks) and stops only where it needs your call. Give it an idea, or 
 
 | Command | Makes | Look | The method |
 |---|---|---|---|
-| `/love-story <idea>` | a bittersweet animated love story, narrated by the hero, ~2:30–3:30 | soft pastel toon (Blender) | [docs/LOVE-STORY.md](docs/LOVE-STORY.md) |
-| `/roblox <idea>` | the same pipeline with blocky game avatars and decal faces; any story | blocky toy avatars (Blender) | [films/_roblox/README.md](films/_roblox/README.md) |
+| `/love-story <idea>` | a bittersweet animated love story, narrated by the hero, ~2:30–3:30 | pastel toon (Blender) | [docs/LOVE-STORY.md](docs/LOVE-STORY.md) |
+| `/roblox <idea>` | the same pipeline with blocky game avatars and decal faces; any story | roblox hd (Blender) | [films/_roblox/README.md](films/_roblox/README.md) |
 | `/new-vex <topic>` | an anime-host reel (our VRoid character Vex): explainers, UGC-ad dupes, ratings, POVs; plugs any product | VRoid anime, cel or pixel | [docs/MOMMY-REELS.md](docs/MOMMY-REELS.md) |
 | `/new-povstory <idea>` | a first-person story with 4–5 voices and a "what would you do?" ending | fisheye toon + ink | [docs/POVSTORY.md](docs/POVSTORY.md) |
 | `/new-build <a → b>` | "How a ___ Becomes a ___": a narrator roasts an object upgrading into a giant machine | toon, one continuous 60 fps take | [docs/BUILD.md](docs/BUILD.md) |
@@ -54,7 +54,7 @@ Product promo reels in the build look follow [docs/PROMO.md](docs/PROMO.md). The
 <td width="50%" valign="top">
 
 **Love stories** (`films/`, Dec 2026)<br>
-*Good Morning, June*, *The Someday Jar* (toon and Roblox versions), *Circled*, and *Every Saturday* in production. Each
+*Good Morning, June*, *The Someday Jar* (pastel toon and Roblox HD versions), *Circled*, and *Every Saturday* in production. Each
 starts "In this town", runs ~3 minutes, and is adapted from a great bittersweet book, film or drama. Built in Blender from
 Python, voiced with ElevenLabs, rendered on cloud GPUs. The reels' own folders stay private; the method and both
 character kits (`films/_toon/`, `films/_roblox/`) are here.
@@ -89,34 +89,35 @@ each, and first-person POV stories with many voices.
 
 ## Animation styles
 
-Twelve looks: ten on the reel engine, two in Blender for the love stories. Every style is real, merged code with a starter template, and each one shipped at least one finished
+Twelve looks: ten on the reel engine, two in Blender (roblox hd and pastel toon). Best-looking first. Every style is real, merged code with a starter template, and each one shipped at least one finished
 reel. The full contract (what a new style has to deliver) and per-style notes are in [`docs/STYLES.md`](docs/STYLES.md).
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="docs/media/styles/toy3d.jpg" width="150" alt="toy3d: a hippo outside a burger joint"><br><b>toy3d</b><br><sub>toy-like rig people, warm sets, many places<br><code>engine/rig.js</code> · <code>engine/sets/</code></sub></td>
-<td align="center" width="33%"><img src="docs/media/styles/toon.jpg" width="150" alt="toon: a shed upgraded into a brick university"><br><b>toon</b><br><sub>big-headed cast, 60 fps camera + kicks, one word on screen at a time<br><code>engine/build/</code> · <code>/new-build</code></sub></td>
-<td align="center" width="33%"><img src="docs/media/styles/pixel.jpg" width="150" alt="pixel: a street outside a school, rendered in chunky blocks"><br><b>pixel</b><br><sub>any 3D scene in chunky n×n blocks + mosaic cuts<br><code>engine/pixel.js</code> · <code>_pixel-template</code></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/styles/sim.jpg" width="150" alt="sim: a cut-away bedroom in a dollhouse house"><br><b>sim</b><br><sub>Sims-like realistic people, cut-away dollhouse sets<br><code>engine/sim/</code> · <code>_sim-template</code></sub></td>
-<td align="center"><img src="docs/media/styles/flat2d.jpg" width="150" alt="flat2d: a cartoon kid inventor in thick outlines"><br><b>flat2d</b><br><sub>flat 2D cartoon (Canvas 2D), boiling ink outlines<br><code>engine/flat2d/</code> · <code>_flat2d-template</code></sub></td>
-<td align="center"><img src="docs/media/styles/voxel.jpg" width="150" alt="voxel: a blocky giant towering over a blocky town"><br><b>voxel</b><br><sub>a blocky-game world of 1 m cubes and pixel-art tiles<br><code>engine/voxel/</code> · <code>_voxel-template</code></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/styles/iso.jpg" width="150" alt="iso: a floating tilt-shift diorama of Pisa"><br><b>iso</b><br><sub>isometric tilt-shift dioramas floating over a gradient<br><code>engine/iso/</code> · <code>_iso-template</code></sub></td>
-<td align="center"><img src="docs/media/styles/mg.jpg" width="150" alt="mg: a flat vector beach crowd clapping"><br><b>mg</b> (motion graphics)<br><sub>Kurzgesagt-like flat vector explainers, live charts and counters<br><code>engine/mg/</code> · <code>_mg-template</code></sub></td>
-<td align="center"><img src="docs/media/styles/anime.jpg" width="150" alt="anime: an anime tutor character in a sunny library"><br><b>anime</b><br><sub>a VRoid Studio character (VRM) on voxel sets, pixel captions<br><code>engine/vroid.js</code> · <code>engine/pixelcaps.js</code></sub></td>
+<td align="center" width="33%"><img src="docs/media/styles/robloxhd.jpg" width="150" alt="roblox hd: a blocky avatar girl at a snowy window"><br><b>roblox hd</b><br><sub>high-quality Roblox: smooth blocky avatars with decal faces, any story, Blender Cycles<br><code>films/_roblox/</code> · <code>/roblox</code></sub></td>
+<td align="center" width="33%"><img src="docs/media/styles/pasteltoon.jpg" width="150" alt="pastel toon: Milo and June at an ice-cream shop"><br><b>pastel toon</b><br><sub>round-headed toy people with drawn faces, Blender Cycles<br><code>films/_toon/</code> · <code>/love-story</code></sub></td>
+<td align="center" width="33%"><img src="docs/media/styles/iso.jpg" width="150" alt="iso: a floating tilt-shift diorama of Pisa"><br><b>iso</b><br><sub>isometric tilt-shift dioramas floating over a gradient<br><code>engine/iso/</code> · <code>_iso-template</code></sub></td>
 </tr>
 <tr>
 <td align="center"><img src="docs/media/styles/rbx.jpg" width="150" alt="rbx: a blocky avatar carrying a corgi off a football field"><br><b>rbx</b> (blocky avatars)<br><sub>a blocky-avatar sandbox game: studded baseplates, chat log, the "oof"<br><code>engine/rbx/</code> · <code>_rbx-template</code></sub></td>
-<td align="center"><img src="docs/media/styles/lovetoon.jpg" width="150" alt="love-story toon: Milo and June at an ice-cream shop"><br><b>love-story toon</b><br><sub>round-headed toy people with drawn faces, Blender Cycles<br><code>films/_toon/</code> · <code>/love-story</code></sub></td>
-<td align="center"><img src="docs/media/styles/loveroblox.jpg" width="150" alt="love-story roblox: a blocky avatar girl at a snowy window"><br><b>love-story roblox</b><br><sub>blocky avatars with decal faces, Blender Cycles<br><code>films/_roblox/</code> · <code>/roblox</code></sub></td>
+<td align="center"><img src="docs/media/styles/anime.jpg" width="150" alt="anime: an anime tutor character in a sunny library"><br><b>anime</b><br><sub>a VRoid Studio character (VRM) on voxel sets, pixel captions<br><code>engine/vroid.js</code> · <code>engine/pixelcaps.js</code></sub></td>
+<td align="center"><img src="docs/media/styles/flat2d.jpg" width="150" alt="flat2d: a cartoon kid inventor in thick outlines"><br><b>flat2d</b><br><sub>flat 2D cartoon (Canvas 2D), boiling ink outlines<br><code>engine/flat2d/</code> · <code>_flat2d-template</code></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/styles/mg.jpg" width="150" alt="mg: a flat vector beach crowd clapping"><br><b>mg</b> (motion graphics)<br><sub>Kurzgesagt-like flat vector explainers, live charts and counters<br><code>engine/mg/</code> · <code>_mg-template</code></sub></td>
+<td align="center"><img src="docs/media/styles/toy3d.jpg" width="150" alt="toy3d: a hippo outside a burger joint"><br><b>toy3d</b><br><sub>toy-like rig people, warm sets, many places<br><code>engine/rig.js</code> · <code>engine/sets/</code></sub></td>
+<td align="center"><img src="docs/media/styles/voxel.jpg" width="150" alt="voxel: a blocky giant towering over a blocky town"><br><b>voxel</b><br><sub>a blocky-game world of 1 m cubes and pixel-art tiles<br><code>engine/voxel/</code> · <code>_voxel-template</code></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/styles/toon.jpg" width="150" alt="toon: a shed upgraded into a brick university"><br><b>toon</b><br><sub>big-headed cast, 60 fps camera + kicks, one word on screen at a time<br><code>engine/build/</code> · <code>/new-build</code></sub></td>
+<td align="center"><img src="docs/media/styles/sim.jpg" width="150" alt="sim: a cut-away bedroom in a dollhouse house"><br><b>sim</b><br><sub>Sims-like realistic people, cut-away dollhouse sets<br><code>engine/sim/</code> · <code>_sim-template</code></sub></td>
+<td align="center"><img src="docs/media/styles/pixel.jpg" width="150" alt="pixel: a street outside a school, rendered in chunky blocks"><br><b>pixel</b><br><sub>any 3D scene in chunky n×n blocks + mosaic cuts<br><code>engine/pixel.js</code> · <code>_pixel-template</code></sub></td>
 </tr>
 </table>
 
 Start a reel in any style with `npm run new -- NNN-slug --from _<style>-template` (toon reels start from `/new-build`, anime
-from an existing reel such as `--from 067-vex-deceive`).
+from an existing reel such as `--from 067-vex-deceive`). The two Blender styles start from their commands: `/roblox <idea>` for
+roblox hd, `/love-story <idea>` for pastel toon.
 
 ## How it works
 
@@ -215,7 +216,7 @@ Flags: `--preview` (fast draft), `--from 20 --to 28` (time range), `--cam top` (
 engine/            the reel engine: core, rig, props, sets/ (59 locations), globe, sky, pixel pass, VRoid characters
 engine/<style>/    build/, sim/, flat2d/, voxel/, iso/, mg/, rbx/, povstory/: one folder per look or genre kit
 videos/            one folder per reel (story/script, shots.js, cues.json, caption.md, final.mp4); _<style>-template/ starters
-films/             Blender films: _template (the engine), _toon + _roblox (love-story kits); each film's own folder is private
+films/             Blender films: _template (the engine), _toon (pastel toon) + _roblox (roblox hd) kits; each film's own folder is private
 audio/             synth.py: procedural music + sound effects
 tools/             render, stills sheet, narrate, pace/motion checks, caption check, upload/preview copies
 docs/              one method page per genre (LOVE-STORY, POVSTORY, BUILD, BIOGRAPHY, PROMO, MOMMY-REELS, FILMS…),
