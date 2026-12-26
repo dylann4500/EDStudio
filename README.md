@@ -5,7 +5,7 @@
 **An animation studio run by Claude.**
 Type one slash command in Claude Code and it writes, builds, renders and checks a finished vertical video, and every frame is code.
 
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![three.js 0.170](https://img.shields.io/badge/three.js-0.170-000000?logo=three.js)](https://threejs.org)
 [![Blender 5.2](https://img.shields.io/badge/Blender-5.2-E87D0D?logo=blender&logoColor=white)](https://www.blender.org)
 [![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-D97757)](https://claude.com/claude-code)
@@ -234,7 +234,7 @@ CLAUDE.md          the rule book for AI agents: style, engine cheat sheet, hard-
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). Free for personal, non-commercial use, with credit kept on every copy. Commercial
-use needs written permission: running monetized channels with it, selling or repackaging it, or selling a course or
-service built on it. To ask, open an issue. The rendered videos, the GIFs in `docs/media/` and the brand assets are all
-rights reserved. Third-party components keep their own licenses.
+The code, tools and documentation are open source under the [MIT License](LICENSE). Use them for anything, including
+commercial work, as long as you keep the copyright notice. The MIT License does not cover the rendered videos and images
+(`videos/*/final.mp4`, `docs/media/` and any other render), the Vex character model (`videos/054-goth-tutor/vex.vrm`), or the
+channel names, handles, avatars and other files in `brand/`: those are all rights reserved. Third-party components keep their own licenses.

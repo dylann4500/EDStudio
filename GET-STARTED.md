@@ -27,9 +27,9 @@ You approve videos, and Claude does everything else.
 3. Paste the prompt below. Claude asks you a few questions (your accounts, your niche, how you approve) and walks you
    through the rest. Your first video takes an afternoon. After that, it runs daily.
 
-**License:** EDStudio is [PolyForm Noncommercial](LICENSE). It's free to use for personal, non-commercial projects.
-Monetized channels, selling it or teaching it commercially need written permission from Dylan, so just ask. The rendered
-videos and brand assets in the repo aren't yours to reuse.
+**License:** EDStudio's code is open source under the [MIT License](LICENSE). Use it for anything, including monetized
+channels, as long as you keep the copyright notice. The rendered videos, the Vex character model and the
+brand assets in the repo aren't covered, so don't reuse those.
 
 **Pick your own niches.** TikTok holds back videos it has seen before (a re-upload of a 117K-view video got 205 views), and
 we shouldn't compete for the same viewers. So never post a video or a premise that's already in `ops/ideas.md`, and never
@@ -44,8 +44,8 @@ them as a daily posting operation with a manager Claude, producer sessions, a TR
 every post. Keep me posted with short updates, and ask me questions in one list, not one at a time.
 
 1. Read LICENSE, README.md, CLAUDE.md, docs/OPERATION.md, docs/lanes/README.md and .claude/commands/operation.md. The
-   license is PolyForm Noncommercial: if I plan to monetize, remind me to get written permission from the author first.
-   Never reuse the repo's rendered videos or brand assets.
+   code is under the MIT License, so I can monetize what I make with it; keep the copyright notice on any copy.
+   Never reuse the repo's rendered videos, Vex character model or brand assets.
 2. Install and check: `npm install` and `npm run doctor`. Fix every ❌ (Node 18+, Python 3 with numpy + scipy, ffmpeg,
    Chrome). Ask before installing system software. Then prove the pipeline: render stills of `_template`, open the sheet
    and look at it, then do one full render of `_template`.
